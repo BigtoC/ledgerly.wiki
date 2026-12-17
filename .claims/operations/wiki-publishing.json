@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a0a1367a4d6952919df8cfacfbbd180d1485ea4494107397c88ce6aa81fe9fd0",
+  "claims": [
+    {
+      "id": "claim_2b2b19563a0d44eab4ef76df577e27d0",
+      "statement": "The wiki's raw OpenWiki tree lives on the `openwiki-source` branch of this repository's GitHub wiki, which the update workflow checks out at the gitignored `openwiki/` path, while the rendered flat pages are pushed to the wiki's `master` branch; nothing about the pages is committed to this repository.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L3-L7",
+          "version": "repo-lines-v1:sha256:51249d51bc5127b77502b40878b41db9b4ff0b83fdf22c7fac7062dcde9eb3dc:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk5MzBkMTc3NmY3MmZhOTMxOTkxYWJmMzVhYzU5ZTBmN2NlZGRjMjNhOWExYThiYWYwN2U0M2EyMDE2OTc3ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzViMWYyNGU2MTgwNWVlMWE5YmM3ODA0N2UxZTRiM2Q4NjE1N2Q2ZTM3ZDhhYzBiY2JlYmQ1ZTY1ZTVlZjFhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmEwZmEzMTgyNjM0NDA4MmViNjkxYjRjMjQ5MjdlZjU1ZmI1NmUxNTk5MDkzZTYzMTUzN2ZkN2ZjYzc0YzhjMyJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L37-L43",
+          "version": "repo-lines-v1:sha256:22ccbe53fc26b91ab4b92914b0dd33ab0dde381f93b732629804a5650d38afd4:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIzMmI5ODcyNjNkZjIxNjNlNzI2ZDQ4YjkyZjZmOTY1MTQ4Y2I2YjZkMjgzMTc5MTUxNGM5MzlmODM3YTE0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE5ZmQ4MTNmZTk1ZDk5OGY2ZjY0N2NkYWFiMzc4MjAxYWNlZDIwOGUxNjJkMjU3MTE0M2VlNjkwMTljNTBjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzBiZDc5ZjhlMzhiMzA1NWZkYWJiNDg3YzRjNWFjOTY2Njg2NTBkNjY0ZGViMmM3MmY3Y2JhNjE2NTE3ODhkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2Q0ODVhZmM5M2VhNDUyYzc2NGUxNWM0YTVhM2M1OTYxMTdjYmY1ZmY0NTFiNDhlOTk4MDRlOWQ0YWZiZjQ0MiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L99-L112",
+          "version": "repo-lines-v1:sha256:6314ebc963053c8f97cc9e3399b196429be08a0ce007e77278828bd50e1fd608:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkNDZiZWVkYjNjN2I0OTdmZDBhODJlM2Y0Yzk0Y2U2NzFiYjc2NWYyOWFlNmUxNTJhN2Q1ZDA4OGRiZDAzMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZTQ0YTNkM2E0MWJjNGJlZDY2MWFlYTk5YTA0MTJkOWM4NWUzZDNkZDhmNjkzZjQ0ZDUzNzE4NjdkZDRhYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1MGM4YWNiZDgwNWMzOTc4MmQxOTQ4YTFiMTUyY2IzYjI3YzMzZGMxN2Q1OGJhM2U0OGJkOTRlY2Y0NmM0ZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1NjVmMjc0OGE0ZmE0ZTc1YWQwNjhhYjE5OWFhMDIyNGYwZjlhYmE3YWJkNjE4NzZmZGRkODE2YWJjOWZjMDYifQ"
+        },
+        {
+          "resource": "repo://.gitignore#L153-L154",
+          "version": "repo-lines-v1:sha256:685669cdb6b884632bad90c62ec544d6ff77e01ee8c612ced0b961cd4af726fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUzNTIwY2EzOWZiYzExZDJlODdjYjFjZGM3YjVjNjZjMDRjZTY1YjQzNDU4NmMyZDJjN2QyMDE2ODM0OTQwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJhNmFjNzFmOTQxNTNkMGFjMDY3ODZmYzg1MDg1NjY5NmZlNjAxZDA2N2E2OWIxNjk1NDI2OTBlMTcwOWQ3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2Q4YjNkNTM1NmMzMTk4MTMxYmQ5Y2I2ZjQ1Yjg2Mjk1ZTVlNmFhZjE4OTc0N2U2NWMyZTQ3NDRkZTcwMjA0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cfc209074e0b499ca6817dc90b360c63",
+      "statement": "The `openwiki-update.yml` job runs on a Sunday 22:00 UTC schedule and on `workflow_dispatch`, is gated on `github.ref == 'refs/heads/main'` so another branch's unmerged docs can never publish, requests `contents: write` and `pull-requests: write`, and serialises runs with concurrency group `openwiki` and `cancel-in-progress: false`.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L9-L24",
+          "version": "repo-lines-v1:sha256:a50a75841b1030ed726b4048bd2f68ec372dda33760d51d5ef15ad9e303c2319:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMmZhNzNmMDcwNDg5ZDk3MjRhMDI5ZGZiNTAyYWEwODg1MDdkMDg1NzliYmJjYzk0ZWQ5MzVjMWEwNTMzMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3NzZmMmViYTZhMDY3MmI4ZTgyODY5ODEyYzIxNGJiOTVlYzcxM2RhMjU5YWYxM2VmYmRhMzkyMmZmODFhYTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiZGYzZDg0NjNkYWU4OWUwNmUyNjY0MWUwYTg2YjQ4YmI2ZjliMGJhYWE0N2YyNDAyYzk5ZGFjZGZhNTMyZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2NDA0YjA4ZmU2MzJkNjIxYmI4OWFmNTIxZDJhNDBlOTA1N2M0ZmVlMWJiNzA5MjIyNjM4YzQzOGM3ODNlZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d1deee84d9c4669a0f1cc0eca3eb161",
+      "statement": "The repository checkout in the update job uses `fetch-depth: 0` because the update planner diffs HEAD against the commit it last documented, and a shallow clone hides that commit so the run sees an empty change summary.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L26-L33",
+          "version": "repo-lines-v1:sha256:5b00cb4a2d9c7738e824bc8bf2e4ae8fbe0756acd4498eb35c72bec2653a11ad:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg5OTkxMTAzZjZiYTg4OGUzZGU3NjUxYzVhMzA1Yzc3ZTU1NDc2NzczYWJhODM5NTkxZWNjNWJkMGYyYWIxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTMwOTc1YzdlMjBlYmE4ODU3ZWZkMzFlNjJiNjY1Zjc4N2U1MTY0MTk1MWE2NjA3ODlmYmE5MzNhNjM0NzIxNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWRiOTcxMDAwMzI5MDM2ZmZmODBkMjg4MGE2Y2Q4MDMyZWE3ZjQyY2ExMDE5Zjg0OWRkODUxOTUzODdhN2U4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzBiZDc5ZjhlMzhiMzA1NWZkYWJiNDg3YzRjNWFjOTY2Njg2NTBkNjY0ZGViMmM3MmY3Y2JhNjE2NTE3ODhkOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_71ddc7e4e0fc48ffb428adfd07f783f0",
+      "statement": "The `due` step skips the model run when `openwiki/.last-update.json` has `status == \"complete\"` and its `gitHead` equals HEAD; because the `jq` filter emits nothing for any other status, an interrupted or failed record can never match and the next run proceeds.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L45-L54",
+          "version": "repo-lines-v1:sha256:ef4780e57b92bf334ba527e44cc688c4f255ab29c910b927c0238cdb6187e826:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4NmI0OWI5NmQwMjYwYTM4MjViYzY5MDdjOTQwZGMzNDI5MDdlNjFlMGY3NTdkNDg4OWViNDI0OWFlMDcyZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyOTNlOWZjZGUwM2IzMmQyNTkzMDgwOWI0ODY1MDI5M2Y5ZjRhZWEyMDBlYTU0ZjEyMDkxNDgyOTFlMmQzNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlZjE2ZTNjOGI1NGUyYjIwNDgxOTZhYmI0Y2Q4MGQyMmE1MDhlY2Q2MDc0NjEyNGEyZWEyZGNjMzQxNzk5ZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_43d507a22bec4ec8a357ed014e2a2f58",
+      "statement": "The model run installs `openwiki@0.10.0` with optional `mermaid` and `jsdom` globally, then executes `openwiki code --update --print` with `OPENWIKI_PROVIDER=openai-compatible`, the repository variables `OPENWIKI_MODEL_ID` and `OPENWIKI_OPENAI_COMPATIBLE_BASE_URL` (as `OPENAI_COMPATIBLE_BASE_URL`) and the secret `OPENWIKI_OPENAI_COMPATIBLE_API_KEY` (as `OPENAI_COMPATIBLE_API_KEY`).",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L61-L78",
+          "version": "repo-lines-v1:sha256:3be3cecb488510e4481faef8cb20f4ec7beadc4037999c3b474bba53402a0221:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2Y2UwYjBkM2IzODEyMmJjMjc1MTVhOGQ5Njk2MTVkOWUxMGUyODA2NDRmNzYxMjIxZDA0NDc5YWQyNTM5M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiMWYwNjc5ZTExOWI4ZDFiNWFjNzI0MDE5MDdiZTRhYjI1ZTExYzZiN2IxNDRjYjcxYzkwMzliNTc4YWVmZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzZjNiODgwMmIzMTBmZjJhZGQwMDI2YjgyZWUyZTllNTcxNTkxMmVhZjA4MWFmODZjZTExMGRkNjQyZmMxYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2MjFjNzk2NzljMDUzNjIxY2JhN2Q2MjRkZmFlZDMxZTgxMTFmODgwMjYyYTU4NTNlN2I5OTBkNGMyNzFjM2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b229d2fccfc4833ba22b872cbf5de82",
+      "statement": "The model step guards on `: \"${OPENWIKI_MODEL_ID:?...}\"` so an unset model variable fails the step loudly instead of letting OpenWiki fall back to its own default model, and the step is `continue-on-error: true` so the rest of the pipeline still runs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L66-L72",
+          "version": "repo-lines-v1:sha256:89f48d26a0cd2c539a3f7cf6bfeaa69e02022258eedd45347dd592bed67b428c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzBlOGY5ZmE0MGU3YmQwNDk5ZDFjMGQ4M2ZkNzU4YWE4NWIzMDg0MmRiZDYxZjBlYTZiN2FlMTBlZmVjNzZkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmM4MWUwMzhhNmZmOWIxNTcwMGI3YTc5N2YzNDdkZTdkY2ZmNGYzNjA4YTFkMDJhMjQzMTRlNTIwYjc4ZjNiMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGUyNTgxNmEwMDc5YmZkNzljYTJkOGU2MWMyYmEwNjY1ZGY2MGI0MjcwNGVjNTRhODQ1MjYxZjY3NjdmODZmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWUyZTY4ZGU0YzcxYzY0NjgwNTJmMjY5NTU2YWY1N2JlYjI3ZmI2MTE1MDI1NDcyYTQ3NzJjOTYzMDQzNWZjMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5fa5e6fd26d040ad98af75162297bb1c",
+      "statement": "The source push step removes the in-flight `.run.json`, commits nothing when the tree is unchanged, labels its commit `docs: update OpenWiki for <sha7> (<openwiki step outcome>)`, and pushes to `openwiki-source` even after a failed or interrupted model run so the next run resumes from the completed pages.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L80-L92",
+          "version": "repo-lines-v1:sha256:7d2cbd304fa41d11ad038a0cbc3cba8460af8db8755a1ad401ec7057d43c2a8d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlOTM1NmJlMThjNzc4M2YwYjg2MjgzYjA2ODJjOGY4Y2JlYzkyOTE1OTI5MzgyZWMwMmQ4OGRlMzBkOWZmNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MjI3YzM5ZDgyNTFhZWVhNDQxNTRkNTlkMTBhZGIyMTRkMjAwZjVlZDliMzkwOTI2NzkxNTEyNzc1NmExYTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjNzA1ZWRlNjQ3NjJmN2JkNmRhY2IyZmI4NjRiNDQxZGZhZTk3NGU0Yjc5MDk3NmE2ZDdhODFlNjgwNjE4MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxM2UxODE5NzAzNDNhYzczYzQyMmU4M2U3ZDliMmM4ZTkxODRiYjA3ZjBlMjJjODUyZjZmNDYwYjhhZGM2MTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f192b5a915db4bf0aeb0b9b47df5426f",
+      "statement": "The publish step is gated on `!cancelled() && steps.push.outcome != 'failure'` rather than on `run == true`, so it still publishes when the update was skipped but does not publish after a rejected source push; it renders into a detached worktree of wiki `master` and skips its commit when the converter left the pages unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L94-L112",
+          "version": "repo-lines-v1:sha256:dc09841234f4e1bedd75706123f78672f0688c3528c5f97740e13cade538420b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzNzdmNGE3YTY5NDFiMjQyZWM4NmNiNjViNWZhZWMxZWI5NTAzN2ZiOGY0NWU3MTE2MmE2ODNiNzJmYTE3N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZTQ0YTNkM2E0MWJjNGJlZDY2MWFlYTk5YTA0MTJkOWM4NWUzZDNkZDhmNjkzZjQ0ZDUzNzE4NjdkZDRhYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjOGFiMTQ1YjViMTA5ZjdjOGRkNDJhYmZkOGJkMWE2YWUzYzA1MjI3MjEzNDcwYWIzYWEyMTBkMmRhNjE0ZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1NjVmMjc0OGE0ZmE0ZTc1YWQwNjhhYjE5OWFhMDIyNGYwZjlhYmE3YWJkNjE4NzZmZGRkODE2YWJjOWZjMDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_531026297d844fc9881bc659a9a51896",
+      "statement": "The workflow opens a pull request on branch `openwiki/update` staging only `AGENTS.md` and, when the file exists, `CLAUDE.md` (because `git add` fails on a missing path and would stage nothing), annotates it with its URL, and fails the job at the end with `exit 1` when the model step's outcome was failure.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L114-L143",
+          "version": "repo-lines-v1:sha256:b5a815e6bbc459d6b53291748492444f45f5022ac0b69185eea815f46eadd712:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4Mjc0MjY4ZmU3OTk4Y2NjMWUzYzUxN2RkNWVlYjUwMjRkMTVhZWY1MmQ3Nzg3M2QxNjM1YzQyZTU2YzM0NTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3MmQwMTE2OGE0NzZmN2EwZjk5YmJjNGUyZDA1YzYxMjkzMGEwZGRkY2NkMzRhNjc4ZDk2Y2NhYWQ0ZGE2NDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYTgyZjc4MGNmMGEzNGNjNTllN2QyM2FiMjhkZTRlMzIwNjdjMjQ1OTFjMmQwMmMyOGQ5ZmM1ZTFlNmQ5NjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_efc884556b6847b6a20184a7adf305ce",
+      "statement": "`AGENTS.md` documents this workflow and carries the OpenWiki-managed `<!-- OPENWIKI:START -->` to `<!-- OPENWIKI:END -->` block that the pull request updates, while `CLAUDE.md` is a single `@AGENTS.md` import.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L122-L128",
+          "version": "repo-lines-v1:sha256:677793c9317ef79d76ba4bbba492560a4fcf44d55250cf844b252fd7458c2c06:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzgxNzczYWQ4NGRmNmM4YzJmMTEyN2JmNjYxMjMxODg2NzgyOGU1ZTU1MmFlNDg4NWZlNDlkMzBlNTdlMmY5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWMwMmRmYzkyMmZiNmRiN2VhNmJhNzdhNjdhN2E4YmE4NzAyNGE4ZGE0YjVlMmY2OThhZmYwNzA4YjdiNTA3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTA3ZTdiMTQ4NjBmNTViMmRiMmQ5NGViNjcwYTllOGNjODE2M2MzMjE4NTRjOTk3ODFkOTQ4ZmEyZGZlMDA2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDE5YjVjMzdhNmY3MDdhNWZlYTYwNTIyNjQyZDljODNjN2MzMzU5Y2YwNTBiNTQ3NjA0Y2U4NTk3YWU1YzBhOCJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md#L235-L250",
+          "version": "repo-lines-v1:sha256:3f65427f27766385406120665601b3866f854937467101977cfcd5ab695bd575:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMTgwZjljMTI2OTAzYmNjMzMxYWE5NTQ1NmU0OTQ0NGE3ZDRkMDExZThhMmE4M2Y1ZGM4NzAyMzkxODEyZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5Zjc4NzE0ODkzYWE3Nzk0MmNlYTFjNGEyZTAyMzFkYmI3ZmEyYTQxYTcwYzgxNDYwYTNjNjc1NjJkYTNhYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjZjhkNjBlNDYzOWU5Zjk1YTk0YjFjMWU1Y2JlZGEyZjQ1YTk3OWM1Yzg1MTFiNDk5ZDY5YjY2MDliNjU2ZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L1-L1",
+          "version": "repo-lines-v1:sha256:336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzM2Y2M0ZmJmMTliZWFhZGE3Y2NmOTk4NjQxNGZhOTE4NTFhOGQ3YTA3ZGZiM2NjYmU4MDBhNjllZWQwYWI0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzM2Y2M0ZmJmMTliZWFhZGE3Y2NmOTk4NjQxNGZhOTE4NTFhOGQ3YTA3ZGZiM2NjYmU4MDBhNjllZWQwYWI0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9439a4a74cab4bc4a5d74cca7820b415",
+      "statement": "OpenWiki's brief is `openwiki/INSTRUCTIONS.md` (a code wiki that must not read or document `web/`), and no `.openwikiignore` may be added because in OpenWiki 0.10.0 any rule there also hides every commit message from the update planner.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L128-L128",
+          "version": "repo-lines-v1:sha256:9c02dfc922fb6db7ea6ba77a67a7a8ba87024a8da4b5e2f698aff0708b7b507e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWMwMmRmYzkyMmZiNmRiN2VhNmJhNzdhNjdhN2E4YmE4NzAyNGE4ZGE0YjVlMmY2OThhZmYwNzA4YjdiNTA3ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWMwMmRmYzkyMmZiNmRiN2VhNmJhNzdhNjdhN2E4YmE4NzAyNGE4ZGE0YjVlMmY2OThhZmYwNzA4YjdiNTA3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODI0ODhkMjU0NDI2NDMzMzU1OThhMWY0MWYwMWNhYjM3ZDc3NmUzNWZiMTRhMWJhNDk2NWJjYWYxMmQyNWQzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDE5YjVjMzdhNmY3MDdhNWZlYTYwNTIyNjQyZDljODNjN2MzMzU5Y2YwNTBiNTQ3NjA0Y2U4NTk3YWU1YzBhOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b8c8ec3d9f64ca9952bfa45658d337f",
+      "statement": "The converter derives every wiki page name from the source path: `quickstart.md` becomes `Home`, a folder's `index.md` takes the folder's name, and other pages are title-cased from their hyphenated stem with `ui`/`ci`/`csv` expanded and `and`/`of`/`the` lower-cased; `Overview`, `Home` and any already-taken base name get their folders as a prefix, using `Root` for top-level pages.",
+      "evidence": [
+        {
+          "resource": "repo://.github/scripts/openwiki_to_github_wiki.mjs#L65-L77",
+          "version": "repo-lines-v1:sha256:3de1823ec6901ccee805963ff34e860e5ebfd95bfe9834dd5758f17741f9e57a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMTA2YjUyNmM1MzNkYzA4ZThhNjA3MDdiMmI0OWI0Y2MwMmY4M2FhNTBiOWQwYjU2YWU1NWU2ZDkzZTBiZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmM2E4ZmViYWQ4NTk4YzgzNzNkYmE3ODA1ZmI5NDk1ZThhMWI1MWE1NTUxYWMwNThjZjE5ZWNjMWQ1OWZhOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzM2M5MmQyOTJhNjc3ODM2OGUzMzE5Y2UzYTE4MTZlN2Y2ZWYxMGEyNTI0MDg0ZTJlNzcyMWJkZDM1MGFjOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwNGNkMjM3ZGRmNWNlNjc2Yjc5NzU4MzljNThjZGNiMGU0YTc0MGEwYzU0MzZlNjI2ZmM3MjI5ZDI5ZDY0YWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a02c5994a3654ba3b0fcd87277445dfc",
+      "statement": "The converter throws `two pages map to the wiki page <name>` when two pages resolve to the same wiki name or a name starts with `_`, aborting the whole publish because GitHub reserves `_Sidebar`, `_Footer` and `_Header`.",
+      "evidence": [
+        {
+          "resource": "repo://.github/scripts/openwiki_to_github_wiki.mjs#L76-L76",
+          "version": "repo-lines-v1:sha256:1b4d257af214d5d4381363e3997ebcbe0732d4445bedddf5b9d8f244d4bf5f65:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWI0ZDI1N2FmMjE0ZDVkNDM4MTM2M2UzOTk3ZWJjYmUwNzMyZDQ0NDViZWRkZGY1YjlkOGYyNDRkNGJmNWY2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWI0ZDI1N2FmMjE0ZDVkNDM4MTM2M2UzOTk3ZWJjYmUwNzMyZDQ0NDViZWRkZGY1YjlkOGYyNDRkNGJmNWY2NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2RjYzY4NDE0NTIxNmYzODAyZGVkOWZiOWMzMGMwZDM1ZjU0NDE5ZDQ1MDc3YjVmOGU4NWVlZjA0Mjc2ZmJjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWNlMTE4Y2QyYWEzZjIxODE1ZjBjMWY4NjM1ZWZlNzNlNTAwYjc2NGQ4ZjFmNGNlMWQwNjRlNGUyNWExYmEzMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e253f1ee560a46a09f07e08e9865eeca",
+      "statement": "The published set excludes root `index.md` and `INSTRUCTIONS.md` and skips dot-prefixed files and directories, and a published folder index page has its leading `# Files` heading replaced with `# <title>`.",
+      "evidence": [
+        {
+          "resource": "repo://.github/scripts/openwiki_to_github_wiki.mjs#L47-L63",
+          "version": "repo-lines-v1:sha256:72ae36e95966e0e27bdbb9a13d6044a3addf7012081070fe99260559322431a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2NTk2MWJjM2UwMTIzZGY5OGFmNWJhNzNiNmRlNDI2YzdhNDIwYmQ3NzExYzJjMmI0NmM2MGVlOTBiMzA2MTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmNzgyNzZlYTY3ZmUyYzY3M2Y5NGZiYjQ4NmI4OTczZmQzMTFjNDEyMjhhMTRmNGFlNWUyNTBiNzk5MTA3ODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0NjMwZDlmMDE1OGE0Mzc1ODRkNDcyNTA3ZmFjNDg4Yzc4YTIxY2FmYThmN2RjYjhjZjBjNTY5MDM2NTdhNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1YzhkOWU3OTNiODI1Zjg5MTM4Y2JlNGNmNWM0ZWMwYWI2YmJlZTkwNWEwY2UzODQyODUwZTZhM2IxNDBmNzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b3e781b59d14c5fa8e122601d7d3a85",
+      "statement": "Each page's pinned commit comes from its `gitHead` in `.page-manifest.json`, falling back to `.last-update.json`'s `gitHead` for pages absent from the manifest (such as the generated section `index.md` files), and the converter throws when that commit is not a commit of the local clone.",
+      "evidence": [
+        {
+          "resource": "repo://.github/scripts/openwiki_to_github_wiki.mjs#L25-L36",
+          "version": "repo-lines-v1:sha256:540c3bdf5629e54d20a5c869d7b6bea91d4c1de5250acc5c68bedd52393ff5d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4NzI4N2I5MGE4OThiNDU1MDM1YWJkOGIzNDJhNWZhNTEwNWQ1YmY3OGZiY2YwZDk3ZWQzNDUxNzUzY2NjYzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2ZWQ0ODM3YWMyMjhlNDdhM2Y0NmY1ZTc3ZTllZTA1NjU2NDcyMzI1ZjYxNWY0YWY4N2YzZGMyNjI0YTM1M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyZDkyYzk4NmYzNTBkMjFkMDYxYmFmNmE1NzkwYjA0ZjJjNTYzNmJmYzQ5MWRlNTg2NjQzOTk3NDllMzg0NWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5d91c9f6ea847fca2e4f8690b4250a3",
+      "statement": "Link targets that stay inside `openwiki/` are rewritten to the target page's wiki name plus its anchor (a directory target resolving to that folder's `index.md`), while targets that escape with `..` become `https://github.com/BigtoC/ledgerly/<tree|blob>/<page sha>/<repo path>` links pinned to that page's documented commit, with `tree` chosen when git reports a directory at that commit.",
+      "evidence": [
+        {
+          "resource": "repo://.github/scripts/openwiki_to_github_wiki.mjs#L81-L100",
+          "version": "repo-lines-v1:sha256:3897927d29407ae8d8ec5e71d136e316f0ef3e70dd1affea4759264a7eb4b0da:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2YmY1YjM3N2NhNzkwYjViYjViMjNhOWI3NmYyMzMyOWIxMmRmMGNhNDNmYWQ0ZDU4YWQ1ZDhlNWIwY2QzNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwNGNkMjM3ZGRmNWNlNjc2Yjc5NzU4MzljNThjZGNiMGU0YTc0MGEwYzU0MzZlNjI2ZmM3MjI5ZDI5ZDY0YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyYzMyYmU1ZGJhZmJkMjgzNTU1ZDViODc5ZGZiZmI1NmFhNjY0OWU4MGJkYzM2Mjk4M2JhNzU3MDZhNjhkODAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_47def13e045a47d9af70a35faf157593",
+      "statement": "A wiki link whose target page is missing only warns through a `::warning title=OpenWiki link::` annotation and is left unrewritten, except that when exactly one existing page shares the target's base file name the link is redirected to it; a repository link missing at the page's commit warns and is still emitted as a `blob` URL.",
+      "evidence": [
+        {
+          "resource": "repo://.github/scripts/openwiki_to_github_wiki.mjs#L86-L99",
+          "version": "repo-lines-v1:sha256:bdf9c0a9e2f1c4a5b90fbaf99399d0eb0d1c3362445f92eb88148c322ff867b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlODI1M2ZlMmEyOGM3YTc5OTE2MGM2Y2MxZmNlMmI4MWQ1NWE1NDViNDRmMzJmNDFlY2RmYTU1ODZjMDU3MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0ZmMxNGRhODE1NmVjYmE5NmUyZjU3OWI1OWU3MWY5YTdkMWZmMjY4YzhiNzBjOGI1ZWQzZTk0Mjc5ODY1YzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5MjIxNzU1Yjk1ZDMxNTMyNGQxMmY1ZGE0ZDg0NjhkMzc3OGRiZjg3ZjRkOWJlMDVmYTc4N2YyYjU3YjdmZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzZjQzZTRkYTIxMzhiZjQ3M2ZmMzhiZjcyNmUzYWU0ZTZhYjJlZTg4MWU3NTQ1NTNjNGVjNWE5NzFhYWQ4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7766aa72c51e4174a32ff8ce28fa07c6",
+      "statement": "Link rewriting leaves fenced code blocks and inline code spans untouched, rewrites reference-style link definitions, and drops lines that are exactly `<!-- openwiki: ... -->` generator notes from the published page.",
+      "evidence": [
+        {
+          "resource": "repo://.github/scripts/openwiki_to_github_wiki.mjs#L102-L130",
+          "version": "repo-lines-v1:sha256:7a36760f99e60f0daea552d530767a840ef1f2bc23a756f039d2e6a069c8ae1d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjMDY0NTI5ZWVkNGJjMGFjNDYxNWE0MDZjZTE2ZjY0ODIwNjU1ZWIxMWVjZWUxMGUwNWY3N2U5YzU4ZTY3NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5ZjAyYjU5YWZkMmZhMTEwNDM3MjBkNzVkMjYxZjM1ZmVjYjM5NmQxYjczMDJlYTY5MWQ5N2MwOGJlNDFiNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3MWZmNzgwYTlmOGMyZmViZmFkOTk1NzU0ZTVjMzM0MDgzYjY1OGYzNmFjZDUyZmVlOWU0NmFlMTFiYzFkZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e2b4f4b40854a5185b9904430ae4001",
+      "statement": "Frontmatter `resource: repo://` entries are rendered as a collapsible `<details>` Sources block listing each file at the page's commit, and the OKF frontmatter itself is not published; only the title is reused, for the sidebar and for index-page headings.",
+      "evidence": [
+        {
+          "resource": "repo://.github/scripts/openwiki_to_github_wiki.mjs#L132-L153",
+          "version": "repo-lines-v1:sha256:3caa4f61509465d48057c7cbf4559bc76d07dcc08d18c2eb7be646dfa3e8fda3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwMWZkZWYxZTVmNWI5YjQ5MDU1OGJkODk3MGI2NGI5ZTAyZjUyNTZiOGRjOTRhY2E5ZThiMDI3ODhkY2YwZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhZTkwYmExNzRmODIwNzNhM2Q4NjdkNDNmOTY3NDlhYzU5YmFiODM1YjYzMDg2ZmM1ZmFmYTUxMjU2MGU2YjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2OWI4NWJiZmQ3ZWJiMGYwZGQ2YzAwOWIxZTRhZTViYzZiYmFlMGIxMTZjMWMzOTc2M2NhM2UxZDk2NjgyYjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7befd4eae42647c9b883f09441e78822",
+      "statement": "`_Sidebar.md` is rebuilt each run from a `Home` link, any root-level pages and one bold heading per source folder (linked to that folder's index page when it exists) followed by its member pages, and `_Footer.md` is a constant notice that CI regenerates the pages from the `openwiki-source` branch.",
+      "evidence": [
+        {
+          "resource": "repo://.github/scripts/openwiki_to_github_wiki.mjs#L155-L166",
+          "version": "repo-lines-v1:sha256:cf7e15e2be7a797d129e3af324db9eb775707a678d91eda0f1afe2d10bfe3ba1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNjJjOWRiNWRmNjQyMzllZTc5ZTRkNTk2YzZjMGVlODg5NzcwNjAzZDcyYzZjNDJlODA0NmEzODhhNGY5MTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3NmU3N2M4M2NhZDM4YjdmZGE1MjVmMzM3ZTdmNWU3MWYzZjc0YzE4YjFlNDUwMWZmZTQ2MmFkNzEzZTlmZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NTY0MjQ0MTcyMjYxZTIyYmM5YzQ0NDliYzQ1MDY4MzU0MTI0Nzk4NmNjMjNiOTUwYTYzM2UwODQwMTI5MzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1ZTgzZjMzZThhZDdmYjBmMDlhYWM0MGYzNzJlMjgwNzg0NzQ2NDVkMTc4MTM5Nzk4ZTdiMDljYmVjMDQ5NDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b390fd5be77a47c58bf6e66b492e4422",
+      "statement": "Section and member ordering comes from the two-segment `dir/name.md` links in `quickstart.md`'s `## Page hierarchy` section; renaming that heading or writing non-matching links silently falls back to alphabetical order, and the section has no effect on which pages exist.",
+      "evidence": [
+        {
+          "resource": "repo://.github/scripts/openwiki_to_github_wiki.mjs#L155-L161",
+          "version": "repo-lines-v1:sha256:8f1a595c8a2880b53d42b9429c8fd92f4f649f5c13b691bc3fbbc8ec90acba1a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDE2MmM5ZGI1ZGY2NDIzOWVlNzllNGQ1OTZjNmMwZWU4ODk3NzA2MDNkNzJjNmM0MmU4MDQ2YTM4OGE0ZjkxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE2YjhhNTM3MWJhMDNhNGUyNmY1ZTJlOTM2NWVhZmY4ODY3NDM0MzM1Y2RlNzE3YTUxZWJkNmQ2Y2M2NjI5MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk1NjQyNDQxNzIyNjFlMjJiYzljNDQ0OWJjNDUwNjgzNTQxMjQ3OTg2Y2MyM2I5NTBhNjMzZTA4NDAxMjkzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjM5NzI5YmEyNTM5YTIwZTlhY2ZkNGIyNGFjZDI0MzZlZWY5NWZiMDllNjhiOGI4MTY0YWVlNjEyNDI2Y2EyNSJ9"
+        },
+        {
+          "resource": "repo://.github/scripts/openwiki_to_github_wiki.mjs#L47-L52",
+          "version": "repo-lines-v1:sha256:9b37c4a877fcedf73c959fb0e0de9e332cf80bdbb2c9a562ef8496d3495de5a8:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDY1OTYxYmMzZTAxMjNkZjk4YWY1YmE3M2I2ZGU0MjZjN2E0MjBiZDc3MTFjMmMyYjQ2YzYwZWU5MGIzMDYxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY1ZmJkZTYyNTUxMTM4NzMyMWRiZDVmY2NmNTYwYzc3NTkyMDliZDY0ZDQ3NDNlYWNlNTdmMWE2ODY4NDMyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDQ2MzBkOWYwMTU4YTQzNzU4NGQ0NzI1MDdmYWM0ODhjNzhhMjFjYWZhOGY3ZGNiOGNmMGM1NjkwMzY1N2E2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjkyZjYzOTdiZWQ0ODdlZjBkZmVmNjU0NzllYjFlZGU3Y2RkOTEzYWNmNmIyYWRmNjAxZjY2NWU5NWRhMmFjOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c2147121e9fa4a8c911c79b03eac8fdb",
+      "statement": "Writes are idempotent with respect to commit pins: the converter compares old and new text with 40-hex SHAs and `<code>sha7</code>` spans stripped and keeps the existing file when nothing else changed, so a run that only moves the documented commit stages nothing and pages keep their earlier pinned SHAs until their text changes.",
+      "evidence": [
+        {
+          "resource": "repo://.github/scripts/openwiki_to_github_wiki.mjs#L139-L145",
+          "version": "repo-lines-v1:sha256:1847fcc55e14c52c46638d44e31a9b9406c9d5d8071c6940c25c1ca442166a5e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzk2ZmRhMThkMTllODdiMTM3MzQ3N2IwNzFlYjNjMDk4NTJmOWRiNDVlMTQwMWFkNTRkYzk1MjE2MzVkMDBjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTE3NzU0ODdlMWUwNGI0Y2I5YjViNmJhODIzNzRkMzJkZjJmM2ZmYjg1ZTAwMTQ1NTJlMWIyNmUwYTExNTc1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2NkMTZhMDE2NjYxMWFiNWE0MDVhOTIyMGMxOTUwNjliYjlkZTFiY2U1MWJlZmM5NzFlZmViM2UyODAyNzlkYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c55f9bbf0f94c73a8be711f59b3a46d",
+      "statement": "After writing, the converter deletes every `*.md` file in the output directory it did not produce in that run, so a renamed or deleted source page disappears from the wiki and hand-edited wiki pages are overwritten or removed, while non-Markdown files are left alone.",
+      "evidence": [
+        {
+          "resource": "repo://.github/scripts/openwiki_to_github_wiki.mjs#L168-L168",
+          "version": "repo-lines-v1:sha256:273ab81e998fc5761edd896c7a1d967b6c87a0fecb7d2ed63dce07d71cb0582f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjczYWI4MWU5OThmYzU3NjFlZGQ4OTZjN2ExZDk2N2I2Yzg3YTBmZWNiN2QyZWQ2M2RjZTA3ZDcxY2IwNTgyZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjczYWI4MWU5OThmYzU3NjFlZGQ4OTZjN2ExZDk2N2I2Yzg3YTBmZWNiN2QyZWQ2M2RjZTA3ZDcxY2IwNTgyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjczZDNkNGRhYTIwYTA0NmJiMmYxMWE2NzRlYjVjYTQyZWU4ODkyOTZkYjcxNDEzOWZlMWQzZTIyZjE1NzY1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjEzMDFjOGFjZDk5MDNhOTRjNjZkMDY0NjI0NWRlNGUwNWRjOTE1YjIwOGFmMzNlMmY3YTc3MzIwNWRkNTY0YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_36cbabb1bc68468db8f6f24c5b3b81eb",
+      "statement": "`check.yml` ignores `.github/scripts/**` and `**/*.md`, so a change to the converter or the workflow's agent-instruction pull request triggers no Flutter gate and a converter change is first exercised by the next `openwiki-update.yml` run.",
+      "evidence": [
+        {
+          "resource": "repo://.github/scripts/openwiki_to_github_wiki.mjs#L1-L14",
+          "version": "repo-lines-v1:sha256:89dea3398c18e143bed727b9651c664244e483e65e61e91b1df8f4c3ed26742a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MGM4MTMxY2RlNzYyZDY0MThhNjIxZDMzYTEzMDcxZjI1Y2U4ZWEzYjRlNTE3ZmNkZWVkY2ZkYWQxYWRiMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViYjU2ZmMwYzRlYmRmNWY0ZjkyOGUzNjRhZWRmMjg3MDQ0OTU3YjFlYzc3N2FlN2E0ZjcxYjBkOWRmY2RkYjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1OTlkNjBjNzhlMjVmY2U5NWU4ZTU5ODU2YTY5NDIyMTM1NmIyMjYyNThlZDAzNGRmNmZiMzhmYTM3YmI0ODgifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/check.yml#L3-L21",
+          "version": "repo-lines-v1:sha256:0910a08c1957a219d4610e4f435d0497890a5d6d6d362abd9e4438bcfa27c876:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0NDIyMWNkOWVkNDk5ZmNhYWY1MTMxYzM4ZDdiZTc5NGI1OGY2NTQzMjI2ZWFlZmEwYzc0MDAxMjdhMDAxNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmZjJkZTAyMGRkOTdhOGNhMWEzZGIwMDVlZDIyM2U2NzNjNWNkZDNiMGJiMDg2ZjhjNWFmMWQ1MDI3ZjQ4N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5NzgzOTdlZmJiNTMzY2VlNzhjMGIxYjA1ZTkyNGVkYzQwMzZhYzYwMGQwZTkxYTBhMzNhM2E0NmMwYjA0MzMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.0",
+    "at": "2026-12-17T09:50:55.933Z"
+  }
+}

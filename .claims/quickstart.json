@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5b38da2659a3471e84668c052ec44973f63e3d4a7a71ef2bb8342caca8e83f4d",
+  "pageVersion": "sha256:7f456d7fd21f6fc430532e9f9a3c60f7068517aea3862a9a5a97834fe255dcb3",
   "claims": [
     {
       "id": "claim_522661a9651f49988c0c3a830e67cba4",
@@ -55,7 +55,7 @@
       "statement": "The CI check workflow runs the architecture test suite before the full Flutter test run, so a boundary violation fails a pull request earlier than the rest of the suite.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/check.yml#L103-L108",
+          "resource": "repo://.github/workflows/check.yml#L105-L110",
           "version": "repo-lines-v1:sha256:5b025942baf917fab8b19328cc6c7d6dd1bb7c9cf4fdef425f7faca7cf498150:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODNlYWRiNmU4MWQxMjE2OGZkY2FiMzg5MGI5OTRjZTRmMWIzNzE4ZjkzMDRhMGRjNDE2ODc2NDU2N2RlMmUyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ3ZmIyN2E2ZmJhZWRiNGY3NmU1MjRlZmYyMTE2NDVjZDQ1MWI0MGZhMWJkNWQzZWZjNGUwMmNiZDgwODg4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2IxMzdjY2Q3YTczZjYyNzYxMTU0ZTRlNGJlY2U3YTMxZTk0NjBjMTMxZGU3Yjc1MzdkZTExZTZhMWU5M2Y0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGI0MzI2NGYyNTU4ZDg1NDNjYzFiZjc0ZWI5ZGE3MjVmMjU0YzE3YmZlZmU3YTAzZTgxZjg3ZDVkMzgzNDA1ZCJ9"
         }
       ]
@@ -131,14 +131,42 @@
       "statement": "Financial data must never be logged (error logs carry only the exception runtime type), and the exchange-rate endpoint URL is supplied through the FOREX_API_URL dart-define rather than hardcoded.",
       "evidence": [
         {
-          "resource": "repo://AGENTS.md#L162-L165",
+          "resource": "repo://AGENTS.md#L169-L172",
           "version": "repo-lines-v1:sha256:77e14f5f010722020cc5933c85ce798c842c5e6a8fc51a90a6c42bc10eb58d12:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTliZWI2YzdlODNjNDM2ZDQxOGI5ODczNGExYWJmOTljZTU1YWIyYzY1NDc4NzAwNGZmYmEzMGMwNmZlMWY0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTZhNDgyNThmYzk1MWEyNTIzNjc5ZjAwOTdlMDNjYjI1MjhlNGQzZTY5OWVjNzY5ODYzM2RmNTBmNTA2MzZkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDAwOGE1NjExYTc2NTY3ODdmMWE3NzQyYTMyYzRlODBjYWUwMWMzOGFiOWZlMmQ1ZDI5ZDNhYmI5NTA4YjkwMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b4e3489680846ceaf144a96de4d9004",
+      "statement": "AGENTS.md ends with a managed `<!-- OPENWIKI:START -->` … `<!-- OPENWIKI:END -->` block that the OpenWiki Update workflow rewrites on each run and proposes via a pull request on branch `openwiki/update`; that block is the only part of this repository the wiki pipeline writes to, because the generated pages live on the wiki repository's `openwiki-source` and `master` branches rather than in the gitignored openwiki/ clone.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L114-L143",
+          "version": "repo-lines-v1:sha256:b5a815e6bbc459d6b53291748492444f45f5022ac0b69185eea815f46eadd712:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4Mjc0MjY4ZmU3OTk4Y2NjMWUzYzUxN2RkNWVlYjUwMjRkMTVhZWY1MmQ3Nzg3M2QxNjM1YzQyZTU2YzM0NTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3MmQwMTE2OGE0NzZmN2EwZjk5YmJjNGUyZDA1YzYxMjkzMGEwZGRkY2NkMzRhNjc4ZDk2Y2NhYWQ0ZGE2NDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYTgyZjc4MGNmMGEzNGNjNTllN2QyM2FiMjhkZTRlMzIwNjdjMjQ1OTFjMmQwMmMyOGQ5ZmM1ZTFlNmQ5NjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L235-L250",
+          "version": "repo-lines-v1:sha256:3f65427f27766385406120665601b3866f854937467101977cfcd5ab695bd575:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMTgwZjljMTI2OTAzYmNjMzMxYWE5NTQ1NmU0OTQ0NGE3ZDRkMDExZThhMmE4M2Y1ZGM4NzAyMzkxODEyZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5Zjc4NzE0ODkzYWE3Nzk0MmNlYTFjNGEyZTAyMzFkYmI3ZmEyYTQxYTcwYzgxNDYwYTNjNjc1NjJkYTNhYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjZjhkNjBlNDYzOWU5Zjk1YTk0YjFjMWU1Y2JlZGEyZjQ1YTk3OWM1Yzg1MTFiNDk5ZDY5YjY2MDliNjU2ZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed41fc79bcd84dba88ab41952fd9ac1e",
+      "statement": "The `## Page hierarchy` section of quickstart.md and the page file paths are inputs to the publishing converter: published wiki page names are derived from each page's path (quickstart.md becomes Home, and a colliding or Overview basename gains its folders as a prefix), while the links in `folder/page.md` form between that heading and the next `## ` heading set the reading order of sections and pages, so renaming, moving or reordering a page changes published wiki page names or order, and unmatched links silently fall back to alphabetical order.",
+      "evidence": [
+        {
+          "resource": "repo://.github/scripts/openwiki_to_github_wiki.mjs#L46-L53",
+          "version": "repo-lines-v1:sha256:6bc624280dc084a1528a9624667ac1bf6d7df0b0d5eb4b9fe48adef58b871fb1:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQ1MDk1MGJiMGNkZDVlZjdjNjEzNWEzOGJiOTFhZWUxNDg2Yjk0YjdkZTIyZmRiZTg2ODRiMWY2ZjUzNDMxZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzkxMzcxMzk2NDc1MjRmZjIzM2NhMTBmNGI0ZGNhMWJiNTkwZTUwZGI4YzRjODRmMzE1NjMzM2RlYjcyODIxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjY2MjFjMTZiZWJkNmJkZWI5NWZmNzQyZDJmYjU5ZTIyMDlkZTA1ZjJkNTQ0OTZhYzNiMWJkZDU0Mjc5YzI0MyJ9"
+        },
+        {
+          "resource": "repo://.github/scripts/openwiki_to_github_wiki.mjs#L63-L78",
+          "version": "repo-lines-v1:sha256:5f018b96662fe1e9c8321eb26593a6205aa30645d276401607f11bff8d57318b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmNzgyNzZlYTY3ZmUyYzY3M2Y5NGZiYjQ4NmI4OTczZmQzMTFjNDEyMjhhMTRmNGFlNWUyNTBiNzk5MTA3ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1ODBjODRhZTZkN2FhOWZmZjdmM2JmYTJiNTFjZGU5OTI5N2MwYzMyYTBlMTVmZmYyZjZhZDE1NDlmOTNkMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4YzFjYjM5NzY2YWQwNGU2MDhjZTYxZmQ2OGU5ZDQ0OTJmMGYzOWVhNTY4NmM0YWI3YjhjMTYzYmQ4MTI1N2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzZmQwODRiYmJjMDFhMTc2YjRlNzdmMGJkZDhhMmVlNzZiMzgwNzMyNWY3NTUwZTU4Y2QyMTczNDkzMWY5MTAifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.10.0",
-    "at": "2026-12-17T07:34:21.773Z"
+    "at": "2026-12-17T09:50:55.933Z"
   }
 }

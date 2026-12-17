@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7f7a13df051706c35265ec755469d2d362a7b2a3a4bdf0464f32e9e46cb40622",
+  "pageVersion": "sha256:911aeb587a69c9a3e5f41ca930090a52374efc8d90c27a55bae4a51ac2cb14bc",
   "claims": [
     {
       "id": "claim_6a4f3ddd1d444885b008aed6f3848cd4",
-      "statement": "check.yml runs on pull requests and pushes to main, but ignores changes confined to docs/**, **/*.md, site/**, and the github-pages.yml and site-check.yml workflows, so documentation-only and site-only changes skip the Flutter CI gates.",
+      "statement": "check.yml runs on pull requests and pushes to main, but ignores changes confined to docs/**, **/*.md, site/**, .github/scripts/**, and the github-pages.yml and site-check.yml workflows, so documentation-only, site-only and wiki-script-only changes skip the Flutter CI gates.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/check.yml#L3-L19",
-          "version": "repo-lines-v1:sha256:f7e8f07c68548a22a8d9e685efd2697482d6b57ae271cdc81b9330ba259d4648:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkYTg0NjkzMjY1NGQ4NjBkMDQyMWQ4MjJiZDRkNmU2MmZlNTE1YzVmMjg2ZDk4MjM3MTliMTA2N2U0ZjI1ZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmZjJkZTAyMGRkOTdhOGNhMWEzZGIwMDVlZDIyM2U2NzNjNWNkZDNiMGJiMDg2ZjhjNWFmMWQ1MDI3ZjQ4N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5NzgzOTdlZmJiNTMzY2VlNzhjMGIxYjA1ZTkyNGVkYzQwMzZhYzYwMGQwZTkxYTBhMzNhM2E0NmMwYjA0MzMifQ"
+          "resource": "repo://.github/workflows/check.yml#L3-L21",
+          "version": "repo-lines-v1:sha256:0910a08c1957a219d4610e4f435d0497890a5d6d6d362abd9e4438bcfa27c876:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0NDIyMWNkOWVkNDk5ZmNhYWY1MTMxYzM4ZDdiZTc5NGI1OGY2NTQzMjI2ZWFlZmEwYzc0MDAxMjdhMDAxNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmZjJkZTAyMGRkOTdhOGNhMWEzZGIwMDVlZDIyM2U2NzNjNWNkZDNiMGJiMDg2ZjhjNWFmMWQ1MDI3ZjQ4N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5NzgzOTdlZmJiNTMzY2VlNzhjMGIxYjA1ZTkyNGVkYzQwMzZhYzYwMGQwZTkxYTBhMzNhM2E0NmMwYjA0MzMifQ"
         },
         {
-          "resource": "repo://.github/workflows/site-check.yml",
-          "version": "repo-file-v1:sha256:980007a0113bbfaf6fce6f6a3603e041415784c1ea3460742e31b1d815f0ae83"
+          "resource": "repo://.github/workflows/site-check.yml#L3-L20",
+          "version": "repo-lines-v1:sha256:abf8103dcd565aef4cf9fa018f41e97e8ed3e0dbdb44e68f88861f60e6c72cbc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxNDQ1MTIyNTZiMDdkMTViNDZjNDFjOTRkZGUyZmU1OTVlYWU2NDdlMDE2MzhkNDc3ZTA2YTlkMzZmMzM3OGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyYmVjYWExNWI4NTMxOTQ0NGU1MzJjNTcxZjhhNzNhZDRmNWVjMDZiMTRlZGRhNzk3MTI0NGUxMmE0NWY0YmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMjc0MjI0ZTk4Mjg4MWQ5ODFiOGFkZGZkZGM5ODgwYjJmMWQwNzgwMzE1ZDcwZDVkNTE5MWM3NWY5NWE1YjIifQ"
         }
       ]
     },
@@ -21,15 +21,15 @@
       "statement": "check.yml runs three parallel jobs (Analyse, Test, Android APK builds) that each pin Flutter 3.50.3 stable, run `flutter pub get --enforce-lockfile`, and are cancelled in-flight for the same ref by the `ci-${{ github.ref }}` concurrency group; only the Analyse job runs build_runner, because generated files are committed.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/check.yml#L110-L130",
+          "resource": "repo://.github/workflows/check.yml#L112-L132",
           "version": "repo-lines-v1:sha256:a77f797bdf785a4ca7292eb326700f2a21a0656a643a3a34bee931bda32bafcf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwMzNiYjM0YzViYzdkODE1ZDlkYzMxYWIzZGFhZDQ2MzMzMjExMDJjZWIzMDJmNzI2Zjg2Y2E0ZTc2N2ExYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhZmU5YTY0OTgxNmUzZDNjNjA0ZGYxY2ZkNmZiY2EzMzJkODJkMmRiN2U1YjI5NjI2MDJjNzBlNzk4NDI1NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiMmMyOTk2ZTcxMmUyMDg1YjExMWUwNDM5ZDhkNTEyY2ZmYjBlNGUxYmFiM2ExYTYzZWQ4OTgxYzQ4NGM4NzEifQ"
         },
         {
-          "resource": "repo://.github/workflows/check.yml#L21-L46",
+          "resource": "repo://.github/workflows/check.yml#L23-L48",
           "version": "repo-lines-v1:sha256:71860c901a93d288e88e3b27621763a9408badb47bb047f670f7fa4302ce75d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0YWZlMjRkYWYzNGQxYjVjZjgzZmNhYTNmNTZhYTRjMTA3YzA1ODAzOWM4NTdiY2I2ZDUxNmQ2MjE5NDdmMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhZGU0OTg3NzRhNThmZWU4NDc5ZWFlNTcxNTg0NDlmYjQ0ODZiOWVhMjVmODU5MzEzYmFkOTdjZGRkYThkOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlNWRlOGIwODhkZDFjMzg1M2UzMmRhMGYzNTA2MDNkMGRkYzYyYTJjM2IxYWE2OTEzY2M5NzdkMGIwODU5ZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxZjY2NTQ1ZGZkZTc0M2JkN2I4MWJjNGMwMDE4ZDcwYjA2YjM3NDRiZDdkODA5OWQ2Y2YxN2FkN2I0OTBlYjUifQ"
         },
         {
-          "resource": "repo://.github/workflows/check.yml#L80-L97",
+          "resource": "repo://.github/workflows/check.yml#L82-L99",
           "version": "repo-lines-v1:sha256:94e21e0c184599e795b78e48ea55a5190cd615f4eaac592ea85101f39227f4cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0Y2UyZDE3Mjc5ZmVlOTY3ZWI5NmMxMzU0ODZkMWU4NzBhNDU4YWZlYmJiZTk4NDY1NDdhYThhZjE1MzhlNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5MDQ4M2VhMTNmMzhlYmIwZjQ1ZWJkMDlmYThiMjBjNGFiNzg3OGRlM2Q3ZGI1ZjM3M2NmYWUzMTkwNWNmOTEifQ"
         }
       ]
@@ -39,7 +39,7 @@
       "statement": "The Analyse job detects stale committed generated code by running `dart run build_runner build --delete-conflicting-outputs` and failing when `git status --porcelain` reports any change.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/check.yml#L48-L55",
+          "resource": "repo://.github/workflows/check.yml#L50-L57",
           "version": "repo-lines-v1:sha256:63a14e108ca937e91f7098eff45cfc4d2ef002f3399b8a25842a8b4e38c1ebba:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTI3YjU1MmM2OGU0NjRlMDU0ZTg3YTM5NzM3NjliMzIzNWUzZjNjMWFlZmQ4ZGUyNmM1N2JmOGQ1M2YyNzI3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmY1NTk3OWNlNzMwMjAzM2U2YjJmZDdkODhmNTM3YTNiOGUwOTFlYTMwNWM4MTFmZmExMjc0YmY1NzY0ZWE1ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjZkYmQzMTMyMzU1ODFlMDA1Y2I5YTllODZjOTRkNjMxNzQ5MTg1NjJiMmE4YTg5ODA1ODA4OTNjODgyZTYyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTY1NDI5MDAwYjM2ZTJkNDc2OWZiY2IwNzFlNzMzOWYyNmMxYjZlNWVjMzNhMTJkNzk0ZDY1OGNiYWYyNWJhZiJ9"
         }
       ]
@@ -49,7 +49,7 @@
       "statement": "The Analyse job gates formatting with `dart format --output=none --set-exit-if-changed .` and static analysis with `dart analyze --fatal-infos`, and additionally fails if the analyzer output contains 'error occurred while executing an analyzer plugin', because `dart analyze` waits for the riverpod_lint analysis-server plugin while `flutter analyze` does not.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/check.yml#L57-L73",
+          "resource": "repo://.github/workflows/check.yml#L59-L75",
           "version": "repo-lines-v1:sha256:6961b5059ce73b97fafec07c307d0d99ac0e61ca4d456bf3fea548ee83b114b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzNTg4MTRkODVmMmM4ZTU4MzEzYjI4ODMzYjczYTU2ZmRlMGFhNDVmZjk1M2U1ZjU2OGY0MTIzODk3ZGVlMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3ZGQ2MDMwOTYxYzY2ZWRhNmQ0NjE5MzJiOGFmNjEyNTZhZTI4M2ViNDNlZjZiOTkyZDQ1YWY4NDc5MmEwZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkYzY0NzI5ZjA5ZDI0ZTU1YmNhMmZkOTNkMDllOTZiZTQzNDkzZTBlMzNiM2E3OWQ3ZmJkMTZlZTI5NzI3YzYifQ"
         },
         {
@@ -63,7 +63,7 @@
       "statement": "tool/check_riverpod_lint.sh writes a temporary lib/riverpod_lint_probe.dart containing a Riverpod Notifier with a public property, runs `dart analyze` on it, and fails unless the `avoid_public_notifier_properties` diagnostic appears, so a silently unresolvable riverpod_lint version cannot pass CI unnoticed.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/check.yml#L75-L78",
+          "resource": "repo://.github/workflows/check.yml#L77-L80",
           "version": "repo-lines-v1:sha256:16d3f328ae9ff41dd663ad71eb92f2cd6103bb9962e83f78f37a9d85f0cf3553:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTBiY2NkMDdjOGVmNjU2NzYyMmRkMTEyNzQ3YTcyZTE5OWU5YjM5ZTJhZTQ3YTUwMjU2NWNmYmNmY2M4MDllOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjMyZWE1NGQ0NTM2N2U0NDZlODk0Mzg3MzlhOWIxYzUzOGVjNjdmOGI5MzhmZGM3YTcyN2VkNzY3ZjhhMWIxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjdkZDYwMzA5NjFjNjZlZGE2ZDQ2MTkzMmI4YWY2MTI1NmFlMjgzZWI0M2VmNmI5OTJkNDVhZjg0NzkyYTBlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjg0OGYxM2E0MTJhNDQ0MGFiOWMxZTVmMDYzMzJhZGM0YmZhMWU5ZDMyZDVkNThhODRhOTY5NTM4MzMyYjhlZiJ9"
         },
         {
@@ -77,7 +77,7 @@
       "statement": "The Test job runs `flutter test test/unit/architecture/` as its own step before the full suite, and the full suite with `-j \"$(nproc)\"` because package:test otherwise starts half as many test processes as the runner has CPUs.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/check.yml#L98-L108",
+          "resource": "repo://.github/workflows/check.yml#L100-L110",
           "version": "repo-lines-v1:sha256:87454b8f1cc6aac24a8c98d75b1c8265e86db6aa1db8b00497af82ba568736b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjYTRmOWJhYjc2ZjFjMzJmOGViMDhiMjJjNzRjNmE5ZTVkMGFlYWQyMWQ5MzkyMmFhN2RkOWI5ZGUyNjdkNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0N2ZiMjdhNmZiYWVkYjRmNzZlNTI0ZWZmMjExNjQ1Y2Q0NTFiNDBmYTFiZDVkM2VmYzRlMDJjYmQ4MDg4OGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2ZGJkMzEzMjM1NTgxZTAwNWNiOWE5ZTg2Yzk0ZDYzMTc0OTE4NTYyYjJhOGE4OTgwNTgwODkzYzg4MmU2MmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiNDMyNjRmMjU1OGQ4NTQzY2MxYmY3NGViOWRhNzI1ZjI1NGMxN2JmZWZlN2EwM2U4MWY4N2Q1ZDM4MzQwNWQifQ"
         }
       ]
@@ -87,7 +87,7 @@
       "statement": "The Android job builds an arm64-only APK as a compile check with `--dart-define=FOREX_API_URL=${{ vars.FOREX_API_URL }}`: a signed release build only when all four of KEYSTORE_BASE64, KEY_ALIAS, KEY_PASSWORD and STORE_PASSWORD are present, otherwise a debug build, and it never uploads artifacts because release APKs ship only from android-release.yml.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/check.yml#L132-L175",
+          "resource": "repo://.github/workflows/check.yml#L134-L177",
           "version": "repo-lines-v1:sha256:0d2cebd29160aa65346681fa5102c442f907e1b1f869e136805b43c1851b256e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhZTE5ODQxN2NjOWY5ZTMzOGViZTdjMDY5NTI5NGFhYjFmOWI3MWRkNDY0NTVkOTAxMTg1ZTEwNTM3ODk4YzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwOTQ1ZGExMWJmNTVkYzdmOGU4NDQ1Mzg2Mjk1MDlmM2RlNzlhYzE3OGNkN2E4YTI0NGMzMDYyYzdjNTcxZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
@@ -198,11 +198,15 @@
     },
     {
       "id": "claim_f36e7d16835d44b3b2b92fb31c8011be",
-      "statement": "github-pages.yml builds with `withastro/action@v6` against ./site and deploys with actions/deploy-pages@v5 through the github-pages environment, serialised by a `github-pages` concurrency group, and it runs on push to main, on workflow_dispatch, and on completion of the Android release workflow only when that run concluded successfully.",
+      "statement": "github-pages.yml builds with `withastro/action@v6` against ./site and deploys with actions/deploy-pages@v5 through the github-pages environment, serialised by a `github-pages` concurrency group; it runs on push to main except when the change is confined to `.github/scripts/**`, on workflow_dispatch, and on completion of the Android release workflow only when that run concluded successfully.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/github-pages.yml",
-          "version": "repo-file-v1:sha256:1f0bda60d962f3ccf681183fc4338d28f59b7d307cb484cec03d4c8f719dcb60"
+          "version": "repo-file-v1:sha256:c5b1cd1d56e0096222307a8ce704ca15a8924177c0d65d6bde3ef58012977f36"
+        },
+        {
+          "resource": "repo://.github/workflows/github-pages.yml#L3-L18",
+          "version": "repo-lines-v1:sha256:4bcb0c9523211959913890da424c2bb4f09b0d17d84edf61e40e17fc10a05d3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0YTc5NmEwMWY4NDU4Yzg5OWQ1YjIyODkwZTVkZjQ0ODAzY2E0ZDgwMTdjMzg3OGQ3Zjg3OTQ0NDkxMjBjOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmNzJkYzA4MTA2MGZjMWQ3Y2QxMDc3NGVlMmYyMTAyYjBjNDkxNjRmNDA4NWIzMTY5NDdkMzZkZGFkNjE5ZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkMjc4ZjE5N2ZiZjhmZGI2MTdlMTdhMzJhN2I0MmRlYjdmOGYzZGYzNzY4NjYwZjM4ZjVkOGJlNTM3NGZlYTMifQ"
         }
       ]
     },
@@ -212,17 +216,71 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/github-pages.yml",
-          "version": "repo-file-v1:sha256:1f0bda60d962f3ccf681183fc4338d28f59b7d307cb484cec03d4c8f719dcb60"
+          "version": "repo-file-v1:sha256:c5b1cd1d56e0096222307a8ce704ca15a8924177c0d65d6bde3ef58012977f36"
         },
         {
           "resource": "repo://site/src/components/ApkDownloadCard.astro",
           "version": "repo-file-v1:sha256:096a5bfd58bc42ec6de165793b9d9f54df9873b780e91a95cbe052b20dbc4bba"
         }
       ]
+    },
+    {
+      "id": "claim_d718c86e16f942379737cad3219f87b4",
+      "statement": "Because check.yml and github-pages.yml ignore `.github/scripts/**` while site-check.yml and ios-nightly.yml filter with whitelists that do not list it, a change confined to `.github/scripts/**` triggers no workflow at all: it needs neither the Flutter CI gates nor a site redeploy, and the wiki converter script is only exercised by the next openwiki-update.yml run.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/check.yml#L3-L21",
+          "version": "repo-lines-v1:sha256:0910a08c1957a219d4610e4f435d0497890a5d6d6d362abd9e4438bcfa27c876:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0NDIyMWNkOWVkNDk5ZmNhYWY1MTMxYzM4ZDdiZTc5NGI1OGY2NTQzMjI2ZWFlZmEwYzc0MDAxMjdhMDAxNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmZjJkZTAyMGRkOTdhOGNhMWEzZGIwMDVlZDIyM2U2NzNjNWNkZDNiMGJiMDg2ZjhjNWFmMWQ1MDI3ZjQ4N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5NzgzOTdlZmJiNTMzY2VlNzhjMGIxYjA1ZTkyNGVkYzQwMzZhYzYwMGQwZTkxYTBhMzNhM2E0NmMwYjA0MzMifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/github-pages.yml#L3-L11",
+          "version": "repo-lines-v1:sha256:c304f2c764a24eb32d58ef576af19f805156367f0e91680a4851f3023d780965:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YyZmE3M2YwNzA0ODlkOTcyNGEwMjlkZmI1MDJhYTA4ODUwN2QwODU3OWJiYmNjOTRlZDkzNWMxYTA1MzMxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWY3MmRjMDgxMDYwZmMxZDdjZDEwNzc0ZWUyZjIxMDJiMGM0OTE2NGY0MDg1YjMxNjk0N2QzNmRkYWQ2MTlkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UyNzQyMjRlOTgyODgxZDk4MWI4YWRkZmRkYzk4ODBiMmYxZDA3ODAzMTVkNzBkNWQ1MTkxYzc1Zjk1YTViMiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/ios-nightly.yml#L9-L17",
+          "version": "repo-lines-v1:sha256:75bdeb79e981f92033b2033beb693106281b6506a831f9c3662e32cbcb9c0cd1:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODI5NDA2YmFhNWE4ZDliMzI2NjUxMDRmNGY4OWRhMjM0MTQ0M2IwN2U1MjU3ZGEyMDkzNTcyMzI5OTQxMzRiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGE4MDE1NmU5ZDY1Zjc1N2NkNzUwZDBkNWU4ZmE4Yjg3MTU1Mzk4YzViYjVjMGYzNGE2MDk5ZjJlNzk0OTFkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQxZGE1YWMwZjk5YTg4NTY1NjJkNTE3OTdlNmE3NWU2NGZjNjM0MzA1ZTExY2NlMTg5MmUwNzRkZTMwYzU0YSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/site-check.yml#L3-L20",
+          "version": "repo-lines-v1:sha256:abf8103dcd565aef4cf9fa018f41e97e8ed3e0dbdb44e68f88861f60e6c72cbc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxNDQ1MTIyNTZiMDdkMTViNDZjNDFjOTRkZGUyZmU1OTVlYWU2NDdlMDE2MzhkNDc3ZTA2YTlkMzZmMzM3OGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyYmVjYWExNWI4NTMxOTQ0NGU1MzJjNTcxZjhhNzNhZDRmNWVjMDZiMTRlZGRhNzk3MTI0NGUxMmE0NWY0YmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMjc0MjI0ZTk4Mjg4MWQ5ODFiOGFkZGZkZGM5ODgwYjJmMWQwNzgwMzE1ZDcwZDVkNTE5MWM3NWY5NWE1YjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_56faaa4c4a974a2db36fd7da100d7ad2",
+      "statement": "openwiki-update.yml runs on a Sunday 22:00 UTC schedule and on workflow_dispatch, is gated to refs/heads/main, and publishes the wiki rather than committing docs here: the OpenWiki sources live on the GitHub wiki's `openwiki-source` branch, which it checks out at the gitignored `openwiki/` path and pushes back to, then renders the pages with `.github/scripts/openwiki_to_github_wiki.mjs` and pushes them to the wiki's `master` branch.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L24",
+          "version": "repo-lines-v1:sha256:b1031c28d2c13c439d0cacb27260007d7d968725b91f4307838a83127bd4650a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3NzZmMmViYTZhMDY3MmI4ZTgyODY5ODEyYzIxNGJiOTVlYzcxM2RhMjU5YWYxM2VmYmRhMzkyMmZmODFhYTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2NDA0YjA4ZmU2MzJkNjIxYmI4OWFmNTIxZDJhNDBlOTA1N2M0ZmVlMWJiNzA5MjIyNjM4YzQzOGM3ODNlZDAifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L35-L41",
+          "version": "repo-lines-v1:sha256:a8361e99e922a49ca7dafa254f68cfb818639b869574468a147afd4b12f61a33:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWI5OWVkZjlhN2Q1N2NmN2U1MjFhZmJlYzQ4OGI2Njg3ZTA4MTQwMGYwYTkyMDM4YTk0ZTQ0YTU5MjA1MmU4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWFkNWVjYjk0MjUwZmU2MWNhYmFhMmJlNDMwZjIyNzZhODE5YzU5ZTAwMWY3M2YwYjc1MWVmYzVlOTIwZmNhMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjI5M2U5ZmNkZTAzYjMyZDI1OTMwODA5YjQ4NjUwMjkzZjlmNGFlYTIwMGVhNTRmMTIwOTE0ODI5MWUyZDM0ZSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L80-L113",
+          "version": "repo-lines-v1:sha256:7feaa4baa4996aba7a81153fb474db2a802c54eb88d804a1b3a499ce56c19460:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlOTM1NmJlMThjNzc4M2YwYjg2MjgzYjA2ODJjOGY4Y2JlYzkyOTE1OTI5MzgyZWMwMmQ4OGRlMzBkOWZmNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjNzA1ZWRlNjQ3NjJmN2JkNmRhY2IyZmI4NjRiNDQxZGZhZTk3NGU0Yjc5MDk3NmE2ZDdhODFlNjgwNjE4MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4YzhjZTBjOTk5ZjFlYmQ3Njg1MGM0ODEzYTRmMmZkZTllNzZmYTI2NzNjOWJjZjM4ZjNlMTJlY2QxMWQxYmEifQ"
+        },
+        {
+          "resource": "repo://.gitignore#L153-L154",
+          "version": "repo-lines-v1:sha256:685669cdb6b884632bad90c62ec544d6ff77e01ee8c612ced0b961cd4af726fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUzNTIwY2EzOWZiYzExZDJlODdjYjFjZGM3YjVjNjZjMDRjZTY1YjQzNDU4NmMyZDJjN2QyMDE2ODM0OTQwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJhNmFjNzFmOTQxNTNkMGFjMDY3ODZmYzg1MDg1NjY5NmZlNjAxZDA2N2E2OWIxNjk1NDI2OTBlMTcwOWQ3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2Q4YjNkNTM1NmMzMTk4MTMxYmQ5Y2I2ZjQ1Yjg2Mjk1ZTVlNmFhZjE4OTc0N2U2NWMyZTQ3NDRkZTcwMjA0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_28bfb037df9d4b28839abeb35eb76a81",
+      "statement": "The only pull request openwiki-update.yml opens covers the managed block OpenWiki rewrites in AGENTS.md (and CLAUDE.md when present), on branch `openwiki/update` via peter-evans/create-pull-request; rendered wiki pages are never staged in this repository, because they have already been pushed to the wiki's master.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L114-L137",
+          "version": "repo-lines-v1:sha256:6288663b0d23ed789688a10594435aafa0c217dd61506f332f93602a93e3b5ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4Mjc0MjY4ZmU3OTk4Y2NjMWUzYzUxN2RkNWVlYjUwMjRkMTVhZWY1MmQ3Nzg3M2QxNjM1YzQyZTU2YzM0NTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYTgyZjc4MGNmMGEzNGNjNTllN2QyM2FiMjhkZTRlMzIwNjdjMjQ1OTFjMmQwMmMyOGQ5ZmM1ZTFlNmQ5NjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkMjNlMjAxZTk5YzUwNDI3ZmJiMjMxMjExMjVlZjYyY2NhYTE4NzBmMzlkZWRlYjIxOGY0NWQ0NThkNmU3N2MifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.10.0",
-    "at": "2026-12-17T07:34:21.773Z"
+    "at": "2026-12-17T09:50:55.933Z"
   }
 }

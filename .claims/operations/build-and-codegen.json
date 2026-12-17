@@ -1,18 +1,26 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0385025ab38847ae5cd1c176d92eb0a5c6229ef8035e9b00f32d902185cdb7e4",
+  "pageVersion": "sha256:7273ba0393c1f632f5735f1e0690b08f9fe591b1d1841d8d3d5da967db7b013d",
   "claims": [
     {
       "id": "claim_34812c5f78334ae0b9d3811e68e4506f",
       "statement": "Generated artifacts (build_runner parts, lib/l10n, drift_schemas JSON, Drift migration-harness helpers, native splash files) are committed to the repository; the CI Analyse job regenerates build_runner output after `flutter pub get` and fails when `git status --porcelain` shows any change.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/check.yml#L27-L55",
-          "version": "repo-lines-v1:sha256:49631703c4e8c8dd4d05926e17eeb8e6390d921c3bf4946a1cd1c1d3bf756f3a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNGQ0Njc5NGY2YTZmNmU2NTZlZGQ1NGEzYWU1ZWYwZDkzYWRkNDEzODk2ODQyNmNiNmI5ZTQ5ZTJlYTdlNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmZTAzYTRjYTBjMGU3YjdhYmY4YTJjMzQ5YmFhNDQ5ZDUzYjM1M2M0ODUxODM4ZTllZjZmYzhjMGEyMTQ3NDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2NTQyOTAwMGIzNmUyZDQ3NjlmYmNiMDcxZTczMzlmMjZjMWI2ZTVlYzMzYTEyZDc5NGQ2NThjYmFmMjViYWYifQ"
+          "resource": "repo://.github/workflows/check.yml#L27-L57",
+          "version": "repo-lines-v1:sha256:89c2edfc0d9dea78208918fabc5a96dc5af5d8245ff37158f7a85e0261c6c6a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZDgwMTU0ZWQ0MmZjNWM3NzliMTMzMTU3OGI1OGI4OWM4MDFlYWNlNzRmMjRjZDQ4ZWI0YTIzNTc5NDBhOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1MzA5OGEyNjYwZGFkN2I3YzgxYjg1MmYyYzk2YWExMjIxNzMzNWVlZTgyZDI4NDFmZTI1YWUwZWI0NTZlZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2NTQyOTAwMGIzNmUyZDQ3NjlmYmNiMDcxZTczMzlmMjZjMWI2ZTVlYzMzYTEyZDc5NGQ2NThjYmFmMjViYWYifQ"
         },
         {
-          "resource": "repo://AGENTS.md",
-          "version": "repo-file-v1:sha256:3b1f6a210f13db8d3a20992140254fbcdfad139fcac142add05c87b2cde256c6"
+          "resource": "repo://AGENTS.md#L109-L121",
+          "version": "repo-lines-v1:sha256:4dbfc9ba26065aca458906d5bd63aa3eb4f01d7280e8dafa0e8fa9ff64660d38:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1MzBlNzgxZjg4ZWQwNzEyZmQ2NTc2MDAwYWEzODhlNjg5MmJkYjIxYWVhZWEwZGJkNjVhMjU1M2E3MTNkYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3YmQ5MjM2YzZjZTBmMGM4YzQzNzZkOTBhZTJkMTRmODQ5Mjc1Y2NhMWM3YWNhZjkwZGUyYTgzZTViZmRhMDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlOTczYzk1NjMzZjY0OTBjOWM5YTBiZGI2YzcwMmJlMjI5ZTM5MjJkOTc1ODcwOGEzODEyMzU1NGI4YWY5MmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmN2Y5YzcwZGNiYjBmZjQ0OTYxN2JkM2ZhMWZlMTdlMWM2YzMxODJjYmVjMmUzMmJjZDM5MTYzYjc5NDc3YzEifQ"
+        },
+        {
+          "resource": "repo://drift_schemas/README.md#L1-L5",
+          "version": "repo-lines-v1:sha256:e9ab74cfb2f2fc03a8a22969928afc3f7b843b54637a9c0855df97af5cdd135b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjc3NzgyYmNlYWU2MWQ3YjA3MTgzODU0ZTE3ZjU0Y2RiNjAxNWRkNmVhOGIxYTVmZjQwY2E5YzcyNmZhNGIxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2UzNGRhNmE2NTQ1ZjJhZjFmZjhkYTQzODRjYzcwN2JlMmQyOGE4NDYxNjc1YjFjY2U1MzRkOGM5ZWMwZWQ2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTk3NjVkNTkxNGFlZGE3MmQ4OGJhZjBhYTMwNDQ3ZmZjYzdhYTBkZmM1NTRjMDI0ZTQyZGI5N2EzY2M1ZWNhNiJ9"
+        },
+        {
+          "resource": "repo://l10n.yaml#L1-L9",
+          "version": "repo-lines-v1:sha256:5c1f1d9a91dac61d1ae18e00f90df7c0f92624623839320ed90ce2fa67eb7b1f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWUxNDA1MGM1YTA2MDhhNTNjYTA1MWZlMzhiMDkyOWRkOGE3ZDQ1NmNkOGVhZTcyOGRhMGEwYzI3M2JlN2Y5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDc3ZDFkNDE2NjljNzhhYzIyMDYwOTA3Y2NkZDBhMDQ4ZWNjNTU0ZjNjYmI4NTJjY2NmN2NlMGM5Y2FhYzJkOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDQyODY0MjEzMjg3ZWRkYmE0MzI3YmQyMjY3YTA3YmZkNzkzMTJiODJjMzZkNmQyNWQ5ZGQ5ZmE5Y2U1ZTE2YiJ9"
         }
       ]
     },
@@ -21,12 +29,8 @@
       "statement": "Any edit to a file that has a generated part requires `dart run build_runner build --delete-conflicting-outputs`, not only an annotation change, because riverpod_generator hashes the provider source (comments excluded); the regenerated files must be committed in the same commit as the source edit.",
       "evidence": [
         {
-          "resource": "repo://AGENTS.md",
-          "version": "repo-file-v1:sha256:3b1f6a210f13db8d3a20992140254fbcdfad139fcac142add05c87b2cde256c6"
-        },
-        {
-          "resource": "repo://docs/architecture/dependencies.md#L107-L115",
-          "version": "repo-lines-v1:sha256:66c3276d936a6629ff8b6665fa2343874d3bedf2f09795b18b5089887a87da06:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWI4MGE5MmMzNDIwMmNlYmUwYjNiNTlkNzZiYWMwZTNlZTc2NWM2NGFiMDg0OGU0NTM0MzE1MzhkNDM2MmY1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzUzMDVhYmFhODg3Mjc0ZThiZTlkNDZmOWIwZWFhODFiMDY2OGNjZmMwMWJhMzVjNGIxZDY5ZjI2MmIxMDFlNiJ9"
+          "resource": "repo://AGENTS.md#L109-L109",
+          "version": "repo-lines-v1:sha256:a530e781f88ed0712fd6576000aa388e6892bdb21aeaea0dbd65a2553a713db4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTUzMGU3ODFmODhlZDA3MTJmZDY1NzYwMDBhYTM4OGU2ODkyYmRiMjFhZWFlYTBkYmQ2NWEyNTUzYTcxM2RiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTUzMGU3ODFmODhlZDA3MTJmZDY1NzYwMDBhYTM4OGU2ODkyYmRiMjFhZWFlYTBkYmQ2NWEyNTUzYTcxM2RiNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGU5NzNjOTU2MzNmNjQ5MGM5YzlhMGJkYjZjNzAyYmUyMjllMzkyMmQ5NzU4NzA4YTM4MTIzNTU0YjhhZjkyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWZjOTMyMjM4OGZlZDQxMTg0ZDEwMzI1OTkyNTJjZjA3OGI4MWVjYmI2NjhhNjc2MmNkNWVkMGJlZGQ3ZTk5OCJ9"
         }
       ]
     },
@@ -35,12 +39,8 @@
       "statement": "A stale generated part does not fail compilation but makes runtime behaviour disagree with the source: a `keepAlive: true` added to a provider's source without regenerating left the generated provider autoDispose, and the `dependencies` list that the runtime scoping assertion reads exists only in generated files such as `router.g.dart`.",
       "evidence": [
         {
-          "resource": "repo://AGENTS.md",
-          "version": "repo-file-v1:sha256:3b1f6a210f13db8d3a20992140254fbcdfad139fcac142add05c87b2cde256c6"
-        },
-        {
-          "resource": "repo://docs/solutions/best-practices/adding-derived-riverpod-provider-to-scoped-analysis-screen.md#L55-L59",
-          "version": "repo-lines-v1:sha256:3f364dd003ac790a8540b1a48de9c7c6f0d5e64bc68d4d3cb668e8b4d3577e9e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGEzMmU3YWQyZmI1ZTAzZjY3ZWM5OThhZjE2YzFjNDYzNTFhNmQyMzZiMmQ2NDQ3NTgwNzkwMGRmMTM2OThmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDc2ZDA0NTMwMjBmYTk4YWFjYzc3ZjlkMGRhMmM1NDFkNDI2ZDFhZjk4MzFiZWFjYTk2YjhhYjkyMDdjNDA1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjJkNWI0MTNjZDAwYzZiZmZiNWE3YTk5YjJjMTE3OWQwOWM5NTViMTE2MDY3MzUyMTBhMTU2ZTRmOTI1NDQwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQwM2Q5OWUxMDc3ZTk2NmVkMDk5MGFlMmMxZjM3YWEyOWRlZTQ0MmRlNmQzZTQyMGIxNWY1MTI5OGE0MDY1NiJ9"
+          "resource": "repo://docs/solutions/best-practices/adding-derived-riverpod-provider-to-scoped-analysis-screen.md#L59-L59",
+          "version": "repo-lines-v1:sha256:476d0453020fa98aacc77f9d0da2c541d426d1af9831beaca96b8ab9207c4053:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDc2ZDA0NTMwMjBmYTk4YWFjYzc3ZjlkMGRhMmM1NDFkNDI2ZDFhZjk4MzFiZWFjYTk2YjhhYjkyMDdjNDA1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDc2ZDA0NTMwMjBmYTk4YWFjYzc3ZjlkMGRhMmM1NDFkNDI2ZDFhZjk4MzFiZWFjYTk2YjhhYjkyMDdjNDA1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmQyMzkzOGY5MmY3YjA3NmFjMzBhNTI0MDE5MTg0ODMxZWQyZGFhODVhMmU0ZDQ0MzYwM2I5ZmU4MmVjZWM0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQwM2Q5OWUxMDc3ZTk2NmVkMDk5MGFlMmMxZjM3YWEyOWRlZTQ0MmRlNmQzZTQyMGIxNWY1MTI5OGE0MDY1NiJ9"
         },
         {
           "resource": "repo://docs/solutions/runtime-errors/riverpod-cross-provider-dependencies-assertion-2026-05-10.md#L55-L55",
@@ -135,8 +135,8 @@
       "statement": "The light and dark native-splash entries must not point at the same image, because flutter_native_splash copies each entry separately and duplicate entries once shipped three extra 704 KB copies of the asset.",
       "evidence": [
         {
-          "resource": "repo://AGENTS.md",
-          "version": "repo-file-v1:sha256:3b1f6a210f13db8d3a20992140254fbcdfad139fcac142add05c87b2cde256c6"
+          "resource": "repo://AGENTS.md#L149-L149",
+          "version": "repo-lines-v1:sha256:53323cb3395d80d932270cd12949158a96f4125943211fa9cb272e4232e73721:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTMzMjNjYjMzOTVkODBkOTMyMjcwY2QxMjk0OTE1OGE5NmY0MTI1OTQzMjExZmE5Y2IyNzJlNDIzMmU3MzcyMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTMzMjNjYjMzOTVkODBkOTMyMjcwY2QxMjk0OTE1OGE5NmY0MTI1OTQzMjExZmE5Y2IyNzJlNDIzMmU3MzcyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzE5NmI2YzAzZmI2MDUyYTc2YjE5Njk3MmQ5MWI0MjMxZTkxOTNkNGEzOTkwZjA0NDkxOGUzMDNhN2ZlMzZlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjQ0ZDI4NDUyZDM3MGE3MTRkZTg0MGVlYzVlY2IwMjBlYzEzM2M2MTU2OGRjY2M4YTcxMjAyZDk3NzA0ZDNlYSJ9"
         },
         {
           "resource": "repo://docs/solutions/performance-issues/flutter-performance-audit-riverpod-lifecycle-and-emit-path-fixes.md#L162-L162",
@@ -146,19 +146,35 @@
     },
     {
       "id": "claim_5041800117aa45bab9cbe84dc72a7ede",
-      "statement": "`pubspec.lock` is committed (root .gitignore ignores `*.lock` then re-includes `!/pubspec.lock`) and every workflow runs `flutter pub get --enforce-lockfile`, which fails if the lockfile is missing, disagrees with pubspec.yaml, or would change; a dependency change commits pubspec.yaml and pubspec.lock together.",
+      "statement": "`pubspec.lock` is committed (root .gitignore ignores `*.lock` then re-includes `!/pubspec.lock`) and every Flutter workflow — all three jobs in `check.yml`, `android-release.yml` and `ios-nightly.yml` — runs `flutter pub get --enforce-lockfile`, which fails if the lockfile is missing, disagrees with pubspec.yaml, or would change; a dependency change commits pubspec.yaml and pubspec.lock together.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/check.yml#L36-L38",
-          "version": "repo-lines-v1:sha256:7b8fbf08d07a3a6a270aed63bd907cb5f5ed18ffb27fac5d7ede06448a2c1547:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGI0ZjE4YjAyNTIyYmVlOTE0N2NlNzc0MDA2NDBiY2QxOWQxNjlmNzMyMTg5OGE0NjIzYjk2YTE2NmY2ODcxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIzMmI5ODcyNjNkZjIxNjNlNzI2ZDQ4YjkyZjZmOTY1MTQ4Y2I2YjZkMjgzMTc5MTUxNGM5MzlmODM3YTE0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDg2NmNhY2VmYWMzMmJjOGMzOTcyM2E4YjZmZDRhMzQzMzcwZDhlZmQ0MDNkYTU3ZTFkYWExYzM5N2E2ZDUyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDM3NWU1YTI4YWJkNDEwNmExMGY3YmRkOWFkMDIwNjcxNjM0ZGU3ZTI4ZTczZTZmZGIzOTMxMmU3ZGEyOTc0OCJ9"
+          "resource": "repo://.github/workflows/android-release.yml#L46-L47",
+          "version": "repo-lines-v1:sha256:af0e8538e3ec459a99572eff2b01b3c9f0fdc228ec8bb8880cc34ff6a40f1be6:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTM2NzIzZjdlOWQ4NjdhYThjMGQ4MjVlZmRlM2ViNzFhMWRkMWIzOGMyNjFmMWY2ZDI0YjBlYTlhNDdkZGU2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFkZTQ5ODc3NGE1OGZlZTg0NzllYWU1NzE1ODQ0OWZiNDQ4NmI5ZWEyNWY4NTkzMTNiYWQ5N2NkZGRhOGQ5YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWZlYjQ2ZWI0OWM5ZTcwNjQ0YmQ2M2MzYjI4NGFkMzJkMTcxOGVjNDg2ZDFhYWVjODdjOWQwNGEzYmIyNmViZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODg4ZTMyODgyODgzNjQ2M2ZhYzczMDJlMDYwYmI2ODdhMjRiNDdmMjM2MWRhYTQ5NTk2MzRlZDNmZDYxNmQyOCJ9"
         },
         {
-          "resource": "repo://.gitignore#L1-L6",
-          "version": "repo-lines-v1:sha256:c5e5734ec0c2f13972aa05114779f980be9673fa719a516e70faa737a314b114:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFjNGNlNjQ2MWJkMzU4NGY4MDg2NjQzMzVlMWY5OWZlMTE2NzIyMjQ3MTQ5MGZhZTVmOWJlMjFjNDk3YjEzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjEzMTQ1MDc1OTI2NTBmZWNkYjgxNGJmYWI1MWYxOTYwYjQ5ZDA5YzFiYzY1MTlmYzRiZDk4ZGY5ZjFmNDhjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjE1YmI3N2IyZmUyNTk1Mjg4MTA1MGJhNmJkOGEwNTk2ZjBlODQ4MzEzMjczYzA1YmVmZjJkZWM0Nzk1MmFhYyJ9"
+          "resource": "repo://.github/workflows/check.yml#L133-L133",
+          "version": "repo-lines-v1:sha256:b00bc93a2a072406bbbcb6215ade1d602d56769ef316a4de68508a61f75ab480:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAwYmM5M2EyYTA3MjQwNmJiYmNiNjIxNWFkZTFkNjAyZDU2NzY5ZWYzMTZhNGRlNjg1MDhhNjFmNzVhYjQ4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAwYmM5M2EyYTA3MjQwNmJiYmNiNjIxNWFkZTFkNjAyZDU2NzY5ZWYzMTZhNGRlNjg1MDhhNjFmNzVhYjQ4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWZlYjQ2ZWI0OWM5ZTcwNjQ0YmQ2M2MzYjI4NGFkMzJkMTcxOGVjNDg2ZDFhYWVjODdjOWQwNGEzYmIyNmViZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGRmNjA4Y2IzZmE5OTNjMjI5YjNkMzEwYjE2ODg4NGQ2ZmNkNDc4M2RjNDllMmM2NDJhMGZmYmRiMDFkZDJiYSJ9"
         },
         {
-          "resource": "repo://docs/architecture/dependencies.md#L117-L123",
-          "version": "repo-lines-v1:sha256:325c9b48ffed15213aa05cc096cb5400892628f52b3bd0288803103a37bf2c6e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWY1OGVmNDJlYjBhYTQyZjA4MmQ4N2M1OTExMTliMDg3ZGFkYTE3MzBlODYxZjlhZDRlZjM1ZGFkYjljZmExZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://.github/workflows/check.yml#L47-L48",
+          "version": "repo-lines-v1:sha256:af0e8538e3ec459a99572eff2b01b3c9f0fdc228ec8bb8880cc34ff6a40f1be6:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTM2NzIzZjdlOWQ4NjdhYThjMGQ4MjVlZmRlM2ViNzFhMWRkMWIzOGMyNjFmMWY2ZDI0YjBlYTlhNDdkZGU2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFkZTQ5ODc3NGE1OGZlZTg0NzllYWU1NzE1ODQ0OWZiNDQ4NmI5ZWEyNWY4NTkzMTNiYWQ5N2NkZGRhOGQ5YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjIwOTMxYzc3ZGNkODcwYjgxMTIyNGQwZGNhYTUwYTZjZjgzMjQyZmFiMzAwYzFkMzYwYzk5MDEyNGM1ZjFiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTFmNjY1NDVkZmRlNzQzYmQ3YjgxYmM0YzAwMThkNzBiMDZiMzc0NGJkN2Q4MDk5ZDZjZjE3YWQ3YjQ5MGViNSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/check.yml#L97-L98",
+          "version": "repo-lines-v1:sha256:af0e8538e3ec459a99572eff2b01b3c9f0fdc228ec8bb8880cc34ff6a40f1be6:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTM2NzIzZjdlOWQ4NjdhYThjMGQ4MjVlZmRlM2ViNzFhMWRkMWIzOGMyNjFmMWY2ZDI0YjBlYTlhNDdkZGU2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFkZTQ5ODc3NGE1OGZlZTg0NzllYWU1NzE1ODQ0OWZiNDQ4NmI5ZWEyNWY4NTkzMTNiYWQ5N2NkZGRhOGQ5YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWZlYjQ2ZWI0OWM5ZTcwNjQ0YmQ2M2MzYjI4NGFkMzJkMTcxOGVjNDg2ZDFhYWVjODdjOWQwNGEzYmIyNmViZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTFlMDEyMDg3M2NmOWVjMmQ3MmE4N2M3NGQzMzI0Mjc2YmFmNGJmMTYwNjZhOWQ4ZmJiMTk5Y2Q4NzUxMDFlMyJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/ios-nightly.yml#L34-L34",
+          "version": "repo-lines-v1:sha256:b00bc93a2a072406bbbcb6215ade1d602d56769ef316a4de68508a61f75ab480:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAwYmM5M2EyYTA3MjQwNmJiYmNiNjIxNWFkZTFkNjAyZDU2NzY5ZWYzMTZhNGRlNjg1MDhhNjFmNzVhYjQ4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAwYmM5M2EyYTA3MjQwNmJiYmNiNjIxNWFkZTFkNjAyZDU2NzY5ZWYzMTZhNGRlNjg1MDhhNjFmNzVhYjQ4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWZlYjQ2ZWI0OWM5ZTcwNjQ0YmQ2M2MzYjI4NGFkMzJkMTcxOGVjNDg2ZDFhYWVjODdjOWQwNGEzYmIyNmViZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzkxMzIzMmU0ZDViMmM0YmYyMTk2ODM5ZjU2OTQzN2ZlODZkNThhMjIyYWRiYTIwNjY0ZTIwMWQ0OTIwZWI4NyJ9"
+        },
+        {
+          "resource": "repo://.gitignore#L3-L6",
+          "version": "repo-lines-v1:sha256:5ecc9f04a301d2e0e189d25f888dccfafd6d057079481c8c08d3a364b9d632ab:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjM4MjUzNTk5NTBhOTAzNmE5MjhkODg4ZmIxZDRjYmE4MzRiZjhmMzFkNGE3OWNlYTJkZDc5MDQyYzkwOWY2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjEzMTQ1MDc1OTI2NTBmZWNkYjgxNGJmYWI1MWYxOTYwYjQ5ZDA5YzFiYzY1MTlmYzRiZDk4ZGY5ZjFmNDhjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQxZjFlNDM5NjY3N2ZkNTllNDcxZWYxYWNiODc5MTMyOGMyYWI1NjZjOGM5OTNlMWYzNGVhYmMwZWY2MWU5ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjE1YmI3N2IyZmUyNTk1Mjg4MTA1MGJhNmJkOGEwNTk2ZjBlODQ4MzEzMjczYzA1YmVmZjJkZWM0Nzk1MmFhYyJ9"
+        },
+        {
+          "resource": "repo://docs/architecture/dependencies.md#L118-L121",
+          "version": "repo-lines-v1:sha256:a734d1cf50b4a65b50a76f3515f614ac9d572532c259adaf7f111fc5d800eb53:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2QxNmUxNjYwMWIwZWRkYTllNjA0MDg3ODkyMzdiZjdmZWU2MGI2OTc2YzNhNzhmMWYzNGQ3ZTFkNTc4NTVhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDFiOGUzNGJmNWMxY2VjYzg5MjkwYTY5OWY5NGU5ZjA1MzRmNTMyNDcwNjU5MDIzYWVhNGVjYTkzM2UwMDRiNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTMzNDcyZTQwYWRlNmJlYzcxOTcxOTRlODE4MDM2YTIwMjhiNjM1MjAxOWJlMTIzMGUxODA5MmFmMDg5NjBhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmZlMzc1MGM4MDM0NjhhNzEyN2I3MzkwOGFhYjJkMjkyNWRmOWRlODFlZTdjZGYzZmU1Mjg1YjQ3NTI3ZjcwZiJ9"
         }
       ]
     },
@@ -181,16 +197,16 @@
       "statement": "Flutter bundles a dependency's fonts and assets even when the app never imports them (the unused `material_symbols_icons` cost about 34 MB), so assets are listed by file rather than by directory — `assets/splash/sun-splash.png` is listed explicitly so the folder's README.md is not bundled.",
       "evidence": [
         {
-          "resource": "repo://AGENTS.md",
-          "version": "repo-file-v1:sha256:3b1f6a210f13db8d3a20992140254fbcdfad139fcac142add05c87b2cde256c6"
+          "resource": "repo://AGENTS.md#L147-L151",
+          "version": "repo-lines-v1:sha256:91713fdede0142d05001419efaa657bc103456388233698255fe1c38d42acef4:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdjYTc1ODBlODk2NjZkNmIyZTFlZmUyYjY0NjcwNDk0YzI5NmFkNzc2NTkzNzE4ZGZjZTc1Y2NiMGM3MWMzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzViNjg5ZTQ4MmE4M2E3ODY1NWUwNWVlZGNlZGFmMjA5ZjBhYTYwMDBlNmZmMGUzZDhhZGNiYjJlMzE0MmEyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmI2ODc1ZmU4YTU3Y2UxNzUzYTE5ZTVmMDQ0YzM2NGFmNzEwNTdkZGExYTg0OTY3N2FkNDYzYWY0YTM5ZTE3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWVlN2QwODRlOGY2ZTE2OTMyZDM0NDY3YjJhZWMwOWNiZTFlNWEyMTlmMGIzYzhmZWUzYzZmY2ZkNDc4ZGQyYiJ9"
         },
         {
-          "resource": "repo://assets/splash/README.md#L1-L20",
-          "version": "repo-lines-v1:sha256:3ff27895bc5420afdbf560f28d7d1b1a89affd290684fca513454328649e898f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmMjUyMjZjNTg2MWQ0ZTM4ZWViZjIyZTk0ZTYxOGFjMDgyMjcyYjkzNTRjZjBjNTc3ZDFjMzc5ZDA2NWMyM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3ZGFmMmQ1YWYyYTc5ZjZjNmNlYzNkZjAwOGYyNzM4YjhkMjcyYjQ4MGJhYWNmZWU2M2RiYmUzOGM0Y2UzY2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5NWU5MmFkOGY4ZGJiMzk3NTcxZmQwNjE3OGRmNGE0NjllMDM2MGRlODZkMTJhODAyNGFkOWRlM2YxYTdiMTUifQ"
+          "resource": "repo://docs/solutions/performance-issues/flutter-performance-audit-riverpod-lifecycle-and-emit-path-fixes.md#L51-L51",
+          "version": "repo-lines-v1:sha256:11e86ff0ca9b07e59f7f0a2554b09c772be7aaa597197382eb71a22a64591404:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFlODZmZjBjYTliMDdlNTlmN2YwYTI1NTRiMDljNzcyYmU3YWFhNTk3MTk3MzgyZWI3MWEyMmE2NDU5MTQwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFlODZmZjBjYTliMDdlNTlmN2YwYTI1NTRiMDljNzcyYmU3YWFhNTk3MTk3MzgyZWI3MWEyMmE2NDU5MTQwNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJiMTA3MDI0MTE0YTU3YjlhZDE4NWIyNjk2MmEwY2EwNzMzNTFlYzdmNDhmMzE0OTUxMDQ1NjEwOGFlN2EwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDg2YzNjNDE0ZjRkZmIyNzk4ZTMxNzRkMmM5N2ZlMTc5NDk1YjViODFiNDRkMjkzZDhkZTQ1MTUyYWNiODcyNyJ9"
         },
         {
-          "resource": "repo://pubspec.yaml#L96-L101",
-          "version": "repo-lines-v1:sha256:08e56bd7c6335482626ad1b473469c854ffc813a60ff25954c43432dd5d61bbf:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQxMWZmNzhlYTA5Y2ZmNmI0NmUyNWI3MzZlMmM1M2NmNGRmYzI5YzRmMjkxZWQ5ZmNjOTgwMDQ1YTBkYTllZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDBhODVkOGEwMTJiNzI3YzU1NDFhYThiZTFkYTcyNmQ4NTg3OTdmNDI2ODAyNzYwMDk2NzM2NDdhYTA1M2EzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTJhZDM5ZmRjNzMzMGNkZGVjNmZiZGZmOWJjYzc5ZGY4NzVmM2E1YzQwZmRmOTBiNjA3ZDMyMjU5MTdkMzk2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzhkYzJjNDE2NDFkNzgxODcyM2QzMzI4OGI4ZmQwYmQwMzVkMGExNzQ4ZWE2ZTJlNmVlYTVlMWVlZWRlYmY4NCJ9"
+          "resource": "repo://pubspec.yaml#L108-L112",
+          "version": "repo-lines-v1:sha256:153d82dfdb2e57c9a8866850b81440565e392e4c1bda463dcc5a627b1d7bd35d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTFkNWYwMzI4MDVlYmE1ZDY0YzEwNTU2MDcyZDliNjM5ZmI1NDBjMzgwZmU1M2VjNWQ0ZTg4N2EzMTFkYTY1NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTdlYjEwYTUyYjRlNmRjYTA2MWRkNGYyZGEzMDRiMzBiNTFiYzYzMGRiNzdlYTdjMzNiYzc3ZjZkOGZkOTRhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTk1ZGRjYjhkN2U1ZTE2NDY3MGIxNjY0NzRiYWIzNGQ5ZGE5ZWMyZTk0NmQwYWQ5YzRkMTA0MDIxNjA5NThjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhiOTBlZTgzZGI1NGIzZjZiY2U4NmM3NWYxMzEwOGRmYzRiMTkyZWE4YTFhODdkNDkzZWU2MjM2N2JiNDdjMiJ9"
         }
       ]
     },
@@ -245,7 +261,7 @@
       "statement": "CI runs `dart analyze --fatal-infos` instead of `flutter analyze` because `dart analyze` waits for the riverpod_lint analysis-server plugin and reports its warnings every run, then runs `tool/check_riverpod_lint.sh` as a separate step.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/check.yml#L49-L66",
+          "resource": "repo://.github/workflows/check.yml#L51-L68",
           "version": "repo-lines-v1:sha256:0a91dd39abd96a55ec19580a6634b1f1439a9d5a597329b6abd1ff6d7491adb6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjZThiODJlMzgwNWEzYTE4MDAzZjJmZTQ1ZDRmNWRiYjQ3YWZkZThjMmRkZjU1OWNlZDJiNGZkYzRmNDA2MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyYzU0OWIwNjE2ZTM0YTMyZDkzODg4YTEzMDM0OWE5ZTY1ZDE1OTZjNDI5YjNmNDg5ODg4YWM2NmYwMjExNzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0YjcxNWYxY2IxYjZhMWM1ZjA3NjhhMjVkZWYxYWJhYTViMDEyNzI0NTgzNGY2Nzc0NDYxZTJlMDcwZjc1NWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhZWEzMzBkZWQ2MDQ4NGMwYmM5ZmE3MDQyNGRmNGNhNjljMDc3MzljZWVhNzU1MmQ3NTU5MDQ0YTZlMzQ5NTUifQ"
         },
         {
@@ -277,10 +293,94 @@
           "version": "repo-lines-v1:sha256:74cb6470e7dfaf0a83a6a8a1040e92b77a1667d8952d8d50effd6fffabad4f32:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTE0MmE3YzFjZTc3YjI5OTkxMjFmZDU5NjNiZGQ3YzRhODkxNWFlODM2ZDFjOTg1MzlmMWUzNjVhNzM3NGQzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI4Mjg3ODBhYmZmZjk0MTA1NmNiYTg0NTI1ZTcxMDEzYTM5YjU0NTA0OGFiYmZkNWU1YjU5Mjc1OTk2NzAzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2JlOThjYzAzODM0ZGI1YjUwYTlhNzRlYjVhOTliYzBlNzI4YTk2YjdmMDAxNjg2ZGFkNmUwNzEwOGE1NjIzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWU3NTVhMmQxMDIzOGRkMmJiYTZiOTI3YmUxOTk3NGIyNTE3NjM0MjdiMzFmNWJjNjA5MjBlMGM1MWIyY2ZkYSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_d019d5b73f7040da94ca40127f5caa52",
+      "statement": "Only `check.yml`'s Analyse job runs `build_runner` and diffs the result; its `test` and `android-build` jobs compile the committed generated files as they are, which is why the Analyse job is the one place a stale generated part fails CI.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/check.yml#L27-L31",
+          "version": "repo-lines-v1:sha256:ef98f81248e4349025dff1d327e1a3fb24a92ba0fff375f2de615060e306e5f3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlkODAxNTRlZDQyZmM1Yzc3OWIxMzMxNTc4YjU4Yjg5YzgwMWVhY2U3NGYyNGNkNDhlYjRhMjM1Nzk0MGE5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmUxNzJhYTY5YmFlZTAzMzNhNzkzNzU2NmJkYjJmMDU1MzJmZjViYThmMTkxMWNhODViZGJhZmU2MzkwZmViOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzUzMDk4YTI2NjBkYWQ3YjdjODFiODUyZjJjOTZhYTEyMjE3MzM1ZWVlODJkMjg0MWZlMjVhZTBlYjQ1NmVkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjZmZTg0ZmRmMDg0NTZiMjQxYzViYzhlMzM0MjU2OTAwZjRjYTIzMTcyMzFkOTE0YjcwZGVjYjkzYTIyZmZkNSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/check.yml#L50-L57",
+          "version": "repo-lines-v1:sha256:63a14e108ca937e91f7098eff45cfc4d2ef002f3399b8a25842a8b4e38c1ebba:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTI3YjU1MmM2OGU0NjRlMDU0ZTg3YTM5NzM3NjliMzIzNWUzZjNjMWFlZmQ4ZGUyNmM1N2JmOGQ1M2YyNzI3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmY1NTk3OWNlNzMwMjAzM2U2YjJmZDdkODhmNTM3YTNiOGUwOTFlYTMwNWM4MTFmZmExMjc0YmY1NzY0ZWE1ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjZkYmQzMTMyMzU1ODFlMDA1Y2I5YTllODZjOTRkNjMxNzQ5MTg1NjJiMmE4YTg5ODA1ODA4OTNjODgyZTYyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTY1NDI5MDAwYjM2ZTJkNDc2OWZiY2IwNzFlNzMzOWYyNmMxYjZlNWVjMzNhMTJkNzk0ZDY1OGNiYWYyNWJhZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a7a3ba651df4f6195ae1854a2544834",
+      "statement": "`android-release.yml` and `ios-nightly.yml` each run `dart run build_runner build --delete-conflicting-outputs` before their platform build, so a stale generated part is refreshed in the build's working tree instead of being reported as a diff.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/android-release.yml#L49-L50",
+          "version": "repo-lines-v1:sha256:11d5d50377cfdc4a3e4f52231847979152aab25f85083bcd3d47ffe6ba03589e:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWYyNjNiOGU0ZWVjYzM0MGNiNzkzYWZjMjkxOWM4NmUyN2UwZTdlM2I5MjlkMTQ4ODE1YzdlMDQzMTUyMmE3MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNkOTU2OWI4MTViMjc4YTgzZmE2YTllMGJlNzAzZTY5ZWYwMGM5MDU0MWZlOGY1NWIwZjM5NjIxYWNlNThlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjZkYmQzMTMyMzU1ODFlMDA1Y2I5YTllODZjOTRkNjMxNzQ5MTg1NjJiMmE4YTg5ODA1ODA4OTNjODgyZTYyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDNiYmYxOWE3YjAyNDc3ZDBmNWRlZmQxYjA0MGQzMThmNDRlY2FmYjc1YjliYzExOTdkNGRkY2VjNWZhNmU4MyJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/ios-nightly.yml#L34-L35",
+          "version": "repo-lines-v1:sha256:9aac94dbdf6039ba72911710924990c7c854ed8bb2fe5fac751c0a56cf2b60e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAwYmM5M2EyYTA3MjQwNmJiYmNiNjIxNWFkZTFkNjAyZDU2NzY5ZWYzMTZhNGRlNjg1MDhhNjFmNzVhYjQ4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNiZGUwOGY3NTA4MzljZGU2MmE5Y2NmMmQ1ZGQyMzRjODJlMjAyYTdjNTcxZGZhNGQ3OTE1OWMzNzhkNjkzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWZlYjQ2ZWI0OWM5ZTcwNjQ0YmQ2M2MzYjI4NGFkMzJkMTcxOGVjNDg2ZDFhYWVjODdjOWQwNGEzYmIyNmViZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDgwY2QxMTdkNzNiNWU0ZWUzNjAxMWYwNjJiOThjM2NjZDQ0ZmQ2ZmQ3ZDhmMTBkOWVlZWNkOGI1YzcyNDU3YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8493803505294f9e91eb56179f34f1b5",
+      "statement": "`check.yml` carries the same `paths-ignore` list on `pull_request` and `push` (`docs/**`, `**/*.md`, `site/**`, `.github/scripts/**`, `.github/workflows/github-pages.yml`, `.github/workflows/site-check.yml`), so a change confined to those paths skips the whole workflow, including the codegen gate, the format check, `dart analyze` and `tool/check_riverpod_lint.sh`.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/check.yml#L4-L21",
+          "version": "repo-lines-v1:sha256:c83a065908f9322d17d5367e0991f574c286456582021e0b8404d1dfb46b9eb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwYTg2MTE3MmU2NGRlZjdhNTUwMTdmZWQ3OWM4MjE2OGMwNmU3OWRjNmVhNGI0ODViMGZkN2Y1NzAxY2QxNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0NDIyMWNkOWVkNDk5ZmNhYWY1MTMxYzM4ZDdiZTc5NGI1OGY2NTQzMjI2ZWFlZmEwYzc0MDAxMjdhMDAxNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkMWNmMWE3ZTc2ZjAxYWQ2ZGRiODQ0Mzk4MmIyZGE5ZDQ3Mzc2YWRlZTc4MGExYWI4NzljNWRlNmYxNDllMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5NzgzOTdlZmJiNTMzY2VlNzhjMGIxYjA1ZTkyNGVkYzQwMzZhYzYwMGQwZTkxYTBhMzNhM2E0NmMwYjA0MzMifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L115-L115",
+          "version": "repo-lines-v1:sha256:3a4b6224cd0099acd0a2c820b63ca89c8a77ebc0a33a46bad1d06b682341a7c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2E0YjYyMjRjZDAwOTlhY2QwYTJjODIwYjYzY2E4OWM4YTc3ZWJjMGEzM2E0NmJhZDFkMDZiNjgyMzQxYTdjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2E0YjYyMjRjZDAwOTlhY2QwYTJjODIwYjYzY2E4OWM4YTc3ZWJjMGEzM2E0NmJhZDFkMDZiNjgyMzQxYTdjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTUyMDUzODRhMzljYmU2OTIzYjZmYjU0NTUzZmYxNGVmNmFiMjU5Mzg0Yzg5Yzg4NzE2M2VkODlkYWE3ODg1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWZmMWRlOGMwYzA4NmI1NDJjNGUyMGQ1OTI5MmIwZDkxOWI4MzY4YzI4YzI0M2VhYTQ0MTE4NzNjYTYwZDZlYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_13baf47312194f4ebdf27ccb36d1f6a3",
+      "statement": "Because the Analyse job runs `flutter pub get` before regenerating and diffing, and `flutter: generate: true` in pubspec.yaml makes `flutter pub get` run gen-l10n, the job's `git status --porcelain` check also catches a stale `lib/l10n/`.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/check.yml#L47-L57",
+          "version": "repo-lines-v1:sha256:15d897c46bed28ada143a6fad25f0c4c16c30a55bc9d5e7009bd19fa6c4ac636:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzNjcyM2Y3ZTlkODY3YWE4YzBkODI1ZWZkZTNlYjcxYTFkZDFiMzhjMjYxZjFmNmQyNGIwZWE5YTQ3ZGRlNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyMDkzMWM3N2RjZDg3MGI4MTEyMjRkMGRjYWE1MGE2Y2Y4MzI0MmZhYjMwMGMxZDM2MGM5OTAxMjRjNWYxYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2NTQyOTAwMGIzNmUyZDQ3NjlmYmNiMDcxZTczMzlmMjZjMWI2ZTVlYzMzYTEyZDc5NGQ2NThjYmFmMjViYWYifQ"
+        },
+        {
+          "resource": "repo://pubspec.yaml#L105-L107",
+          "version": "repo-lines-v1:sha256:a95ddcb8d7e5e164670b166474bab34d9da9ec2e946d0ad9c4d10402160958ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I3MGQ3NTlkYWMxZjJiYzZmMzY0NjE5MWNjZDA0ZWIzNmZiOGJjNzI2YjhiYjM1ZDkyMjM3NmFjMjBlZWJkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzNhMmZkOTBjYTA5YTE1NmRhYmE5NWIzMzI0ZWQ0NmU5MmE1YzEzYWQ5YjA5ZGM0YmI4NjljYzcxYThmYWFmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzhkYzJjNDE2NDFkNzgxODcyM2QzMzI4OGI4ZmQwYmQwMzVkMGExNzQ4ZWE2ZTJlNmVlYTVlMWVlZWRlYmY4NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWU1MzE2MmRmNzI1YTFlNGE0YTQ1YmI5MzdlNmYwMjZkYzE0YWQ0ZTMxMmMzNmM1YTBhZGFiNTY2YTk2NjNhZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_61b4ab91e7f54f7c867f8ad0b3cb8514",
+      "statement": "No CI step runs `drift_dev schema dump` or `drift_dev schema generate`, so `drift_schemas/` and the committed migration-harness helpers are policed by review and by `migration_test.dart`, which asserts that `GeneratedHelper.versions` contains `db.schemaVersion`.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/check.yml#L47-L57",
+          "version": "repo-lines-v1:sha256:15d897c46bed28ada143a6fad25f0c4c16c30a55bc9d5e7009bd19fa6c4ac636:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzNjcyM2Y3ZTlkODY3YWE4YzBkODI1ZWZkZTNlYjcxYTFkZDFiMzhjMjYxZjFmNmQyNGIwZWE5YTQ3ZGRlNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyMDkzMWM3N2RjZDg3MGI4MTEyMjRkMGRjYWE1MGE2Y2Y4MzI0MmZhYjMwMGMxZDM2MGM5OTAxMjRjNWYxYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2NTQyOTAwMGIzNmUyZDQ3NjlmYmNiMDcxZTczMzlmMjZjMWI2ZTVlYzMzYTEyZDc5NGQ2NThjYmFmMjViYWYifQ"
+        },
+        {
+          "resource": "repo://drift_schemas/README.md#L7-L13",
+          "version": "repo-lines-v1:sha256:8eb907eabb77442d7950d1165d665bd7cd0770dd4db06169bbd53f00872769fa:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2ExMDlkNjJkNjljMTIxNGU4NDQ1ZjcwMTgyMGQ2YmIyNjJjOTc2OGVjN2U2MzE4YjQ5MmM5ZThjMjZmMDRlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODI5M2NmYjlhZjA4NjhlODMyZmU4MTVkYzk0ZTc3ZTg3ZTIwNTQ2YWZmMTY4NWM3MDFhZGQzNTRiYWIwMzk2NSJ9"
+        },
+        {
+          "resource": "repo://test/unit/repositories/migration_test.dart#L45-L54",
+          "version": "repo-lines-v1:sha256:aa2badea49f1e6e8cb9eec1afebd82a6be3618489730cec117b17a723af90238:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjZTBiMmJmNmI0MTU0NWI4NTNlYmQ2M2RmMmU3MWFhODY1ZjliYzRiNGViMzdkNGEyNGM3ZDI3NDUzNzlkZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYzk3MGQ4YjVlOTI5MzJjNmE0NTM0M2E2ZWJhNzU5ODQ2N2ZmYmVkMTljZjgyMmFlYTVmOTdiNTViZWM4NTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlOWU3MmUzMmY1NzMzYWNiOGMxMDMyMmIxN2M4NmM1NjY0ZjFiZjU3NTI2MTgxMDViNTkzZWFiMGJlM2UxNzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_be5785a855a94b8da8a62ac2497d0a56",
+      "statement": "`ios-nightly.yml` is not scheduled: it runs on `workflow_dispatch` and on PRs touching `pubspec.yaml`, `pubspec.lock`, `ios/**` or its own workflow file, so a lockfile-only dependency upgrade still triggers the iOS build.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ios-nightly.yml#L9-L17",
+          "version": "repo-lines-v1:sha256:75bdeb79e981f92033b2033beb693106281b6506a831f9c3662e32cbcb9c0cd1:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODI5NDA2YmFhNWE4ZDliMzI2NjUxMDRmNGY4OWRhMjM0MTQ0M2IwN2U1MjU3ZGEyMDkzNTcyMzI5OTQxMzRiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGE4MDE1NmU5ZDY1Zjc1N2NkNzUwZDBkNWU4ZmE4Yjg3MTU1Mzk4YzViYjVjMGYzNGE2MDk5ZjJlNzk0OTFkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQxZGE1YWMwZjk5YTg4NTY1NjJkNTE3OTdlNmE3NWU2NGZjNjM0MzA1ZTExY2NlMTg5MmUwNzRkZTMwYzU0YSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.10.0",
-    "at": "2026-12-17T07:34:21.773Z"
+    "at": "2026-12-17T09:50:55.933Z"
   }
 }

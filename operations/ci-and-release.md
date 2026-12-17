@@ -1,11 +1,11 @@
 ---
 type: operational-guide
 title: CI, release and documentation site
-description: The GitHub Actions gates that guard Ledgerly — check.yml's Analyse, Test and Android APK jobs, the tag-driven android-release.yml release contract and its version-match gate, ios-nightly.yml's Podfile and sqlite3.framework checks, and the Astro site's check and GitHub Pages deploy workflows.
-tags: [ci, github-actions, release, android, ios, astro, github-pages, codegen, riverpod-lint, versioning]
+description: The GitHub Actions gates that guard Ledgerly — check.yml's Analyse, Test and Android APK jobs and their path filters, the tag-driven android-release.yml release contract and its version-match gate, ios-nightly.yml's Podfile and sqlite3.framework checks, the Astro site's check and GitHub Pages deploy workflows, and openwiki-update.yml's publishing pipeline for this wiki.
+tags: [ci, github-actions, release, android, ios, astro, github-pages, codegen, riverpod-lint, versioning, openwiki]
 verified:
   - by: openwiki/0.10.0
-    at: 2026-12-17T07:34:21.773Z
+    at: 2026-12-17T09:50:55.933Z
 sources:
   - id: openwiki-source-7e2feff63ac717cadd6c55fa
     resource: repo://.github/workflows/android-release.yml
@@ -15,8 +15,12 @@ sources:
     resource: repo://.github/workflows/github-pages.yml
   - id: openwiki-source-f4a7ca4da27260b2a480d8a1
     resource: repo://.github/workflows/ios-nightly.yml
+  - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
+    resource: repo://.github/workflows/openwiki-update.yml
   - id: openwiki-source-d884d3ad98f200363dde88fd
     resource: repo://.github/workflows/site-check.yml
+  - id: openwiki-source-ea70eb6c045047448e446296
+    resource: repo://.gitignore
   - id: openwiki-source-3a940e90373c9f4e2049d57d
     resource: repo://analysis_options.yaml
   - id: openwiki-source-f32d56ace0f5adda51479f0f
@@ -37,7 +41,7 @@ sources:
     resource: repo://test/unit/app/android_release_signing_test.dart
   - id: openwiki-source-1a9a1809f26ae68476cad454
     resource: repo://tool/check_riverpod_lint.sh
-generated: { by: "openwiki/0.10.0", at: "2026-12-17T07:34:21.773Z" }
+generated: { by: "openwiki/0.10.0", at: "2026-12-17T09:50:55.933Z" }
 ---
 
 # CI, release and documentation site
@@ -46,15 +50,16 @@ Five workflows under `.github/workflows/` cover the whole shipping pipeline, plu
 sixth that maintains this wiki. Nothing deploys anywhere except through them: the
 Android APKs users install come from `android-release.yml`, the public website at
 `https://ledgerlylab.com` comes from `github-pages.yml`, and every change to `main`
-has to pass the three parallel jobs of `check.yml`.
+has to pass the three parallel jobs of `check.yml` unless its path filter skips it.
 
 | Workflow | Trigger | What it proves |
 |---|---|---|
-| `check.yml` | PRs and pushes to `main`, minus docs-only and site-only changes | Generated code is current, formatting/analysis/lint are clean, architecture and tests pass, Android compiles |
+| `check.yml` | PRs and pushes to `main`, minus docs-only, site-only and `.github/scripts/**`-only changes | Generated code is current, formatting/analysis/lint are clean, architecture and tests pass, Android compiles |
 | `android-release.yml` | Any tag push | The tag matches `pubspec.yaml`, and split signed APKs plus SHA-256 checksums are attached to a GitHub Release |
 | `ios-nightly.yml` | PRs touching `pubspec.yaml`, `pubspec.lock` or `ios/**`, plus manual dispatch | The iOS debug build compiles, needs no CocoaPods, and embeds SQLite |
 | `site-check.yml` | PRs and pushes touching `site/**` and the site's inputs | The Astro site installs from the lockfile, audits, tests, type-checks and builds |
-| `github-pages.yml` | Push to `main`, a completed `Android release` run, manual dispatch | The site builds and deploys to GitHub Pages |
+| `github-pages.yml` | Push to `main` (except `.github/scripts/**`), a completed `Android release` run, manual dispatch | The site builds and deploys to GitHub Pages |
+| `openwiki-update.yml` | Sundays 22:00 UTC and manual dispatch, on `main` only | Nothing ships: it updates the wiki's source branch and republishes the rendered pages to the wiki |
 
 ## `check.yml`: three parallel jobs
 
@@ -71,7 +76,7 @@ Analyse job runs `build_runner`; the Test and Android jobs use the committed
 
 ```mermaid
 flowchart TD
-    P["PR or push to main"] --> S{"Changed files only in docs, md, site or site workflows"}
+    P["PR or push to main"] --> S{"Changed files only in docs, md, site, .github/scripts or site workflows"}
     S -->|"yes"| SKIP["check.yml skipped"]
     S -->|"no"| J1["Analyse job"]
     S -->|"no"| J2["Test job"]
@@ -88,11 +93,19 @@ Caption: the path filter, the three jobs, and the ordered gates inside each.
 ### Path filter
 
 Both triggers ignore `docs/**`, `**/*.md`, `site/**`,
-`.github/workflows/github-pages.yml` and `.github/workflows/site-check.yml`. A PR
-that only touches markdown, documentation or the website therefore skips the
-Flutter gates entirely and is covered by `site-check.yml` instead. The Wiki update
-workflow's automated PR touches only `openwiki/`, `AGENTS.md` and its own YAML, so
-it normally falls under the same ignore list.
+`.github/workflows/github-pages.yml`, `.github/workflows/site-check.yml` and
+`.github/scripts/**`. A PR that only touches markdown, documentation, the website
+or the wiki converter script therefore skips the Flutter gates entirely; a
+site-only change is covered by `site-check.yml` instead.
+
+`.github/scripts/**` is ignored here and by `github-pages.yml`, and the two
+remaining PR workflows (`site-check.yml`, `ios-nightly.yml`) use whitelists that
+do not mention it, so a change confined to that directory triggers **no** workflow
+at all. Such a change needs neither the Flutter gates nor a site redeploy — and
+`openwiki_to_github_wiki.mjs` is first exercised by the next `openwiki-update.yml`
+run, so review it with that in mind. The OpenWiki workflow's own pull request
+touches only `AGENTS.md` (and `CLAUDE.md` when present), both of which match
+`**/*.md`, so it falls under the same ignore list.
 
 ### Analyse
 
@@ -270,9 +283,10 @@ check that keeps iOS-only breakage from surfacing at release time.
 
 ## The Astro site
 
-`site/` is a Starlight (Astro) site with `packageManager: yarn@4.13.0` and four
-scripts: `test` (`vitest run`), `check` (`astro check`), `build` (`astro build`) and
-`dev`. `astro.config.mjs` sets `site: 'https://ledgerlylab.com'` with no `base`,
+`site/` is a Starlight (Astro) site with `packageManager: yarn@4.13.0` and five
+scripts in `site/package.json`: `dev` (`astro dev`), `build` (`astro build`),
+`preview` (`astro preview`), `check` (`astro check`) and `test` (`vitest run`).
+`astro.config.mjs` sets `site: 'https://ledgerlylab.com'` with no `base`,
 because GitHub Pages serves it from the custom domain root — a sub-path base would
 404 every stylesheet, script and image. `site/src/lib/site-config.test.ts` pins
 exactly that.
@@ -304,7 +318,9 @@ Running the same four commands locally is the documented contributor loop:
 ### `github-pages.yml`
 
 The deploy workflow runs on a push to `main`, on `workflow_dispatch`, and on
-`workflow_run` for the `Android release` workflow's `completed` event. Because
+`workflow_run` for the `Android release` workflow's `completed` event. Its push
+trigger ignores `.github/scripts/**`, so a commit that only edits the wiki's
+converter script — a path the site never reads — does not redeploy Pages. Because
 `workflow_run` fires whatever the release run's conclusion was, both the `build` and
 `deploy` jobs carry
 `if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'`,
@@ -326,6 +342,34 @@ would not appear on the site until the next push to `main`.
 If the release fetch fails during the build, `ApkDownloadCard.astro` swallows the
 error and renders a "Download from GitHub Releases" fallback link instead, so a
 GitHub API hiccup degrades the card rather than failing the deploy.
+
+## `openwiki-update.yml`: publishing this wiki
+
+The sixth workflow maintains documentation rather than shipping code. It runs on a
+Sunday 22:00 UTC `schedule:` and on `workflow_dispatch`, and its single `update`
+job is gated on `github.ref == 'refs/heads/main'` so a run from another branch can
+never publish that branch's unmerged docs.
+
+It treats the GitHub wiki as a publishing target, not the repository:
+
+- **Sources live on the wiki, not here.** The OpenWiki tree is the
+  `openwiki-source` branch of this repository's GitHub wiki; the workflow checks
+  that branch out at `openwiki/`, which is gitignored, and pushes the updated
+  sources back to `openwiki-source`.
+- **Pages are pushed straight to the wiki's `master`.** A separate step renders the
+  updated tree into flat wiki pages with
+  `.github/scripts/openwiki_to_github_wiki.mjs` and pushes them to `master`, the
+  branch GitHub serves as the wiki. No page content is staged in this repository
+  or reviewed through a pull request.
+- **The only pull request covers agent instructions.** When OpenWiki rewrites its
+  managed block in `AGENTS.md` (and `CLAUDE.md`, when present), the workflow opens
+  a PR on branch `openwiki/update` from
+  `peter-evans/create-pull-request`. Page edits are already published by then.
+
+See [Wiki publishing](wiki-publishing.md) for the pipeline's internals: the
+`.github/scripts/openwiki_to_github_wiki.mjs` flattening and link-rewriting rules,
+the skip check against `.last-update.json`, and the model and endpoint settings the
+`openwiki code --update` run needs.
 
 ## Reproducing CI locally
 
@@ -351,3 +395,4 @@ For the site, `corepack enable` then `yarn --cwd site install --immutable`,
 - [Layer boundaries](../architecture/layer-boundaries.md) — the rules the Test job's first step enforces, and its `baseline:` list.
 - [In-app update check and APK install](../integrations/app-update.md) — the client that consumes the release asset names and digests.
 - [Exchange rates](../integrations/exchange-rates.md) — the `FOREX_API_URL` value passed into the APK builds.
+- [Wiki publishing](wiki-publishing.md) — the `openwiki-update.yml` pipeline that owns the wiki's source branch, the page converter and the agent-instruction pull request.
