@@ -3,19 +3,21 @@
 Ledgerly commits every generated artifact. Nothing in the build regenerates code
 silently on someone else's machine: the Drift `part` files, Freezed states,
 Riverpod providers, `lib/l10n/`, the `drift_schemas/` snapshots and the Drift
-migration-harness helpers all live in git, and CI regenerates them only to prove
-the committed copies are current. This page lists which command produces what,
-when it has to run, and the dependency rules that ride along with it.
+migration-harness helpers all live in git. CI's Analyse job re-runs the generator
+only to prove the committed copies are current; the release and iOS-nightly
+workflows regenerate before they build instead. This page lists which command
+produces what, when it has to run, and the dependency rules that ride along with
+it.
 
 ## Which command produces what
 
 | Source of truth | Command | Committed output |
 |---|---|---|
 | `@freezed`, `@riverpod`, `@DriftDatabase` / `@DataClassName`, `json_serializable` | `dart run build_runner build --delete-conflicting-outputs` | `*.g.dart` / `*.freezed.dart` beside the source, wired by `part` / `part of` |
-| `l10n/*.arb` plus [l10n.yaml](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/l10n.yaml) | `flutter pub get` (the `flutter:` section sets `generate: true`) | `lib/l10n/app_localizations.dart`, `app_localizations_en.dart`, `app_localizations_zh.dart` |
+| `l10n/*.arb` plus [l10n.yaml](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/l10n.yaml) | `flutter pub get` (the `flutter:` section sets `generate: true`) | `lib/l10n/app_localizations.dart`, `app_localizations_en.dart`, `app_localizations_zh.dart` |
 | a `schemaVersion` bump in `lib/data/database/app_database.dart` | `dart run drift_dev schema dump lib/data/database/app_database.dart drift_schemas/` | `drift_schemas/drift_schema_v<N>.json` |
 | the JSON snapshots in `drift_schemas/` | `dart run drift_dev schema generate drift_schemas/ test/unit/repositories/_harness/generated/` | `schema.dart` (`GeneratedHelper`) plus `schema_v<N>.dart` (`DatabaseAtV<N>`) |
-| the `flutter_native_splash:` stanza in [pubspec.yaml](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/pubspec.yaml) | `dart run flutter_native_splash:create` | Android `android/app/src/main/res/drawable*/` and `values-v31/styles.xml`; `ios/Runner/Base.lproj/LaunchScreen.storyboard` |
+| the `flutter_native_splash:` stanza in [pubspec.yaml](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/pubspec.yaml) | `dart run flutter_native_splash:create` | Android `android/app/src/main/res/drawable*/` and `values-v31/styles.xml`; `ios/Runner/Base.lproj/LaunchScreen.storyboard` |
 
 During development, `dart run build_runner watch --delete-conflicting-outputs` is
 the loop for the first row.
@@ -42,7 +44,7 @@ Analyse job is the gate that proves the artifact matches.
 ## `build_runner`: any edit, not only annotation changes
 
 The rule is broader than it looks: **regenerate after any edit to a file that has
-a generated part**, not only after an annotation changes ([AGENTS.md](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/AGENTS.md)).
+a generated part**, not only after an annotation changes ([AGENTS.md](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/AGENTS.md)).
 `riverpod_generator` hashes the provider's source with comments excluded, so
 renaming a method, changing a body or reordering parameters leaves the committed
 `.g.dart` stale even though the annotation is untouched. Freezed and Drift parts
@@ -57,18 +59,41 @@ un-regenerated edit still trips it at runtime (see
 
 So the loop is: edit, run `dart run build_runner build --delete-conflicting-outputs`,
 and commit the regenerated files **in the same commit** as the source change. The
-Analyse job in [.github/workflows/check.yml](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/.github/workflows/check.yml)
+Analyse job in [.github/workflows/check.yml](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/check.yml)
 runs `build_runner` right after `flutter pub get` and fails when
-`git status --porcelain` is non-empty.
+`git status --porcelain` is non-empty, so the check passes only when the committed
+copies already match what the generator produces.
+
+### Where CI enforces it
+
+- **Analyse is the only gate.** `check.yml` says so in its own comment: the three
+  jobs run in parallel, only `analyze` runs `build_runner` and diffs the result,
+  and the `test` and `android-build` jobs build from the committed generated files
+  as they are.
+- **The ship pipelines regenerate without diffing.** `android-release.yml` runs
+  `dart run build_runner build --delete-conflicting-outputs` before
+  `flutter build apk --release --split-per-abi`, and `ios-nightly.yml` runs it
+  before `flutter build ios --no-codesign --debug`. A stale part is therefore
+  refreshed in the working tree of those builds; nothing there reports the drift,
+  so the Analyse job is what keeps it out of `main`.
+- **The workflow itself is path-filtered.** `check.yml` has the same
+  `paths-ignore` list on `pull_request` and `push`: `docs/**`, `**/*.md`,
+  `site/**`, `.github/scripts/**`, `.github/workflows/github-pages.yml` and
+  `.github/workflows/site-check.yml`. A change confined to those paths skips the
+  workflow, and with it the codegen gate, the format check, `dart analyze` and
+  `tool/check_riverpod_lint.sh`.
 
 ## l10n is generated by `flutter pub get`
 
-`flutter:` in [pubspec.yaml](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/pubspec.yaml) sets `generate: true`, so
-`flutter pub get` runs `gen-l10n`. [l10n.yaml](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/l10n.yaml) points the sources
+`flutter:` in [pubspec.yaml](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/pubspec.yaml) sets `generate: true`, so
+`flutter pub get` runs `gen-l10n`. [l10n.yaml](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/l10n.yaml) points the sources
 at `l10n/`, the template at `app_en.arb`, the output class at `AppLocalizations`
 and the output directory at `lib/l10n`, with `nullable-getter: false`; callers
 import `package:ledgerly/l10n/app_localizations.dart`. Nothing else has to be run
 for translations to appear.
+
+Because the Analyse job runs `flutter pub get` before it checks `git status`,
+the same gate that catches a stale `.g.dart` also catches a stale `lib/l10n/`.
 
 Two operational details:
 
@@ -86,7 +111,7 @@ Locale resolution, delegates and the ARB audit test are covered on
 
 ## Drift schema snapshots and the migration harness
 
-[drift_schemas/README.md](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/drift_schemas/README.md) is the policy for that
+[drift_schemas/README.md](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/drift_schemas/README.md) is the policy for that
 folder: one committed JSON snapshot per `AppDatabase.schemaVersion`, named
 `drift_schema_v<N>.json`, dumped with `drift_dev schema dump` after every bump
 (`schemaVersion` is 8 today, so v1–v8 are on disk). **Never rewrite an existing
@@ -100,6 +125,12 @@ snapshots and are consumed by `test/unit/repositories/migration_test.dart`, whic
 exercises `MigrationStrategy.onUpgrade` on an empty and a seeded database.
 `**/*.drift.dart` and `test/unit/repositories/_harness/generated/**` are
 excluded from the analyzer.
+
+Neither `drift_dev` command runs in CI, so the snapshots and harness helpers are
+not covered by the Analyse job's `git status` gate. `migration_test.dart` is what
+catches a forgotten bump: it asserts that `GeneratedHelper.versions` contains
+`db.schemaVersion`, which fails until the snapshot and helper for the new version
+exist.
 
 What each version changed is on
 [Data model and schema](Data-Model-and-Schema).
@@ -127,21 +158,23 @@ sits in `dev_dependencies` because it is a CLI that is never imported at runtime
 Do not point the light and dark entries at the same image: `flutter_native_splash`
 copies each entry separately, and duplicate light/dark entries once shipped three
 extra 704 KB copies. Shared splash asset rules live in
-[assets/splash/README.md](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/assets/splash/README.md).
+[assets/splash/README.md](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/assets/splash/README.md).
 
 ## Dependency hygiene
 
 ### Committed `pubspec.lock`
 
-[pubspec.lock](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/pubspec.lock) is committed. The root `.gitignore` ignores
+[pubspec.lock](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/pubspec.lock) is committed. The root `.gitignore` ignores
 `*.lock` and then re-includes `!/pubspec.lock`, as Dart recommends for
 applications. Before that, every CI run resolved packages fresh, so a new
 transitive release could change the build with no diff in the repo — the sharpest
 case being `sqlite3` 3.x, whose version selects the prebuilt SQLite library that
 is downloaded and shipped.
 
-- Every workflow runs `flutter pub get --enforce-lockfile`, which fails if the
-  lockfile is missing, disagrees with `pubspec.yaml`, or would change.
+- Every Flutter workflow runs `flutter pub get --enforce-lockfile`: all three
+  jobs in `check.yml`, `android-release.yml` and `ios-nightly.yml`. The flag
+  fails if the lockfile is missing, disagrees with `pubspec.yaml`, or would
+  change. The site and OpenWiki workflows never touch pub.
 - To change a dependency: edit `pubspec.yaml`, run `flutter pub get` (or
   `flutter pub upgrade <package>`), and commit `pubspec.yaml` and `pubspec.lock`
   together.
@@ -149,7 +182,7 @@ is downloaded and shipped.
   upgrade still triggers the iOS build.
 
 Version pins, the layer-boundary check and the Android/iOS toolchain tables are
-documented in [docs/architecture/dependencies.md](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/docs/architecture/dependencies.md).
+documented in [docs/architecture/dependencies.md](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/docs/architecture/dependencies.md).
 
 ### Ship only what the app uses
 
@@ -192,7 +225,7 @@ dart fix --apply --code=migrate_design_widgets
 
 ## Static analysis and the `riverpod_lint` plugin
 
-[analysis_options.yaml](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/analysis_options.yaml) includes
+[analysis_options.yaml](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/analysis_options.yaml) includes
 `package:flutter_lints/flutter.yaml`, turns on `strict-casts`, `strict-inference`
 and `strict-raw-types`, and loads `riverpod_lint` **3.2.0** as an
 `analysis_server_plugin` through the top-level `plugins:` key. It is not a pubspec
@@ -203,7 +236,7 @@ not in this file: they live in `import_analysis_options.yaml` and are enforced b
 
 Because a `riverpod_lint` version that cannot resolve on the current Dart SDK is
 skipped silently — no error, no diagnostics, a clean run — a passing `dart analyze`
-does not prove the plugin ran. [tool/check_riverpod_lint.sh](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/tool/check_riverpod_lint.sh)
+does not prove the plugin ran. [tool/check_riverpod_lint.sh](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/tool/check_riverpod_lint.sh)
 writes a temporary `lib/riverpod_lint_probe.dart` containing a public notifier
 property and fails unless `dart analyze` reports `avoid_public_notifier_properties`.
 Run it after any change to the plugin pin. CI also prefers `dart analyze
@@ -238,7 +271,7 @@ analyzed like the rest of `lib/`.
   commit that diff with the change that caused it.
 
 Android and iOS build details, including the reasoning behind each pinned version,
-are in [docs/architecture/dependencies.md](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/docs/architecture/dependencies.md)
+are in [docs/architecture/dependencies.md](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/docs/architecture/dependencies.md)
 and on [CI and release](CI-and-Release).
 
 ## Contributor checklist
@@ -264,25 +297,26 @@ and on [CI and release](CI-and-Release).
 
 
 <details>
-<summary>Sources (18 files at <code>a32e7f4</code>)</summary>
+<summary>Sources (19 files at <code>bb75480</code>)</summary>
 
-- [`.github/workflows/check.yml`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/.github/workflows/check.yml)
-- [`.github/workflows/ios-nightly.yml`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/.github/workflows/ios-nightly.yml)
-- [`.gitignore`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/.gitignore)
-- [`AGENTS.md`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/AGENTS.md)
-- [`analysis_options.yaml`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/analysis_options.yaml)
-- [`assets/splash/README.md`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/assets/splash/README.md)
-- [`docs/architecture/dependencies.md`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/docs/architecture/dependencies.md)
-- [`docs/architecture/testing.md`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/docs/architecture/testing.md)
-- [`docs/plans/2026-04-26-001-feat-m6-integration-polish-plan.md`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/docs/plans/2026-04-26-001-feat-m6-integration-polish-plan.md)
-- [`docs/solutions/best-practices/adding-derived-riverpod-provider-to-scoped-analysis-screen.md`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/docs/solutions/best-practices/adding-derived-riverpod-provider-to-scoped-analysis-screen.md)
-- [`docs/solutions/performance-issues/flutter-performance-audit-riverpod-lifecycle-and-emit-path-fixes.md`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/docs/solutions/performance-issues/flutter-performance-audit-riverpod-lifecycle-and-emit-path-fixes.md)
-- [`docs/solutions/runtime-errors/riverpod-cross-provider-dependencies-assertion-2026-05-10.md`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/docs/solutions/runtime-errors/riverpod-cross-provider-dependencies-assertion-2026-05-10.md)
-- [`drift_schemas/README.md`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/drift_schemas/README.md)
-- [`l10n.yaml`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/l10n.yaml)
-- [`lib/data/database/app_database.dart`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/lib/data/database/app_database.dart)
-- [`pubspec.yaml`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/pubspec.yaml)
-- [`test/unit/repositories/_harness/generated/schema.dart`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/test/unit/repositories/_harness/generated/schema.dart)
-- [`tool/check_riverpod_lint.sh`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/tool/check_riverpod_lint.sh)
+- [`.github/workflows/android-release.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/android-release.yml)
+- [`.github/workflows/check.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/check.yml)
+- [`.github/workflows/ios-nightly.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/ios-nightly.yml)
+- [`.gitignore`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.gitignore)
+- [`AGENTS.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/AGENTS.md)
+- [`analysis_options.yaml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/analysis_options.yaml)
+- [`docs/architecture/dependencies.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/docs/architecture/dependencies.md)
+- [`docs/architecture/testing.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/docs/architecture/testing.md)
+- [`docs/plans/2026-04-26-001-feat-m6-integration-polish-plan.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/docs/plans/2026-04-26-001-feat-m6-integration-polish-plan.md)
+- [`docs/solutions/best-practices/adding-derived-riverpod-provider-to-scoped-analysis-screen.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/docs/solutions/best-practices/adding-derived-riverpod-provider-to-scoped-analysis-screen.md)
+- [`docs/solutions/performance-issues/flutter-performance-audit-riverpod-lifecycle-and-emit-path-fixes.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/docs/solutions/performance-issues/flutter-performance-audit-riverpod-lifecycle-and-emit-path-fixes.md)
+- [`docs/solutions/runtime-errors/riverpod-cross-provider-dependencies-assertion-2026-05-10.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/docs/solutions/runtime-errors/riverpod-cross-provider-dependencies-assertion-2026-05-10.md)
+- [`drift_schemas/README.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/drift_schemas/README.md)
+- [`l10n.yaml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/l10n.yaml)
+- [`lib/data/database/app_database.dart`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/lib/data/database/app_database.dart)
+- [`pubspec.yaml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/pubspec.yaml)
+- [`test/unit/repositories/_harness/generated/schema.dart`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/test/unit/repositories/_harness/generated/schema.dart)
+- [`test/unit/repositories/migration_test.dart`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/test/unit/repositories/migration_test.dart)
+- [`tool/check_riverpod_lint.sh`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/tool/check_riverpod_lint.sh)
 
 </details>

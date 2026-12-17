@@ -8,16 +8,17 @@ Ledgerly is a local-first Flutter expense tracker for Android (iOS supported): n
 
 This wiki is a reading guide, not the spec. The repository wins, in this order:
 
-1. [`PRD.md`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/PRD.md) — authoritative for architecture, schema, routing, layout, bootstrap order and dependencies.
-2. [`docs/architecture/`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/docs/architecture/README.md) — agent-facing summaries of the PRD by topic; when they conflict, `PRD.md` wins.
-3. [`AGENTS.md`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/AGENTS.md) — quick reference (`CLAUDE.md` only imports it).
-4. [`README.md`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/README.md) and the PRD's *Project Status* block can lag the tree. **Trust the checked-in code when they differ.**
+1. [`PRD.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/PRD.md) — authoritative for architecture, schema, routing, layout, bootstrap order and dependencies.
+2. [`docs/architecture/`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/docs/architecture/README.md) — agent-facing summaries of the PRD by topic; when they conflict, `PRD.md` wins.
+3. [`AGENTS.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/AGENTS.md) — quick reference (`CLAUDE.md` only imports it). It ends with a managed `<!-- OPENWIKI:START -->` … `<!-- OPENWIKI:END -->` block that the OpenWiki Update workflow rewrites on every run and proposes as a pull request: that block is the only thing in this repository the wiki pipeline touches. The wiki pages themselves are generated on the wiki repository's `openwiki-source` and `master` branches, not in `openwiki/`, which is a gitignored clone; see [Wiki publishing](Wiki-Publishing).
+4. [`README.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/README.md) and the PRD's *Project Status* block can lag the tree. **Trust the checked-in code when they differ.**
 
 ## Start here
 
 - **New to the codebase** → [Architecture overview and layer seams](Architecture-Overview), then [Enforced layer boundaries](Layer-Boundaries).
 - **Before your first edit** → [Build, code generation and dependency hygiene](Build-and-Codegen).
 - **Before your first pull request** → [CI, release and documentation site](CI-and-Release) and [Test strategy](Test-Strategy).
+- **Before editing a workflow, the wiki pipeline or an agent instruction file** → [OpenWiki publishing pipeline](Wiki-Publishing).
 
 ## Page hierarchy
 
@@ -48,10 +49,13 @@ This wiki is a reading guide, not the spec. The repository wins, in this order:
 [Google Drive backup](Google-Drive-Backup) ·
 [App update](App-Update)
 
-**Operations and testing** — how changes are built, gated and verified.
+**Operations and testing** — how changes are built, gated, verified and published.
 [Build and codegen](Build-and-Codegen) ·
 [CI and release](CI-and-Release) ·
+[Wiki publishing](Wiki-Publishing) ·
 [Test strategy](Test-Strategy)
+
+**This section is an input to the publishing converter, not decoration.** `.github/scripts/openwiki_to_github_wiki.mjs` flattens the tree into flat wiki pages, deriving each published page name from the page's file path (`quickstart.md` becomes `Home`, a colliding or `Overview` basename gains its folders as a prefix), and takes the wiki's reading order from the links above: it collects every `folder/page.md` target between `## Page hierarchy` and the next `## ` heading and ranks sections and pages by the order they appear there, falling back to alphabetical order for anything it does not match. Renaming or moving a page therefore renames or deletes its published wiki page, and reordering these links reorders the published sidebar; keep the heading and the two-segment link form intact. Details in [Wiki publishing](Wiki-Publishing).
 
 ## Which page to read for a change
 
@@ -68,6 +72,7 @@ This wiki is a reading guide, not the spec. The repository wins, in this order:
 | Changing CSV import or export | [CSV import and export](CSV-Import-Export) | [Domain invariants](Domain-Invariants) (`uuid` identity and dedupe rules) |
 | Changing charts, search or drill-down | [Analysis charts](Analysis-Charts) | [UI system](UI-System) (chart colour tokens), [State and providers](State-and-Providers) |
 | Adjusting CI, release or the docs site | [CI and release](CI-and-Release) | [Build and codegen](Build-and-Codegen) |
+| Editing workflows, documentation automation or agent instruction files | [CI and release](CI-and-Release) — triggers, jobs and path filters | [Wiki publishing](Wiki-Publishing) (the OpenWiki Update workflow, the page converter, the managed block in `AGENTS.md`) |
 | Working on recurring rules or pending approval | [Recurring and pending](Recurring-and-Pending) | [Transaction entry](Transaction-Entry), [Settings and splash](Settings-and-Splash) |
 | Working on accounts, account types or categories | [Accounts and categories](Accounts-and-Categories) | [Domain invariants](Domain-Invariants) (immutable category `type`, `l10n_key` identity) |
 | Working on settings, preferences or the splash gate | [Settings and splash](Settings-and-Splash) | [Bootstrap and routing](Bootstrap-and-Routing) |
@@ -80,21 +85,24 @@ This wiki is a reading guide, not the spec. The repository wins, in this order:
 - **Localization is generated, not hand-edited.** Edit `l10n/*.arb`, then let `flutter pub get` regenerate `lib/l10n/`; see [Internationalization](Internationalization).
 - **Financial data never reaches a log**, and the exchange-rate URL comes from `--dart-define=FOREX_API_URL`, never a literal; see [Error handling](Error-Handling) and [Exchange rates](Exchange-Rates).
 - **New behaviour needs a test in the right layer folder**; the layout, harness and per-slice coverage map are in [Test strategy](Test-Strategy).
+- **Don't hand-edit the published wiki pages.** They live on the wiki repository's `master` branch and the converter overwrites and deletes them from the source tree on the next run, so change the source pages or the converter and let the pipeline publish; see [Wiki publishing](Wiki-Publishing).
 
 
 <details>
-<summary>Sources (11 files at <code>a32e7f4</code>)</summary>
+<summary>Sources (13 files at <code>bb75480</code>)</summary>
 
-- [`.github/workflows/check.yml`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/.github/workflows/check.yml)
-- [`AGENTS.md`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/AGENTS.md)
-- [`docs/architecture/README.md`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/docs/architecture/README.md)
-- [`l10n.yaml`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/l10n.yaml)
-- [`lib/app/bootstrap.dart`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/lib/app/bootstrap.dart)
-- [`lib/data/database/app_database.dart`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/lib/data/database/app_database.dart)
-- [`lib/data/repositories/backup_repository.dart`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/lib/data/repositories/backup_repository.dart)
-- [`lib/data/services/database_file_service.dart`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/lib/data/services/database_file_service.dart)
-- [`pubspec.yaml`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/pubspec.yaml)
-- [`README.md`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/README.md)
-- [`test/unit/architecture/layer_boundaries_test.dart`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/test/unit/architecture/layer_boundaries_test.dart)
+- [`.github/scripts/openwiki_to_github_wiki.mjs`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/scripts/openwiki_to_github_wiki.mjs)
+- [`.github/workflows/check.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/check.yml)
+- [`.github/workflows/openwiki-update.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/openwiki-update.yml)
+- [`AGENTS.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/AGENTS.md)
+- [`docs/architecture/README.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/docs/architecture/README.md)
+- [`l10n.yaml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/l10n.yaml)
+- [`lib/app/bootstrap.dart`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/lib/app/bootstrap.dart)
+- [`lib/data/database/app_database.dart`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/lib/data/database/app_database.dart)
+- [`lib/data/repositories/backup_repository.dart`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/lib/data/repositories/backup_repository.dart)
+- [`lib/data/services/database_file_service.dart`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/lib/data/services/database_file_service.dart)
+- [`pubspec.yaml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/pubspec.yaml)
+- [`README.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/README.md)
+- [`test/unit/architecture/layer_boundaries_test.dart`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/test/unit/architecture/layer_boundaries_test.dart)
 
 </details>

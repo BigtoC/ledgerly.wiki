@@ -30,6 +30,7 @@
 **[Operations](Operations)**
 - [Build, code generation and dependency hygiene](Build-and-Codegen)
 - [CI, release and documentation site](CI-and-Release)
+- [OpenWiki publishing pipeline](Wiki-Publishing)
 
 **[Testing](Testing)**
 - [Test strategy, harness and coverage map](Test-Strategy)

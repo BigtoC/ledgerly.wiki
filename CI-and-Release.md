@@ -4,15 +4,16 @@ Five workflows under `.github/workflows/` cover the whole shipping pipeline, plu
 sixth that maintains this wiki. Nothing deploys anywhere except through them: the
 Android APKs users install come from `android-release.yml`, the public website at
 `https://ledgerlylab.com` comes from `github-pages.yml`, and every change to `main`
-has to pass the three parallel jobs of `check.yml`.
+has to pass the three parallel jobs of `check.yml` unless its path filter skips it.
 
 | Workflow | Trigger | What it proves |
 |---|---|---|
-| `check.yml` | PRs and pushes to `main`, minus docs-only and site-only changes | Generated code is current, formatting/analysis/lint are clean, architecture and tests pass, Android compiles |
+| `check.yml` | PRs and pushes to `main`, minus docs-only, site-only and `.github/scripts/**`-only changes | Generated code is current, formatting/analysis/lint are clean, architecture and tests pass, Android compiles |
 | `android-release.yml` | Any tag push | The tag matches `pubspec.yaml`, and split signed APKs plus SHA-256 checksums are attached to a GitHub Release |
 | `ios-nightly.yml` | PRs touching `pubspec.yaml`, `pubspec.lock` or `ios/**`, plus manual dispatch | The iOS debug build compiles, needs no CocoaPods, and embeds SQLite |
 | `site-check.yml` | PRs and pushes touching `site/**` and the site's inputs | The Astro site installs from the lockfile, audits, tests, type-checks and builds |
-| `github-pages.yml` | Push to `main`, a completed `Android release` run, manual dispatch | The site builds and deploys to GitHub Pages |
+| `github-pages.yml` | Push to `main` (except `.github/scripts/**`), a completed `Android release` run, manual dispatch | The site builds and deploys to GitHub Pages |
+| `openwiki-update.yml` | Sundays 22:00 UTC and manual dispatch, on `main` only | Nothing ships: it updates the wiki's source branch and republishes the rendered pages to the wiki |
 
 ## `check.yml`: three parallel jobs
 
@@ -29,7 +30,7 @@ Analyse job runs `build_runner`; the Test and Android jobs use the committed
 
 ```mermaid
 flowchart TD
-    P["PR or push to main"] --> S{"Changed files only in docs, md, site or site workflows"}
+    P["PR or push to main"] --> S{"Changed files only in docs, md, site, .github/scripts or site workflows"}
     S -->|"yes"| SKIP["check.yml skipped"]
     S -->|"no"| J1["Analyse job"]
     S -->|"no"| J2["Test job"]
@@ -46,11 +47,19 @@ Caption: the path filter, the three jobs, and the ordered gates inside each.
 ### Path filter
 
 Both triggers ignore `docs/**`, `**/*.md`, `site/**`,
-`.github/workflows/github-pages.yml` and `.github/workflows/site-check.yml`. A PR
-that only touches markdown, documentation or the website therefore skips the
-Flutter gates entirely and is covered by `site-check.yml` instead. The Wiki update
-workflow's automated PR touches only `openwiki/`, `AGENTS.md` and its own YAML, so
-it normally falls under the same ignore list.
+`.github/workflows/github-pages.yml`, `.github/workflows/site-check.yml` and
+`.github/scripts/**`. A PR that only touches markdown, documentation, the website
+or the wiki converter script therefore skips the Flutter gates entirely; a
+site-only change is covered by `site-check.yml` instead.
+
+`.github/scripts/**` is ignored here and by `github-pages.yml`, and the two
+remaining PR workflows (`site-check.yml`, `ios-nightly.yml`) use whitelists that
+do not mention it, so a change confined to that directory triggers **no** workflow
+at all. Such a change needs neither the Flutter gates nor a site redeploy — and
+`openwiki_to_github_wiki.mjs` is first exercised by the next `openwiki-update.yml`
+run, so review it with that in mind. The OpenWiki workflow's own pull request
+touches only `AGENTS.md` (and `CLAUDE.md` when present), both of which match
+`**/*.md`, so it falls under the same ignore list.
 
 ### Analyse
 
@@ -228,9 +237,10 @@ check that keeps iOS-only breakage from surfacing at release time.
 
 ## The Astro site
 
-`site/` is a Starlight (Astro) site with `packageManager: yarn@4.13.0` and four
-scripts: `test` (`vitest run`), `check` (`astro check`), `build` (`astro build`) and
-`dev`. `astro.config.mjs` sets `site: 'https://ledgerlylab.com'` with no `base`,
+`site/` is a Starlight (Astro) site with `packageManager: yarn@4.13.0` and five
+scripts in `site/package.json`: `dev` (`astro dev`), `build` (`astro build`),
+`preview` (`astro preview`), `check` (`astro check`) and `test` (`vitest run`).
+`astro.config.mjs` sets `site: 'https://ledgerlylab.com'` with no `base`,
 because GitHub Pages serves it from the custom domain root — a sub-path base would
 404 every stylesheet, script and image. `site/src/lib/site-config.test.ts` pins
 exactly that.
@@ -262,7 +272,9 @@ Running the same four commands locally is the documented contributor loop:
 ### `github-pages.yml`
 
 The deploy workflow runs on a push to `main`, on `workflow_dispatch`, and on
-`workflow_run` for the `Android release` workflow's `completed` event. Because
+`workflow_run` for the `Android release` workflow's `completed` event. Its push
+trigger ignores `.github/scripts/**`, so a commit that only edits the wiki's
+converter script — a path the site never reads — does not redeploy Pages. Because
 `workflow_run` fires whatever the release run's conclusion was, both the `build` and
 `deploy` jobs carry
 `if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'`,
@@ -284,6 +296,34 @@ would not appear on the site until the next push to `main`.
 If the release fetch fails during the build, `ApkDownloadCard.astro` swallows the
 error and renders a "Download from GitHub Releases" fallback link instead, so a
 GitHub API hiccup degrades the card rather than failing the deploy.
+
+## `openwiki-update.yml`: publishing this wiki
+
+The sixth workflow maintains documentation rather than shipping code. It runs on a
+Sunday 22:00 UTC `schedule:` and on `workflow_dispatch`, and its single `update`
+job is gated on `github.ref == 'refs/heads/main'` so a run from another branch can
+never publish that branch's unmerged docs.
+
+It treats the GitHub wiki as a publishing target, not the repository:
+
+- **Sources live on the wiki, not here.** The OpenWiki tree is the
+  `openwiki-source` branch of this repository's GitHub wiki; the workflow checks
+  that branch out at `openwiki/`, which is gitignored, and pushes the updated
+  sources back to `openwiki-source`.
+- **Pages are pushed straight to the wiki's `master`.** A separate step renders the
+  updated tree into flat wiki pages with
+  `.github/scripts/openwiki_to_github_wiki.mjs` and pushes them to `master`, the
+  branch GitHub serves as the wiki. No page content is staged in this repository
+  or reviewed through a pull request.
+- **The only pull request covers agent instructions.** When OpenWiki rewrites its
+  managed block in `AGENTS.md` (and `CLAUDE.md`, when present), the workflow opens
+  a PR on branch `openwiki/update` from
+  `peter-evans/create-pull-request`. Page edits are already published by then.
+
+See [Wiki publishing](Wiki-Publishing) for the pipeline's internals: the
+`.github/scripts/openwiki_to_github_wiki.mjs` flattening and link-rewriting rules,
+the skip check against `.last-update.json`, and the model and endpoint settings the
+`openwiki code --update` run needs.
 
 ## Reproducing CI locally
 
@@ -309,25 +349,28 @@ For the site, `corepack enable` then `yarn --cwd site install --immutable`,
 - [Layer boundaries](Layer-Boundaries) — the rules the Test job's first step enforces, and its `baseline:` list.
 - [In-app update check and APK install](App-Update) — the client that consumes the release asset names and digests.
 - [Exchange rates](Exchange-Rates) — the `FOREX_API_URL` value passed into the APK builds.
+- [Wiki publishing](Wiki-Publishing) — the `openwiki-update.yml` pipeline that owns the wiki's source branch, the page converter and the agent-instruction pull request.
 
 
 <details>
-<summary>Sources (15 files at <code>a32e7f4</code>)</summary>
+<summary>Sources (17 files at <code>bb75480</code>)</summary>
 
-- [`.github/workflows/android-release.yml`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/.github/workflows/android-release.yml)
-- [`.github/workflows/check.yml`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/.github/workflows/check.yml)
-- [`.github/workflows/github-pages.yml`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/.github/workflows/github-pages.yml)
-- [`.github/workflows/ios-nightly.yml`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/.github/workflows/ios-nightly.yml)
-- [`.github/workflows/site-check.yml`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/.github/workflows/site-check.yml)
-- [`analysis_options.yaml`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/analysis_options.yaml)
-- [`docs/architecture/dependencies.md`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/docs/architecture/dependencies.md)
-- [`lib/data/repositories/app_update_repository.dart`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/lib/data/repositories/app_update_repository.dart)
-- [`site/astro.config.mjs`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/site/astro.config.mjs)
-- [`site/package.json`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/site/package.json)
-- [`site/src/components/ApkDownloadCard.astro`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/site/src/components/ApkDownloadCard.astro)
-- [`site/src/lib/apk-release.ts`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/site/src/lib/apk-release.ts)
-- [`site/src/lib/site-config.test.ts`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/site/src/lib/site-config.test.ts)
-- [`test/unit/app/android_release_signing_test.dart`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/test/unit/app/android_release_signing_test.dart)
-- [`tool/check_riverpod_lint.sh`](https://github.com/BigtoC/ledgerly/blob/a32e7f4376150b5a9668d1866fba6e28afdd78b8/tool/check_riverpod_lint.sh)
+- [`.github/workflows/android-release.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/android-release.yml)
+- [`.github/workflows/check.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/check.yml)
+- [`.github/workflows/github-pages.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/github-pages.yml)
+- [`.github/workflows/ios-nightly.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/ios-nightly.yml)
+- [`.github/workflows/openwiki-update.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/openwiki-update.yml)
+- [`.github/workflows/site-check.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/site-check.yml)
+- [`.gitignore`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.gitignore)
+- [`analysis_options.yaml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/analysis_options.yaml)
+- [`docs/architecture/dependencies.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/docs/architecture/dependencies.md)
+- [`lib/data/repositories/app_update_repository.dart`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/lib/data/repositories/app_update_repository.dart)
+- [`site/astro.config.mjs`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/site/astro.config.mjs)
+- [`site/package.json`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/site/package.json)
+- [`site/src/components/ApkDownloadCard.astro`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/site/src/components/ApkDownloadCard.astro)
+- [`site/src/lib/apk-release.ts`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/site/src/lib/apk-release.ts)
+- [`site/src/lib/site-config.test.ts`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/site/src/lib/site-config.test.ts)
+- [`test/unit/app/android_release_signing_test.dart`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/test/unit/app/android_release_signing_test.dart)
+- [`tool/check_riverpod_lint.sh`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/tool/check_riverpod_lint.sh)
 
 </details>
