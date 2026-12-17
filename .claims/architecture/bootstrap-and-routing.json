@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:18e30696f1896eab6470f397889b5b735311015d6fdfef8bd586b85ecd8fb539",
+  "claims": [
+    {
+      "id": "claim_5c8df75cf9d945b18e6f25182801f7ec",
+      "statement": "All startup async work is sequenced inside a local `start()` in `bootstrapFor`, and `lib/main.dart`'s only await is `bootstrap()`, so the same pre-launch sequence can be re-run by the in-process restore restart and by a rollback without a cold start.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L97-L125",
+          "version": "repo-lines-v1:sha256:0faac866bb3674529688231a9afdb479a80849a455343824fca9745afe39b4a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5ZmM3OGE5N2NhZmM2M2MyMGUzNGFkZjk2ODFjNTIwMjRkOTNmZTIxM2E5YTg5YmFkZmRiODg5NWE2M2FiMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YmM2NGU5YzFhMjc4ZWU1MGEwNWRjYmY4MTQwMThjMmYyYWJiMGRlZTk4OWEyN2I0MDUzOTMxN2FkMTAzNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExZGYxNmU3YWQyMDAzNjk1NTExMTQ2YTAyNTcxZDJiOWUxY2NmNmEwNTBiMmM3ODM0MzMyNTY2NzMyZGRjYTAifQ"
+        },
+        {
+          "resource": "repo://lib/main.dart#L1-L14",
+          "version": "repo-lines-v1:sha256:976215f587e0651966324baaf762c3b945bf5de97f5d9e2e9bdf786e515cf6ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyMjVkZDJlZDYzNDFlZWU0MDY3NzQ4NDJhYmVhNDRhMWFiMDU3YmE1ZjJmZDU4Y2MxNWNkMzEyMjE3N2RiY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_de9eb021cf4c4d69b533244ec9134b3b",
+      "statement": "The bootstrap order is fixed: staged-restore swap, then opening `AppDatabase` (which runs migrations), `intl` locale data for `en_US`, `zh_TW` and `zh_CN`, an eager read of theme mode, locale and both splash preferences, the idempotent first-run seed followed by the default-currency read, restore confirmation, and only then `runApp` with a `ProviderScope`.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L115-L172",
+          "version": "repo-lines-v1:sha256:7fdcf334c0ca8cc0c83c40c5e6b5415e64673f760aef581bb612bdd269e36c22:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkMDEwZmNkMGI4NmQ0NzZhMDA1NDhjOWZjMjllMWQ1YjVkYjAzMzg3MGU4YzZjNmRlNmYwNWJlNDJlMjkwZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1YjkwZWMwN2YwYzQ3OWNlOGQ1NjJmYmRjZTQ1ZmQxMTRkYWMyYjAwMzFiMzczZmIyNDRmMDNiMmM3OTg3MzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4ODk3ODM4YjQ1OWE2ZTdlZDg2ZDEzZTc2MDJmNWFlZDJhZWE3MDY3YjMyNTJhYTM1NmY5ZWRjNzZjODZlNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkNjc3ZDlkZTI3OTMwYzc0ZDhlMjYxODUxZTgzMTFmNjU5M2QyNTNmYTQ5ZTA1M2EyNTg4ZWZhNTgxYWFmODMifQ"
+        },
+        {
+          "resource": "repo://test/unit/app/bootstrap_order_test.dart",
+          "version": "repo-file-v1:sha256:d8497d90367fe4652f27252b8c0c3bd5b4c14caa1bad45607b30343058652d59"
+        }
+      ]
+    },
+    {
+      "id": "claim_9bc10d895e0843d0977faf4fcda113d6",
+      "statement": "`applyStagedRestore()` must complete before `AppDatabase` is constructed because `driftDatabase` starts resolving `files.databasePath` at construction time; `bootstrap()` hands the same `DatabaseFileService` instance to the swap and to Drift, so the swapped-in file is the file opened.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L83-L95",
+          "version": "repo-lines-v1:sha256:c6746626ce90401fddf645bacd45daa969d6b50d19f1640f542018cba64b9ec7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2OGZlYjA5ZWRhNzUzMjU1NmM4ZTEwNmY2YjEzNjhkZTBjMjBkNDlhYzhmNDhkMTI3NDhkMjA5ZmQ0YzdhOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3ZmJmYmY2MzRjNWI4OTVjMzQ0M2UzY2U3NTE3ODA5ZTE0ZTJhMWVkNzRjMjRkNDcxOGZhOWZkMzhmZDlhNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkNjNhMTE4NjIwZTc5M2E1MDkzYTFhMjAxYWE4NDJkNjdjMmJhY2JkNGNhNjFmODI0YjI4YzdmYTczOTBkNDkifQ"
+        },
+        {
+          "resource": "repo://lib/data/services/database_file_service.dart#L11-L32",
+          "version": "repo-lines-v1:sha256:2f5b4cb94eee9d56f80235a95165294646bbd46782a207ba9f7abd3a26106955:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5NmIzMjNiYjg2MWRiNWM2NGM2OWJhNzlmYjE2OGZhNjE4Yjk0N2U5NDg1MmM2OTBkOTNlNzI5MjFiMjg1YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmZGRlYzRkMDEzMjZiYTJhY2QxZWE1MTIxYjlkN2Q5ZmJhM2E0ZGU4YjRiMDA3ZTlhMjIwNGMwOTc3MWYzN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxNzFmMjM1ZjNjNDA3ZTBhZmRkOWVhMGUxMTY4ZjI0ZmI3NzY5Y2UxNTJiMzE5ZmI4NWM4YTZkZWQ3N2JlZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyYzhmMGM1N2ZiMGRlZDM5NTFmMjc2YjRmMTMzMmY1M2RhNjk4MjUwNzAyNDRlNjc5OTE3YTkzYzBmZWEyYjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b5eabb7afc3847bbaeb739bb39f36f5f",
+      "statement": "`applyStagedRestore()` moves `ledgerly.sqlite-journal` to `.old-journal` before renaming the database to `.old` and `.restore` into place, and its branches are safe to repeat or skip after an interrupted start, including finishing an interrupted rollback when `.old` exists with no database.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/services/database_file_service.dart#L27-L55",
+          "version": "repo-lines-v1:sha256:2d921c4b690e15fcc408036924b70a54faf7f6159aaec10b2547347b4f52857b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkYTM1NmUyODc4ZmI4ZWVhYTM2YWRkNDQxYTFmMDY4YWY4NDQyMGNiNTc2ODdiYjhlYzU1NTE2MDA1YTUzZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliMTJjNmMyMzI1ODQ4YTc1ZjJhZGZlYjFhZDFjZjE4MGNjZTU5NDA4MjVkNTBkNjVlMjNhMTdhMmU5MDdjOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiNDlkNWQ1ZDE4NjJkN2RkMjhiZWViOWRlNDI3Yzc4ZmI1Yzg3NmY2YTRkODIzOTZlNGNlZjg2NGRjNTI3ZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6bfd02fb4464431ab6503f5d774d700a",
+      "statement": "`deleteOldDatabase()` deletes `.old-journal` and `.old` only after every pre-launch step passed; when an earlier step throws, `start()` closes the opened database and calls `rollBackRestore()`, which restores the `.old` files and relaunches with `restoreFailed: true`, while a `false` return (no `.old`) rethrows the error instead of looping.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L166-L214",
+          "version": "repo-lines-v1:sha256:b79f3a2b5f2a6ac9d65cb7400dc3e304b9436b902d8eabea207411ff7ac6805a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxNWQyYWY4MzgwY2JhNjNiZjNjZWM0ZmUzYWRiNTdiZTI4NmI0ZWMzZWEyYjcwOGJhOWYyMDA2YzRiYTA1NGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4MzZhNDNhZDYxYWU4MzRkNTY3ZDIwN2RjNzNjNzQ5OTUyOWQzNmQzNmM5NTI4NjEwOTZmNmU0MjJhM2UwZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmYTQ3NDg5MmEyNjlmODJjNjMzOTI3ZTI2MDlkYzExMGQwZjM2OGQwNDIwY2E1NzRiMTUxMzNiZTY1M2IwYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://lib/data/services/database_file_service.dart#L60-L90",
+          "version": "repo-lines-v1:sha256:0627a9ec43427f049270f0473b69c987e08c63f3f812c804ad96ecf9eb3938d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4MWJkNTZkMjVlMDYzYmMwMDBiZTAxMTgwZjU3ZTczN2EzN2Y0OTlmYWYwNmI0NjI4ZjBhMGQ4ZjE0M2JkZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiZWMyMjBhMDQ3NjFmOTFiNTg5YzdjOWJjZTI5YzZjN2E2OWVlNmYyN2EyYWIwNGFkNzczZWM4M2JlMzY0YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkOGJkYjhmOThhMWYwNDkzYTBhY2Y2YmFhODQ5YjdlOWI4YWMzNGY4N2E3ZmY5MTNmMTQ4ZmZiZGMwZWQ1MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2YmJhMzgzNmZmZWJkNjJiMWU2MDRkYjJmMjQ1Njc0ZjA0ODU0NTM0NjQ4NmNjYThhZjc3OTJlYmQ0ZGZhNTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e6fd56799c45474ab5349a6e06f6391b",
+      "statement": "`App.restoreFailed` shows the restore-failed SnackBar on the first frame through the app's `GlobalKey<ScaffoldMessengerState>`, so it appears over whichever screen opens first, splash or Home.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/app.dart#L55-L63",
+          "version": "repo-lines-v1:sha256:934955b4fab7e5b0eabe819c2c0d596835a997815d25e76e6cc76eb245f862ca:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RhYzYxNDg2NWFmNzAyNTI5MmZhODcyNjM2Mzc0OTQ3YTYzNzE5YjY5YzYzMjlmOTI4MTY5MWEwMGFjMjJkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWQ4OGQ0OGVhYTQ0MTgzN2Q2NTA5NjUyMmY2YmYzODgxZjBjMzUyZTE5MDFmMGMyYTk1YzE2MjM3MTI4ZjM1NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGMxMmEwYTNlNDhlNjE4ZWI4NGJhZDBlMWRiNTJiMDcyYTdjMTMxNjdmYWQzMTcxMGU3N2M0MTc1YmVhNzkyMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9484fcdbe89b4770b07cf7e58fa08dd4",
+      "statement": "The launched root `ProviderScope` overrides the database, initial theme, initial locale, initial default currency, splash-gate snapshot and app-restart providers, and passes `retry: noProviderRetry` to switch off Riverpod 3's automatic provider retry so errors surface immediately instead of through exponential backoff.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L170-L195",
+          "version": "repo-lines-v1:sha256:2cb959fbe91977b9b4667d8f9b50155ff83c6fe141ac2f6685272f5fc702a2c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NzNhNjUzN2UyODU3YjYzMjdiOGQ1MWIyNThlMmJlNjBmYjRmODE1MjY1ZDYwNGEyNmIyNTczNzk3ZDM5MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxM2M2OTdmODU5MWE5NTlhMjEyMmQ2OTNiYWVmYWI5N2RiNzAzZTNlOWY0MzkwMmU5NTM5M2RiNDQ5MTc2MjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlZmQzNjRjNWRhMjgyYTRlZmUxMTA4YjBhOWE5NzY4ZDExNDA1ODZlNTQyM2Q0YzRkNDgwZWJkNGFmMTE2MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3ZWRlMmJjOTFhN2VhMzUzNGEyZDhjNTIwOGEzZTYwZDNlYjYwMWZmNDAzNmIxODY2NDY3YWM0ODU5M2Q2MjAifQ"
+        },
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L52-L62",
+          "version": "repo-lines-v1:sha256:c2216a8505b47b903ac0a3c2886bc00a16a65befb3b8e53e258a165d7025b146:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5NzVmOTczNTVjMWUwMmNmNjdlYzI0ODc5N2Y4MTYzN2I3MGUwOGM2NzUzNjI2MWUxZGE1NjQ0YTcwZmNkNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZjIwYjg1YWVhZjhlZTM3ZWQzZDlhZDY0MDc1Y2QzYTYwYmI1ZWM2NDdlZWVlYmZmYTZhOGU2MjU2Yjg5YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxZjY5Mjg5MjU0MzE4NjAwOTI2YTQ3NDM3ZDJiNWRkYTJkNzY2YTQzN2E4OWQ5NTg4NTJmNWNlY2IzYzFjYTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3MjI2N2QzMjMxN2MzN2Q0ZTViMDhjOWRhMzU2MTlkMjE3Yjc4Yjc0NWY5Y2Q1OWUxNWU1OGFjM2M3NWUxMTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5dc266dba2614367a4f4194175fba8f1",
+      "statement": "`appRestartProvider` (overridden per launched scope) runs a restart that launches `SizedBox.shrink()`, awaits `endOfFrame`, closes the current `AppDatabase` and re-runs `start()`, which re-applies a staged restore and opens a new database because a closed Drift database cannot be reopened.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L180-L188",
+          "version": "repo-lines-v1:sha256:6a5f3789c8fed8fb88fa0cd458e7c8a006b4c24079aaf5f347218c7c905f0487:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQzNGE5ZGY3NzliOTU2NmIwNGFkMmI5ZTZjZGRlM2IxZDVlNmMxYThjOGI5N2FiN2MyOGE3YjEzYTMzYmQ2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWY2YzBjMTIxMGFmMzg1ZWQ1ZjEyMGIyZDVkODlmYjJmODU4OTNkYjMwODhmNjQ2ZGE3ZDRkNzZjMGE4MmQxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmMwYTcwMjQ4NTFlNjg5Mzc1YjY2ZWY1ZmZiNTNkNTI5ZDYyMGUzNTEyYTAwOTQ1M2Y5ZWZkYzZmN2QzY2RiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjQyNTdjNDVlNDFhNTI4YTJiOGNiZGJmNDFlODYxMTZlYTlkNTVkMjkxM2Y4MGY0NGU3NzUzOTdhZGQ1NGY4OSJ9"
+        },
+        {
+          "resource": "repo://lib/app/providers/app_restart_provider.dart#L1-L10",
+          "version": "repo-lines-v1:sha256:b59edca648bcb1c511f7a955cd60cac4a4f74f04bf74825e7fa3992d7e1ee139:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjZDBlMWYwODNhZjI0MjNlNmNjOWI2OGY3MzRkNWY1ZGQ0YmJiYjcxMDQ1NmYyNWI2MzJlNTg3YWJjYTU3NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9ed692c00cb494eafc20f6373103e74",
+      "statement": "The interim `SizedBox.shrink()` frame is required: running the new `ProviderScope` directly would only update the existing container's overrides (leaving the splash-gate closure bound to the old preferences repository and keep-alive controllers holding state) and the shared top-level `_rootNavigatorKey` would let the new `Navigator` adopt the old route stack, whereas one blank frame unmounts the old scope so its container disposes before the database closes.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture/bootstrap.md",
+          "version": "repo-file-v1:sha256:ffc6ce2313e0035b1ca7f3233fe94605802a82ee0f65d7ad7e9120498e5dd16c"
+        },
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L180-L186",
+          "version": "repo-lines-v1:sha256:3db2384bdec78c264583cbd92331924a902ff3b9cabefba6124a3a76fc24a3d8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQzNGE5ZGY3NzliOTU2NmIwNGFkMmI5ZTZjZGRlM2IxZDVlNmMxYThjOGI5N2FiN2MyOGE3YjEzYTMzYmQ2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjg5MzZiMzM0ODkyNDk2M2I2Zjk3MmE2NDE4NTk5Yzc4M2VjMTVmOWQ2ZjY4NWM3ZGIzMzlmY2MwNmFkZTkxZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmMwYTcwMjQ4NTFlNjg5Mzc1YjY2ZWY1ZmZiNTNkNTI5ZDYyMGUzNTEyYTAwOTQ1M2Y5ZWZkYzZmN2QzY2RiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTc5NTc5NmZjODZiNzU4MDhlYTFmZTU0NmIyODk0NWUxNWU0MWRhNDhlZDc1Zjk1ZmRkNTliODhmOGI4MjFhNiJ9"
+        },
+        {
+          "resource": "repo://lib/app/router.dart#L57-L58",
+          "version": "repo-lines-v1:sha256:edc39c2ca428d89a00dd373040655135f13e1cefc68006dcfcf72ff9046491ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmJiNWQ1MTJkNjUzNzRjMmY3OTQxN2EyNDQ3M2FiZDk5OWI0MmQ3NTViZjFmOTBiZjNmOTE2MDA3NDViNzlkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWI4NTRhMDMzZDFlM2QwNDQ1NzdiMDI3MWU0ZjY4Yjc4MTgyYTNjNjZhYjcxMjJjZmRlZTNhNDY1ODk1ZmEwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmMwMGIzYjc3MTQ3NWI3M2JlOGMwZGZkY2M4YzJhMWIxNWJkOGU4MjA1MzE5ODYxNTgyYjk3YjBlZWEzYmU1NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fb379125ecc247ea872821a653d3b766",
+      "statement": "`BackupController.restore` reads `appRestartProvider` before its first await because the restart disposes the container the controller lives in.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/settings/backup/view_models/backup_controller.dart#L45-L58",
+          "version": "repo-lines-v1:sha256:d58eb277caff3feb59a7bec4e94970549f8f7db21a044008be9a0aa0f0292625:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMmExMDhlN2RmNzE0ZmE0YmZlM2U3ZTVkYjcyODVkN2M4MjZkNDA4YmNhYzg0MGU0ZjhkYjQ1OTJmZDQxZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3NjQ0ZDdmNDgxMWZmMTc1MTZmNzViY2Y3ZWEyMDlkMmMyNDYzYmRkMzI2NTUzYmE3YTI5MWIzYTA3MTYxZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5NzgyMDU4MDZhNGRhZDdjMjgxZTg0ZDkyNzljYjBkZWQ0ZmI1OTg0ZDYxZjJlNWE0ZWNlY2MxMjg4MDcwMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmNTVlNTdkYjM0Zjg0OTM5MDY2NTk1ZjliMGFiM2RmOTM2NDJmMmFiYWU2NjExNGIwYjNkZDJiZWJjNmU3OTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cdfb5c0f9e51446dad2555e6259ad56b",
+      "statement": "`App` registers its post-frame callback in `initState`; that callback calls `onFirstFrame` (recurring generation, unawaited and failure-swallowing), shows the restore-failed SnackBar, starts the app-update check and then the automatic backup check.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/app.dart#L38-L71",
+          "version": "repo-lines-v1:sha256:4408725c1df3bd92c6f20f1f848941d06ecdc4af34ee979e7cb8b5424d0b55c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZTlkNDYwMTRhMTFkYWRlMWY0YWUxNWY5NTQ2NzI2ZTY0MzgyNmFlZDI0M2Y5MjMxYjMwOGJjOTNiYTJjOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViYjNjZDk4ZWE0MzI1ZjQwNDdiYmVmOGE4YThlMmM0NzNiMzFiZjBlNjY3ZjVhYTdmOThhYmMzNDUzN2NlYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllYWNhZGRmNDBhNDc2ZDExZDI3OWY0NzRhNDMxYzRhMmMxNjQ3MmJjOWQ4NDY0MDhmNDEzYzQ1M2Q4OWQ4YWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjOWUxYmIyMGFlOWU2MjMzNDFmNWExNjAzNWFkZjRkZDBiYmVmNTMzNTgwYTQ0OGQ2N2M2YzZhMDU2NzZkOTMifQ"
+        },
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L188-L200",
+          "version": "repo-lines-v1:sha256:c1b3f15add95b8c3c3ba55494e5c5d41c131f785ec526106e15a5d750f240c11:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmNmMwYzEyMTBhZjM4NWVkNWYxMjBiMmQ1ZDg5ZmIyZjg1ODkzZGIzMDg4ZjY0NmRhN2Q0ZDc2YzBhODJkMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwOTNkY2UwMmZhM2U1YzBiOGMxYzg2YWM2N2U4NzYzZTNhMjQ5YWFhZDAxZjlhOGVkZTJkNjcyNzE1MGJkNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmNzgzZTNlZTNkZjMxMjhhOGM3ZTdlZjE2M2U2NWY2NjExYjVkY2Y4MGRiM2U1NzY3YjA3OWZjNDA2OTE3YjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyY2I1ODBkZTVjNGM5M2JjZTFmN2QwNzRmOTkxNjhkZDg4NjgyMjQwMzAzZjNkM2ZkYzM4YTdhNGU2NjFiNjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0789a76bf1c94063be97d6fd9b8d7169",
+      "statement": "`App.build` watches `exchangeRateRepositoryProvider` to force the keep-alive exchange-rate repository and its default-currency listener to instantiate, and both the app-update check and the automatic backup check await its `startupRefresh` future with a 30-second timeout so an unsettled FX fetch cannot block them.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/app.dart#L84-L92",
+          "version": "repo-lines-v1:sha256:2ae7f566e1a0bea761c355897e399b95e72b8b5037ce868512259a46c43c597c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDZlOWQ0NjAxNGExMWRhZGUxZjRhZTE1Zjk1NDY3MjZlNjQzODI2YWVkMjQzZjkyMzFiMzA4YmM5M2JhMmM5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmIwZWIzYTFkNGEzOGIzYjc4ZjU5M2Y3NTdlMjFhZDU1MDk3YjY2MTI1YWQzMDZlOWM0MzVkNWYwN2NmNmNmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2Y3MGJhOTBjYTM2NDYxMjVlMjIyMzQ4OGQxYjkyNDZhNGIwN2MyNmY3M2ZhNGMyNGQyNGViYWFlNWVhMWJjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTA3NjhiZDYyMGZhYTcxZGE1ODE4YTM4NjRlZWViZjcxZDJiZTFmN2RlY2RjZTkxN2IxOGVmMWE1MWMyNzJkNiJ9"
+        },
+        {
+          "resource": "repo://lib/app/providers/app_update_provider.dart#L16-L30",
+          "version": "repo-lines-v1:sha256:8518ff98d77f65ca200fc897f377cd49e33d66651c1a428ea856a0670b3dce81:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1NzY2MWY2ZmVmYWNmODZiMjkxYzg2M2FiMDljOWMzZWFjNTQ3YmMyYTRjM2UzODAxZGY4ZDQ4YzFjNmIwZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyYWVhZWJiZjdjMDNlZWUwZWUyNTUzZDMzOWQ0OTllMWJmNDEyNDFjNDRkZjAxZmNmNzg2Y2NlMWUzZjZhOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2N2IwMGZlODkzNzIzNTI5N2RkZDcwNjE0ODJhZjdiNjgzNmFkNTA4ODU4MjNhMDM4NGY4ZmNiYzAxYWY4NTMifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/exchange_rate_repository.dart#L37-L68",
+          "version": "repo-lines-v1:sha256:ae152fbbe1d5a91e14d415e57debe891699e1d3c8ab9eb0eec2bae2a9ca32fbd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMmEzMGFmYTY5NDc5ZThiOTMyYjMwMTJlNzM4OTUzZmNjZWVkMjVlYTE5YjRiNzkyYjkzOTEzZDU0N2ZjMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4YjRjZTU5ZjIzNDA5ODBiNmZmYjU1M2VlODljN2VjNDI5MTVhZmM4ODZhNzIyOTUzOGViZTRiY2ExMWM1NjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0ZDNiNTg0YTkyNzhmM2EzYjJjMDdkMWI4ZGM2YzFjMjBhOTAwYjJmYjE1ZGZmODUzODcxZjVkMzc1NjA1NTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjZWMwMGU0ZjA0MDc3NTYyNDk2MWYzMDY1NjAzNDk5YTk5ZTMwMGFiY2Q3Yjc5NDExMDEyZGMzZjZiOWU0MTYifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/backup/view_models/backup_controller.dart#L76-L84",
+          "version": "repo-lines-v1:sha256:5912c2351190ba35de83e654333e0baf4ae28045c04dc4d0e264a6902a710eda:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk3ZWEwOGNlMmQzNzc1YTUyNTZkMjQzZWQ0YjE5YjVkOTI2ODlmZmJhNDFjMTUxZDY2YWU4OWJiMTk0YWQxZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDU4YWM2Mjc3NTUwMzM0NjIyNjJiODI4MjkxMzk2Yjc2ZjRmMTIyYmM1ZTYxNTJmZTU4ZTI1NGMzMThiYTE1YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2RlMTAwYjNiMGE1MDhjZGZhZjVhODg2N2U2ZDI0YTI3ZDU3NTBmOThhNDNjNWI0MjE5NmEwOThjNzFmMWRiZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee7ed7a78b68494488abb99f21f159c9",
+      "statement": "The automatic backup triggers from `AppLifecycleListener.onShow` and deliberately not from `onResume`, because resume also fires for the notification shade and the Connect account picker.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/app.dart#L38-L47",
+          "version": "repo-lines-v1:sha256:660d95f4b5365411ce064fdcfcc169657ce3359bc29a1252e3d8899fbffbf6d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZTlkNDYwMTRhMTFkYWRlMWY0YWUxNWY5NTQ2NzI2ZTY0MzgyNmFlZDI0M2Y5MjMxYjMwOGJjOTNiYTJjOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllYWNhZGRmNDBhNDc2ZDExZDI3OWY0NzRhNDMxYzRhMmMxNjQ3MmJjOWQ4NDY0MDhmNDEzYzQ1M2Q4OWQ4YWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmNzI5NDJiN2VkYTgxM2EwNWRmOGVmNTIxNzIzYzBlZWZiNGI5MDZiNjBmODE0N2Q4NWJlMDkwNjkxZWI0NzQifQ"
+        },
+        {
+          "resource": "repo://test/widget/app/backup_trigger_test.dart#L1-L6",
+          "version": "repo-lines-v1:sha256:88ccfc51ec2fcd7fd01a0602f1662460fd357dc39bb782d87c62c8a70fd0f0df:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzBiYTVjODY1NTgxZDhjZDEyMjU2MjA4OTZkNjVkOGY5OWVlNTQ3ZjBmYmRlM2Q0MjY2YWM1ZWE3YjRkNWFiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjdkZjI0YTQzYjI0NTcxYTlmZGUwMDVjYTRjZTEzMjJkMDZkNzI0ODk5ZWIxMTFlNWI2OTEyOGVmYmE0ZGJjYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_02a7cbb36b71458a8b809cf315c667fa",
+      "statement": "go_router's root redirect consults the synchronous `SplashGateSnapshot`: `/` and `/splash` redirect to `/home` when splash is disabled and `/` redirects to `/splash` when enabled, and the snapshot is the router's `refreshListenable` so a preference change re-runs the redirect.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/providers/splash_redirect_provider.dart#L14-L40",
+          "version": "repo-lines-v1:sha256:23bba1903052b14451a78846cdf1110f85622f4de8fc18eb3739481b19bb0627:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkZjIyMmE1ZDQyNTU4Y2MzYmU5ZTc0ZTZmZjY3NzhkNDkyOTY1YmFjNjZiZWY0YzhmODE2NjQ4ZWU5N2FhOWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5YjMyZTcyNTkxZGYyZmIzODcxODBkMmE2ZGNjYTI4ZGFhNDA2MDljOTkyNWMyOTkwZWIxMWZlYmE3MTIxZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzOTllYzA1MmIzNDVjYTdmM2NjNzk1YmY0Mjc1NTg3OWVjOTI2ZTFmZjAzYmM4MDE4OTkyNjMzZmJlY2MzM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhNWUzZWNiZDQ2Y2Q2ZjJiZDRmN2UxYTRhYWNhODFlM2VkMDgyOTVkZjM2OTk4NjlhY2I0M2RkMGYwZTMwNDgifQ"
+        },
+        {
+          "resource": "repo://lib/app/router.dart#L105-L123",
+          "version": "repo-lines-v1:sha256:ec3a1cf095a35f9af32d20a30348460e8f601c46e1ee9775896efe8a2df8c62f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzZTAxZjBiZjJiZTgxOWZkZTZjMjIxODkxYmMzNmEzYWMxMWM2OWQzM2YxYzUzYmI3NTk0YTg0YWJjMDM3NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5MzM0ZmY0NzRlMWJjNjIwOTk2NjI3OWQyZWNmZjE5NjE4MWYzNTkwNjZjNGNhYzE0NWZlYThlZTU2MjdhNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjYjllODljMTlkY2E3YjRiYTJhYTU2MjU5NjYyMDIzMjk3ODk0ZGMyNmNmZWEwMTNhMDQzMDZkNjQ0ZDliNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0ZTJmMDRiZTJhOGFmNDQ0ZDQ0NmE1ZWEzMDQzZWIyMTgwZDg3MWJlMTM0YTgwYTAxODZiNTVmNDlmMGUzYjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e17c3c6ddc644e318d69245b6f70fe72",
+      "statement": "`bootstrapFor` overrides `splashGateSnapshotProvider` with a snapshot seeded from the eagerly read splash-enabled and splash-start-date values and bound to the repository's watch streams, so a splash-disabled launch never constructs `SplashScreen` and the notifier only notifies when a value really changes.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L172-L180",
+          "version": "repo-lines-v1:sha256:24ba6a1d9514c609979fe42b7fb4a0bb56673d02f0c10b00afbf519c1ca6c473:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzViOTBlYzA3ZjBjNDc5Y2U4ZDU2MmZiZGNlNDVmZDExNGRhYzJiMDAzMWIzNzNmYjI0NGYwM2IyYzc5ODczMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQzNGE5ZGY3NzliOTU2NmIwNGFkMmI5ZTZjZGRlM2IxZDVlNmMxYThjOGI5N2FiN2MyOGE3YjEzYTMzYmQ2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk0ZGFiNTE5YTk4YWNkNjA5MDM1YjEwN2M1ZWQ0ODVjOTI2YWMyNjI5NmIxYTAxMjFjZGYzNDZmYzQ5NmJiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTA5ZWE5NjU5MGM4N2U2NWFhNGNlNjI3MTdkYWJkMmU3ZjBjNWJjYzE2MzZiYjg4ZTY5ODdkZmIwOTFlNzM0NCJ9"
+        },
+        {
+          "resource": "repo://lib/app/providers/splash_redirect_provider.dart#L28-L52",
+          "version": "repo-lines-v1:sha256:5154ec26ef6d26f360cf02e878d156fcd6e2c39c7fa74bd894ab42a09761c5be:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjNTY0ZjQ1ZDU4OTk2YTM3YjU5MjExODlhNjAxOTkyNDRjNWM0MmI3NWJmYzc1MjYwZDk1YjI1N2ZlZjc3YjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5NWRmOGViNzhlYmVhOGZlYjRkZjdjNTdmNDVkOWE2ZTVmZWJlODRhNzM3YzNlNDdmMmIyMjZiNmJlN2Q1YzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlODc2NmE2MjhmNTk5M2FkMTI0ZGM5ZTRhODRmYjk1NjFiMTU0MDUzMzJhMmQ5MWViNDQ4YWJhNzNmZGYyOTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a81f4c96c6f448799deab875b5f5e07",
+      "statement": "The route table is a three-branch `StatefulShellRoute.indexedStack` (home, analysis, settings) wrapped in `PendingSnackBars` and `AdaptiveShell`, with form routes pushed on the root navigator as fullscreen-dialog pages, defensive redirects sending non-integer ids and incomplete search parameters to a parent route, and `/home/shopping-list/new` declared before `:itemId` so the literal route wins.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/router.dart#L124-L370",
+          "version": "repo-lines-v1:sha256:664ab6c5b4ba1cdcba0d32ce482364b987efa770ddb334ac5207a13fb84ae7d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQ3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0ZTAyZDM5MDNhYTQxZWRmYTk0MWFmM2RmYWViZmNhZTAwZTc1NmVlZTdmOTFjYzc2ZjM1ZDZhMzdjMzgwNjVlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIxN2U5M2EwZDZjMzcxNTRjNjhhMTIyYmI5MjNiNTRmNjZlZTVjYjgzNDQ5YjllYjRiMmQ0MTI4ODBiYmNjYzIwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwYWU5MjNmOTU1NTJiZWRkZDI0OWQyNGYzODJjOGYxODdmYTNjMjAyNDhhYmRkMmJhMjJlZjE4NjdjZmZiZDNhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmMGQ1ZDhlYjI2YWE3NzQwYmU2Y2ExMjNhNmYwOTVmYjA2NzQwMDYzNjFjMTkwZjllMjU5MDYwNWEwOGUyMzBmIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_04b123a5b56b48cdb516b41452126cd4",
+      "statement": "`_AdaptiveFormRoute` renders a form edge-to-edge below 600 dp and inside a centered, 560 dp-wide `Dialog` over a black54 scrim at 600 dp and above, and is the single source of truth for the breakpoint constants shared by every form route.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/router.dart#L396-L430",
+          "version": "repo-lines-v1:sha256:c0592e763c2236432f57a1888ff4f171750e7977f5a70a932a0c094bad5da8c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3ZWJmNzBjNmE1OWJhNDkzYWNjZjliMjE4ZjNjMmQzMTY5ZTgxNDU5N2E0NDczYzgwMzRjZjcyOWQ2MDlkMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1NzY5MDM2NTUxYmEzMGVkZGRjYmYzMTI3N2U2ZDZlNTAyMDE5ZTE4OTg1MWI3M2ZiOTAyYmQzMzRjOWY0N2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bda4d21317a34e7684d4aea59a3d50ad",
+      "statement": "`bootstrapFor` is `@visibleForTesting` with injectable `runAppFn`, date-format initializer, splash readers, seed and recurring generation so ordering can be asserted without `path_provider` or the real `driftDatabase`, while the restart tests drive the real `bootstrapFor` over a file database.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L97-L113",
+          "version": "repo-lines-v1:sha256:2bee2295dbfc09fd0d0571fdbbabf8a602aa47411f90d712043ce5fc8485d55d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5ZmM3OGE5N2NhZmM2M2MyMGUzNGFkZjk2ODFjNTIwMjRkOTNmZTIxM2E5YTg5YmFkZmRiODg5NWE2M2FiMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3MmY0OTc3MmMxM2I4NzNjYWFjNThiODk2ODA4ODVlNDk4ZTdmYjBmMDkwOTY3YjIyNTA5NTM1ZmEyNTc5MTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ZjdjYjQ5YTliNmYzZWFmNmYyZjU5NDZkZmMzZWUzNjU2MDU3YzZhMTE3NGRjMjk4NTRhOGZkOTU0Y2M1NGUifQ"
+        },
+        {
+          "resource": "repo://test/unit/app/bootstrap_order_test.dart",
+          "version": "repo-file-v1:sha256:d8497d90367fe4652f27252b8c0c3bd5b4c14caa1bad45607b30343058652d59"
+        },
+        {
+          "resource": "repo://test/unit/app/bootstrap_restart_test.dart",
+          "version": "repo-file-v1:sha256:e2d61aa89f5bf5f755075768aca96248b2bc8ed5a8fd1b85dabac8254abe93a2"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.0",
+    "at": "2026-12-17T07:34:21.773Z"
+  }
+}

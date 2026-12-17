@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e68ccb362420482fe3b0779a0555f52b2d16fd287cddc2bac2e26b066245c397",
+  "claims": [
+    {
+      "id": "claim_1d6ac34751514c938e43ce561f2bb921",
+      "statement": "ExchangeRateService reads its endpoint only from the compile-time FOREX_API_URL define via String.fromEnvironment and issues one Dio GET carrying a tickers query of lowercased from+to pairs; pairs whose codes fail ^[A-Za-z]{3}$ are dropped, and no HTTP call is made when no valid pair remains.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/android-release.yml#L63-L64",
+          "version": "repo-lines-v1:sha256:6a01f855235e146058cf376dbbd54edaca5b2ce5162d550dda5660d1b3f553b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjdlOGJjYmE1ZmQ0NDE2OGUzYTNjZmYzOGY1NGYyMTVlZDE0ZWUxN2VhMDIyMjZlMjkzNjQ2OGRmZGUyMDcyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWU3YTZlNTc0YjU0MDZlNTA3M2Q0ZjJmODNjODlmNDdiNWNjZjU5ZjkzYTNkMjJhMGZkMTFmMGY4ZjcxN2JkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjEwY2NiNDU0MjY3NjNlNjUxM2UzNTJlMDhiMmE3ZWZiOGVlMWZlNTIzMDE3OWZlODZiODZlNDk2NmU0NTliZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGE0ZDhkZDRlOWU5Zjk5ODBjNGQ5Y2Q1OTg4YTk2MWFkYTU3ZjY3YzNhMzA5OGE0MGQ1N2E3NzcyNDE2YmMzOCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/check.yml#L169-L175",
+          "version": "repo-lines-v1:sha256:e000b598247858a58513c730bb0cee7774f44c4105592dde5d97dbbe4235e4de:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmRmYTAwYmM2N2Y5MjU4M2QxZTY4NzVkYmRiNTRmYzg2MGU3NDBmODRlY2NjNThiZGJlZmQ1M2I2ZjBlMTI4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFlMTk4NDE3Y2M5ZjllMzM4ZWJlN2MwNjk1Mjk0YWFiMWY5YjcxZGQ0NjQ1NWQ5MDExODVlMTA1Mzc4OThjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODcwNDNjOWFmNjk1Y2ZiMzBiNTQ1NmY3MzAxZDkyYTRjZmU0MGIxZDRkYjczYjg1MmVkOGUzMGY2ZjNlZDc2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://lib/data/services/exchange_rate_service.dart#L33-L63",
+          "version": "repo-lines-v1:sha256:dab0946c96039af020408c8da2054e4ae3b3a12bf2b5a665e11c98ee9271265a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiZTlmOGFiOTYyMWU3YTUzYTRiMzdiYTcwMTk0NWYyNGE3YzYwZmFkN2U0NmUyMDgyYmJlNGIxOTk3MjEwM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhMGI1MDcwYTg4MTM3NWFlOTYxZjVkZWRjNTkxZTQ0MjVmMjhlMzYzODE1M2Y4OTI0ZmZiZTdmMDJlMTBkZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2Mzc3MzIyY2MyNGNmY2E2MDg0MDZmMDNmM2MxOTBmZGUwYTNmMzY0N2U2ZmRkZTU2MDIxMWYzNTg2Y2Y3NGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_afdd0469c46a49f493ac7a6c088c61fb",
+      "statement": "ExchangeRateService parses the JSON array defensively into FetchedRate records, skipping non-map entries, non-numeric rates, non-string or non-ISO currency codes and rates <= 0; it uppercases codes, falls back to the current time when fetched_at is missing or unparsable, and lets DioException propagate to the repository.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/services/exchange_rate_service.dart#L65-L87",
+          "version": "repo-lines-v1:sha256:9e5b852bdcdfa7747710a6f8aa4c8e3818243b37a3708d5991bf7df3ebae0879:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMjZmYjhlYTBlYjIzMGE3YWJmZTAyNWE1YjA3YmQ1NjQzYzllNmE5NDA3MmUxYmNlZTNkYmJmZDgyMjhmNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0YTE5MDliZGI3ODM1OTI1N2Y1ODk4NjVlMzNjY2MwMGEwZTg3NmUyYTM4ZDU4NWQ2NjQ0NGJlYjBhZTE4MWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNGE0YzlkM2ViMWYzMGRhNjA3YTBmYWM1OGU0M2RlOTJhOTUwODM1NmZjZmNjYmFmZDcwZGRlNGQ2MDY0MTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzM5YTA2YzFjYmIxMjQ0ZTMzNjNkMzhiY2Y5ZmE1MGNlODRmZWQzOTljMjE5M2EzYzdmMDhkNTk5MThiMmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_de8b6ec5de9f4f3686d9bc07dc4ac767",
+      "statement": "The exchange_rates table stores one forward-only row per (base_currency, quote_currency) under a unique index, with rate_scaled_e9 = round(rate × 1e9) constrained > 0 and a fetched_at timestamp, both currency columns referencing currencies(code); the table and its index are created by schema migration v5.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/database/app_database.dart#L105-L108",
+          "version": "repo-lines-v1:sha256:c420b67cdd213219b9a70c48720dcd363dfa4819e22ee8bf1c353b53e50f72f4:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAzYTQ0Y2JhYjhiM2QwY2UyOWI3NzAwYzY2ZmVjYzYyYTg0N2FlMGE3OTkzNmY4MjEwZWEwYmU4YjNlMWVkOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTNlOTgwOWNlMTkwNTM5NGIzNjQyMTBjYzM1NmJkNTZjYTAwNzQ5NTE2OTAyMGNjMjg4MTljNDE3NzM1ODI2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDNmNzkyZDQyODY2MWEyZjBiNDAyYmU2ZTg0NjI2NDY5MTJjZDRjZTIzNmVkY2Q4MDllMWQ3ODg3OThlMmU1MyJ9"
+        },
+        {
+          "resource": "repo://lib/data/database/tables/exchange_rates_table.dart#L16-L32",
+          "version": "repo-lines-v1:sha256:1f11bd2434f9947addb466088018daca045c399d0fae3c93a7b2c9b428725fbe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0YTg3ZWYxZTU2OTA0MTQ4ZDQ2NzMwNmZiMjcyNzkwMmY3NzM0NmUxMDkwZDIyNzA2MzUzZjdjNjM0YTkxNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlYzE2NWQxYWE4M2I2ZDM3NjkwMDc4YWI5M2FmMjJiYWRhYWI1NTQ0YzhlYzUwODIwNzU1ZWZlMDQ5MGFhZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6dc7d55e7cf14e72acd691e023aa411e",
+      "statement": "ExchangeRateRepository derives the pairs to fetch from distinct currency codes across accounts, transactions and pending_transactions minus the default currency, writes only foreign→default rows, and scales the double rate into rate_scaled_e9 in _upsertValidRates — the service layer never scales or persists.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/database/daos/exchange_rate_dao.dart#L38-L62",
+          "version": "repo-lines-v1:sha256:4d3b651997445a583211c710b6aaa250c894f31d6ce58441067400fb17003235:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmNWY4YjkwNzAyNWYwZWZiZDE5OTlhM2ZmMGFiNjEzYTdjMWRhOTAzNjNmOWE3M2YwZWZjY2M0ZTVhNWI0MDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/exchange_rate_repository.dart#L139-L149",
+          "version": "repo-lines-v1:sha256:b6d75b44c6fb75224110504a30f37fd758fecaa6e582f1a1d6c7d9dfeae98b4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MmNmNjU3MmM1ZTA3NTQyNTJmZjYzNTZiNmNjODI0Njk2MjQyYjhkZWFkYmZlMWU3ZDZhMGI2ZmQ1YWZmMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1ZjdmOGIzNGRiZmFkYWE3YzQ0ZThiZTY2YWQxZjMxYjA2OWM3NDg0YzNjYjMxZTYxNzAxYjY1MmM2NWYwMTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0YTNjMTJhYjQxZjkyNDNjZmU1M2I4ODgzYTU5MTA1NzU3ZTRmMjc3MzIzNjQyYjRlMmUyMWI1YmJlODg1N2YifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/exchange_rate_repository.dart#L176-L194",
+          "version": "repo-lines-v1:sha256:cd910702139dc1fce927117e8e8f6c3cd91e0810719076d41d8279a165f01d62:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkZjlhNDFiOTY0MTQxOGRkYmZkMzJkNTdkZDVkYTNiZmM2Y2Q4OWI5YjM5ZmU2NzgyMDM0Y2QyODYzODMxZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5NjkzNzZjYjVlNTAxMTg0NDllMjMwM2Q1NGRjZGNmZWIxNjMzMDJiNjJkOWIxODFjNWI3Zjc1Njk5NmEyZDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e3276c64b624feaa31f74c313f70470",
+      "statement": "Every fetched rate passes an absolute sanity filter: rate <= 0 is rejected and anything outside [1e-6, 1e6] is rejected and dropped before the DAO batch is built, with a log line naming no rate or currency code; there is no drift comparison against the cached value.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/exchange_rate_repository.dart#L180-L196",
+          "version": "repo-lines-v1:sha256:9087654770cf3e84cd281d7350e56049a42b0f534837d9376a8de2d133ff6977:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNTJkNDQwMzIxMDQzMzIxNDU5NjdiM2M5NzQ5MmQ4ZmRiZDgwYjY5MTgxODlmMmVjMzlmMjA3NzFiYWYzMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5OGNiNTllMjE3NWRjMDBkNDkzYWE3ZTExMmQ4ZWQxNjcxMjMyZDM4ZmJlMmZiMjZmYTNlNDM5MjM5OTNlNDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2NTFmZjdmODZjODNlNDgzYTE0MzNhZmU3NDk1NmYwMGRmYzE5Njg1Y2EyNjM1ZGVlODYxYjQ2OWEzYzJlYjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhYWJmZTBjZmFhZGY2YTAxMDVkZDA1NzEzZTM1YjBhNDY3YTI0YzViYjQ2NzI2MDUzNGU4NTM0N2Y0ODBhMDIifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/exchange_rate_repository.dart#L196-L204",
+          "version": "repo-lines-v1:sha256:c93959457ed5f125a721fd29df3657ee2dbd0b11a3ae0a0f8ff39693d4c1d553:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk4Y2I1OWUyMTc1ZGMwMGQ0OTNhYTdlMTEyZDhlZDE2NzEyMzJkMzhmYmUyZmIyNmZhM2U0MzkyMzk5M2U0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA2ZmU1ZGUwOWQyZWNhNWZmYTVlNzkzNGU3YWFhMGRhZTEyM2Y3NzcyZmU3OTJiM2U4MjU5NWExZTZiZmNiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODM3YWYzYjFjZGM3NjM3YTkzZTUzMzk3ZDI1YjA5MzRiNTNkZjk1NTllNGQ4ZmIwM2EyY2U1OGU5ZmE2Y2Y3MCJ9"
+        },
+        {
+          "resource": "repo://lib/data/repositories/exchange_rate_repository.dart#L70-L76",
+          "version": "repo-lines-v1:sha256:808488746269a0bce42a7d07f067ba9722e35fdce595086583a317b627cb259d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmZiMWRmMDFlNTc4MWQ3MDI3MWNjYmFkODE5MzczMjgwZWQzNjllMzI3ZDI2NTYzZmRhNTk1NjAzM2RmODM3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODlmMTVlOTRmYTk0MDYxMTllNWU3MjdhOTMzOGNkNzU1NGEyYWFjY2MxN2NiYmI0ZWNmNmU0ZDEyZGQzNzVhZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjY0ZWUzMDc4YTk4ODgwZTE4MjZhMTAwMmQ4ZGNkMDE4ZDM4ODgzMTg0NGU4NDVkMmJjZjA3M2YzZmZmZDc2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDVlYmQ4YTcwODI0ZDRjZjY4Y2E3ZGY1YzA1M2Q4YTcyODE4NGZkOGE0ZjBhOWMyZDI5N2JkNjI0YWZmZGI5YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_adf8703a02424c70b6f2d08e6655ebb8",
+      "statement": "refreshAll coalesces concurrent calls for the same default currency onto the in-flight future, while a call for a different default currency awaits the current flight and then starts its own; the finally block clears the flight state only when it still owns it, so a rapid default-currency toggle yields one fetch per currency rather than overlapping requests.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/exchange_rate_repository.dart#L109-L137",
+          "version": "repo-lines-v1:sha256:428a45639740f49575fd4753906236a9d3d5c51d2fd0ef4309319757458924ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3YTBmNjFlMDg1MjIxMDA2OTZhMGU3NjhkNjVjYzA5ZjkxMjdiZTJhZjMzZWRmMjQzMjliNDgzZDJmYjgyOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1ZjUwMWNkYjQ0ODAzMGVmMzQ5ZjAzMTk4ZGNkNTYyZjk1MTYwNDE1NTNmMGNjZjg5NzJiZTc2MjI5MTIzNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyNDY5NzY0MWIwZTI5NDhmN2MxMGYyODMwYjViM2M4OTdiNTliMmY1ZDM2MmNkYzc2NGE5OWUwNDFjYzVlNzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6f1be79e425741e8b3933d05ad7ccaa2",
+      "statement": "Refresh failures are swallowed: _doRefreshAll and fetchRate catch `on Exception` only, log the exception runtime type and return, and cached rows stay in place because the DAO exposes no delete path while upsertAll replaces a pair through insertOrReplace on the unique pair index.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/database/daos/exchange_rate_dao.dart#L28-L36",
+          "version": "repo-lines-v1:sha256:83c96badf07ee5a97a22a9b830b5634b3da4540d9680287380c96524dee052c9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2ZmRiYjVlNGVkODYyNDVlZjVhZjk5MjIzODJmZDI3YTAyOTMyYmRmNzE0ODFhOGFhODk3ODNmNWVkZjhlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGU2ODEzMGFkNjExN2M4M2Y1NjkwMWZiMDY3ZDgzZjY4MjE3YzVlODVjZTk2NWYyMWRkMzc1ZjM5MWExZGU3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGI1ZDk3MTdiYmM0ZmFiMzJlZjA3ZTcxYTc2MmQwMmJkMWE3Njg3ZDY1OTU2NGM4ZDI4NmVmNTdiOGM4NjZjOSJ9"
+        },
+        {
+          "resource": "repo://lib/data/repositories/exchange_rate_repository.dart#L139-L156",
+          "version": "repo-lines-v1:sha256:37ede766d6fb8a24bb61d2d9b404741053fc1abbc56b877b21044c5d03178b6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MmNmNjU3MmM1ZTA3NTQyNTJmZjYzNTZiNmNjODI0Njk2MjQyYjhkZWFkYmZlMWU3ZDZhMGI2ZmQ1YWZmMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViMDlkMWRmMDg3ODc4OTA3YjdmOWIyMGRlZTY2NTdmZTEyMTlhMjM3OTcyZmNlZjlmNmQzMzU3N2MxMDVkNDYifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/exchange_rate_repository.dart#L162-L174",
+          "version": "repo-lines-v1:sha256:8fe3f15d0dd8fc2f28ee55251c7038efb8cd30b4f1a8602b2dbc1b496741caad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NzcxZDRlOTFiYjYyOGI3ZmJkMDJiMTAxYjRiNjhiN2RkZWVmODZmYjI1YzQwMjhkNzUxMzMyOGI4MGM2YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5MmZiOWI1YWY0NmNhOGYzNDcwN2FlNzFmMTMyYTc4MGFmMzAxZDc4MGQ4ZGViMmI1MjUzOWIxZjUzZjQzN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1YjU2YjdiMTk3ZThlY2FiZGJmOTFkNzAyZDIyZmUyMDRkYWM4ZTk1NWQ1ZTA3ZWRhZjM5N2QyMjY4MmQxYjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f30c090509d04dc1a94f4e30934b1286",
+      "statement": "startupRefresh is a Future completed exactly once by the whenComplete of the first default-currency-triggered refresh — whether it succeeds, fails, or finds no foreign pairs — and is awaited as the startup barrier by the app-update check and the automatic backup, each capped by a 30-second timeout.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/app.dart#L64-L82",
+          "version": "repo-lines-v1:sha256:c90a0bbdcb7cf02737247f76ed5b0479fd22c54fce74b01f75a50d5628169090:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkYWY0YWY4NzUzZDU1MTYzOWU2MmY0Nzk0NjU3YzgzYjIwYWUxNzc2MTlhNGVjZGJhNzE2MTM5NzllYzc0YmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2N2U0OTUyNDlhYjMzZjM5MmMzYzhmMjQ3NDFjMTA1YjAxMzI5NDg3Zjc2NTZjOWNkMWY5NzYxZGVjZTRmODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlYmJlMDIyM2YwMmNkMGUxYzk2MDRhN2NkNWU1Y2FmYWY5ZjUzNDQyNGQ1ZWZiNTlmYzU0YTY1NjRmYWZlZmQifQ"
+        },
+        {
+          "resource": "repo://lib/app/providers/app_update_provider.dart#L20-L29",
+          "version": "repo-lines-v1:sha256:3c31b8ad732c3d9735fcfe44894358733241d60fbcc893b486d4738ca5d4305d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3N2ZmMmI1NGUyNWFmMjcyNzAzZTEyYmU1ZjMxNjg0YTMxNTAwZDgyZDk4NDM3OGE4MGM2MDU0MjI0NjViMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhYmM1NjQ3Nzc0YWMzMjYxMTE3ZjBjZDM2NjAzOGZiMzQ3OGFhNmJmYTg2M2ZiNTliNjEyYjU5OWNlM2E3NmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhODZiMjFjNWUzMDViMGNkYWQxYmUyNzVmNjM5YzIwOTQ2ZTQzMjUyNzBkYzAzZGQ0MWFhYzhkN2ZjMzliODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0YmU2YWFmMzU1MGRhM2M0N2VlNTc4NmFlODY0MTYzNWRhMWFmNGZjMDQ2ZTI2NzlkMjI5OGRmZjRiY2UwMjcifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/exchange_rate_repository.dart#L43-L68",
+          "version": "repo-lines-v1:sha256:e81e15cddac12642d0ebd508ffb52069d7ab59dffbce8da781f4104ccdc49b81:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjM2RiZWE4MDExNjQ5NDg4Zjc5ZGUwOTI5NTFlYjAyMjBiMThjN2I1NzdkMTQ3ZWE5ZTQ2ZmMwNzU1ODRiYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4YjRjZTU5ZjIzNDA5ODBiNmZmYjU1M2VlODljN2VjNDI5MTVhZmM4ODZhNzIyOTUzOGViZTRiY2ExMWM1NjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0ZWIyOTE4ZjVhZmFhZDgyZmMwOGFmYzY4ODM3NjAyZGQ3ZDI0YjAzZDI0NmU1ZTU2YzhjNGZmOWNkNWY1N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjZWMwMGU0ZjA0MDc3NTYyNDk2MWYzMDY1NjAzNDk5YTk5ZTMwMGFiY2Q3Yjc5NDExMDEyZGMzZjZiOWU0MTYifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/backup/view_models/backup_controller.dart#L75-L85",
+          "version": "repo-lines-v1:sha256:243afd48598256de8002e11edc86d7c27eae4df2395e8ce825a9c402d5030150:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzZmFhMDMwNTQyMjgyNjVmZmNjNmZlOGFmMmVmNWRhNjIwMTRmZjRmODY1MjM0ZTYyZDBiMjUxZmY5N2ZiOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhZThmNTIzYWE5ZjNmNzM4NzM2OTk4OTY0YTQxZThhOTI1ZGQ3MjY5ODVlNjdiMGQyYTVkNThlMjNiMDcwZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwZTlkZTllNzAzODQzYzFmZTgwZTQwNDg5YmQ4NjBiMTc2NDc0MGRlMjI5YTFmYjBmNjY2MGE0ZmVlZjZlZTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fcc81e3c1fff40f4a3ee55fbe6bbd01d",
+      "statement": "exchangeRateRepositoryProvider bridges defaultCurrencyProvider into the repository's Stream<String> with a StreamController fed by ref.listen, forwarding later values without replaying the held one; App watches the provider in build purely to force instantiation, and the resulting first-value ordering is pinned by a widget test because a missed first emission would leave startupRefresh incomplete.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/app.dart#L89-L91",
+          "version": "repo-lines-v1:sha256:2624e842cba8699d0c380241083da5db43f94b0000b2d83fd13134e4822d6e98:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM0MjY4NTQ5NTg1M2VmMzM2ODY1NDA3ZDM0MjM5YTY5ZDJkNjc0ODZmZmQ0OWNlYzVhYmUzYzU4ZDhiODFmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQ3ZTBjMmU5M2NjZTMxZDZhMjQ0NDZiMDRlODEzMTZmNDA1NDkxMDM0ZjM2OGMwY2JkODI4ZjFjMTY3NzI5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDIzMGNmOTE3ZTJmMjM2ZGUxN2Q3NDljMTg4MGM1ZTQ4MGI3MWFkYmU5NjEwN2QzNjdiODZhZjM1YmM2OWM0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWExNmM0Yjg4ZDRmMTUwNjJhOWFiYjRkODgxZDU2NzVhYjhmYThkYzZhYzg3NmFiZjFkMTgwZDEzMTY2NmRkZCJ9"
+        },
+        {
+          "resource": "repo://lib/app/providers/repository_providers.dart#L146-L170",
+          "version": "repo-lines-v1:sha256:ec3547eedcacb4d2f4bffca394092cee76bd8e6dcab1d6cf59cab549158a2222:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxZWVlMWM2NjU0NDdlZGExZTIxZGVmMDVmNjdkY2QzNmQ2Y2RmZDNmYjAyYTg5NzUyNTVhODFhMTI3ZmZiZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlY2JhMjU1NjZkY2JiZmU2NjhkNDMyMWIxZTcyOWY3NjcxMDA0NzBkNzQ0ZmEyZjY3ZWI4ZjI4NmUyMTA1MjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2YTM5ZWFiZDc2ZGNiNWJmZmEwNzZhOTM2ZTBjMjk2YzY0ZmMxMmQwMzA2NmM2NTkyNmZjZGQ0MzRmOTg5NGEifQ"
+        },
+        {
+          "resource": "repo://test/widget/app/app_update_check_test.dart#L1-L6",
+          "version": "repo-lines-v1:sha256:248b47622bccdf8d8c621bb75116ac5a94e22048b39a12f7c7d7ef2662535c11:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZkYWQxYmYyYTcwYTBiZjU0NTExNzI3Mjg1NjIzZGFkM2MzMTVmNTU2MDAyMWUwMzU4NjAxNzQzZWVlODM3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjRlODdiODg3MDIzM2I5M2M5ZDhlZDlmMzJlNTA0NWU1NWY1NTgxYTNjOTg5OWNlNmRhNzNmNjMwZWNjZGE2ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_49f69643afb441f584834f4155a04319",
+      "statement": "watchRates() maps DAO rows to Map<String,int> keyed from→to and is surfaced through the keep-alive exchangeRatesProvider, which lives in its own file under app/providers so that widgets can read rates without importing repository_providers, as the UI import rules require.",
+      "evidence": [
+        {
+          "resource": "repo://import_analysis_options.yaml#L31-L38",
+          "version": "repo-lines-v1:sha256:5f309826bfb0cb6e61b9c7923f5f7a299f3ad7a6827e6f4988acd1c86cf8a3cd:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzJjNDg1OGUyMmNjMmM5NjdiNDIxNTBmYTU1MDU2MmEyYzgzOWMyY2ViY2FhYjkxY2FiZGY2ZjRkYTAyMDAyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGY4ZTYwZjE1OTgzYjBmNmZmOTY1OWEzNGYxNjFhZTBlMjk0ZmMxZTU1NzVhZjkwNDhlNmY5MjgyMzcwOGE0NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjg1YzBlNzY5ZTAzMDk4OTcyYzZlZjlkNjVmOTg3ZGI4YzIxYWNmZDk2YmY4ZWUzMzUwMzAxZTNmYTE1ZDE5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTgzNTE4YzE5OThkNjZlOGJmNmRmMmQ4YTMwM2ViYWEzNmI4ZjVjNDU5YWRlNWI5N2QxMjBjYjc3NDkyODcyMCJ9"
+        },
+        {
+          "resource": "repo://lib/app/providers/exchange_rates_provider.dart#L9-L16",
+          "version": "repo-lines-v1:sha256:eec93a6a422a360b3c6ed2e6c944cd70877dd4f9bbcac94532fa57c38739565c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTExZThiNjJlMzNiYzQ4NDFjODZhNTJiYmZkNDI0YWU0MWUwYmJlYTgyNDIyZDEwZTBkMjBiOWYzMDVmYjQwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODdjMTczNGU2ZDAyYmFkZTFiMWJjOWM0YmRkOWViZDcxZThmMmMyNmQzZjUyZDZkZjc3ZGFkOWY2YWExZWRkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://lib/data/repositories/exchange_rate_repository.dart#L80-L87",
+          "version": "repo-lines-v1:sha256:ca186cf6e91d44fdd1778ca8c6dfa496141b5c6c6ba5c0481522b2ae18540838:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFlMjVjN2Q5MmNhNWE5MjEwZjFmMTc4OWU3ZWVlZGEyZmIwMWJiMGJkZGViNWY2MjA0MWNmMDgwY2RlZThlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmMxMTdhMzZkZjJjNDkyMjUyY2I2NTA5YTdhZThjM2NlNjZjNWVlYTFlZDM0NzA2NTU4Y2Y3YjU3YmVlYTE3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDVlYmQ4YTcwODI0ZDRjZjY4Y2E3ZGY1YzA1M2Q4YTcyODE4NGZkOGE0ZjBhOWMyZDI5N2JkNjI0YWZmZGI5YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDAwZTgzODhkMjk0ODMyZDI4ZDczNDhlNWVlZmZlMDQwY2RkZDc5MDBkM2ZlMDVhNGI3MmY0NzFlNTU3Y2Q4ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1cef8bda02ae46d896bcc59af2a33a10",
+      "statement": "watchRatesMetadata() adds fetchedAt per pair; chartsFxStatus joins that snapshot with the default currency to expose scaledRate, convert and metadataForPair, and the drilldown item list shows the stale-rates notice when a rate's fetchedAt is older than one hour.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/exchange_rate_repository.dart#L89-L105",
+          "version": "repo-lines-v1:sha256:55d1de19de976a9130d8d512051430af4423b90b0d35a7377e50ba305cbf030a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NGJkMTAzOTUzZDAyYmVkZGMzZjY5ZDA2N2JlMTBiOTg2NGIyZTc4ZTA4ZmRiN2ZhYWU4NzM1N2NjYzYzMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyOGM1MDE3MmMzYTJmYjMwZjEzOGY3MjU2N2RkZGUyNmY4NTY3NDdkMzk4N2IwMTQxMjQ1MjIwOTYzODk1ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1ZjUwMWNkYjQ0ODAzMGVmMzQ5ZjAzMTk4ZGNkNTYyZjk1MTYwNDE1NTNmMGNjZjg5NzJiZTc2MjI5MTIzNDIifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_providers.dart#L21-L57",
+          "version": "repo-lines-v1:sha256:4c713bf6bde232c96465dbe0f4395aa557fa5131d9f352a1368c4c3864a1815a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiZDI2Y2MzN2FlZTk5MDIwZTFlNjgyNWRjNmQ1ZWU4M2M4ZTFkNTEwMDc3ZjQ0YmQzNmVhYTc4ODRjZGRkZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNzZhYThkNjZjMGE2OGIxZTY1ZDdmOWI0N2ViZjAzNDMxM2VmNzQ3ZDllMGU1YWJmNDRlZGFhMjQwNGJhYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlZGFiZTg2YTY1OTMwYTllOTc3NDcxMGIyZTI5NDVkZTcxNzgwNzM1YTczYmJmMDYwYmViNjRhMTJlZTllYjQifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/views/selected_slice_items_list.dart#L337-L353",
+          "version": "repo-lines-v1:sha256:6e75ef8a62490a6b2cb0b9308e45896f2df84ccf3afaacffc145b58b98727c61:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlYzgzNGFmNTgyNDY3OWM5Y2FhYzkzMGQzZjE5YWU5ZWMwZTY4NWI1OTcwODc5MjZkNGM0NzdmZDcyNDEzMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkYzYwYTY0MzgxODI4YTRjYjYwNmU2NTc4ZDEyYjMxNzMyYTQ2ODE1Yjk5NTdjZmRhMDYxYWUwMzViZGQxMzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjMmY4OTUxZjNlZTY4NzhhNWI0MjEyODNkZDdmNDJjODM5NzY4MmFlNmIzNDAzMzIwMWI4NWJiMTIyNTkzZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhODBmNTdmODQyYjAyZjEzYzc5MWU1Yzc4Zjk2YWMzOWE5NWFlMmUxMzlmYzJlOWU0NjYyOWQwNzUzMDBkOGQifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/views/selected_slice_items_list.dart#L429-L437",
+          "version": "repo-lines-v1:sha256:9e69228731ee7ab00594bb091cb01e48eff111582554b610cf853db930552332:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmYwODA4NzM5NGZlM2M2OGJjM2VjNDZhOWJlZDgzYmUyYjYzYWE1ODViZDhhZWUzZWRkYmUxNDJhN2M0MGI5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmY0ZjVhMDAwNGVlNjJiZDFkZDU5ZjNmN2RlYzYyMzRjMDY4NTM3MTI5MWQ3OGFjMmMyNmUyN2MzZjNmOTAzMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTVmZjRlZTYwMjgxMzIxZjllODA3NzhmYzg5Yzk1MjVmOWU4NGExMDk4YTc0NmVjMmY1YWViYzkyYWVjOWJmNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODEyNjc1NDliNzZmZjdjZGNjZjdjOTg3ZjQyYTVlNzQ5MWZkOGQwM2ZlYzdkNTA4MzYyYjUwODE5ZWNmOWYxZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5fd509eac36344a890c668af8ea60422",
+      "statement": "ChartsController requests refreshAll for the active slice currencies that have no cached rate, guarded by a _refreshRequested set that is reset on rebuild and whenever the default currency changes, so a currency the service never returns does not re-trigger a fetch on every FX re-emission.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_controller.dart#L261-L278",
+          "version": "repo-lines-v1:sha256:f679894cfe036db325f0cba5b3144c363d246a3acb19f2d5314a96eb91e4d1f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2ZjcyMzI5ZmNkZGI2ZDdjNjM1YzczOTNiNWFlMGI0ZDIwMDFjMzQxMjAyODRmMGYyMDFiODNhZDU3Yzc3ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzYjA5ZWQ5MWFiMmJlMmQ3ZmY3MTgyYzMxYjMyMDc3MWEzNDdkN2EyNDAwODVhZWYzZDU5OGMzNGRkYWM0YjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiNjRiOGMzMjE2NDhjYmFiZGMyNDYxYzZmODRiZThkM2VjZDUzZWM2N2Y2NWUzZjg4ZTNkZGQ2ZjllNzE2YmYifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_controller.dart#L64-L72",
+          "version": "repo-lines-v1:sha256:08e4b62ce10a241b3c7b9390c84bf3e77e23f5c7052f9a66b4b5af3bbe404511:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y3MTkwYWQwYjJiZjRkZGRjNThjZmUwMjQ4NzdiZjY4NDNhNjg1N2Y1OTFiMzc0YzIzNmQyYmZmZDczODk5YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTdiY2JiNmQ5ZTIxNWIzYjllZWEwN2I3MTAzNTM2NjE0ZGUzOTI2YzA3MjAwMjJmYWE0MjYwZThiYTM5MTI4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQ0ZDU4OTZkZDY2Y2IwNTBkY2M0ZTExYjI5OTlkM2Y4ODY3MGI1YTk0ZjMxYjVkNjkwNDk4MDZlNzhlOTkxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmYzZTU0YTBhYmMxMTc1MTU2MjQxMTAwZmYzODJiMDJlMGM2ZWI5ZGJiYWJiNDJmOGEzNDY2YjVmZDM0NTZjNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd6cbaa7fced4584bb2b757ee79713b7",
+      "statement": "On-demand single-pair fetches and post-import sweeps supplement the default-currency refresh: a successful transaction save fires fetchRate for a non-default currency, account saves debounce 30 seconds and fetch each pending code once, and a CSV import commit calls refreshAll once when any imported currency differs from the default.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/accounts/view_models/accounts_providers.dart#L110-L120",
+          "version": "repo-lines-v1:sha256:885ef9cefea067421822c9959e5620caf48d9a872c0b0603ee94615129502a40:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3MTNmMDc5YzEyY2UxYWZhZjI1MDYxMTlkMDhlNTY3ZTkzOGQ0NGVjNzExZGFiMDAxZjNmMGQ1MGE5NGE0ZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0ZWNiZTI2MDBjOTExNjY5YTUyNDcwMjc2YmZlY2ZkMjY2MDYyNjMxMjMwM2IzODA5MzQxMDA1MWEwMmViYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwNTU1YWY4MDE2ZDdhY2Q0NWVhZDQ0MWE4MjgwMDYzZWVjMTEzMDJlNDI2ZDNiNjdkZDM0NjgxMGQ3NzA2N2YifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/csv_import/view_models/csv_import_controller.dart#L194-L197",
+          "version": "repo-lines-v1:sha256:64ee90c04e9d0f814f37d62b3e64c6286d27fab2aa33d9016d9bdb00e1ee8853:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWRmMmQ2YTlhNjBkOGJmNWYxMTBjZWI3ZDY4ZjdmOWY2MDM3NTcxOTE1YjkxZDg3ZDNmNzc3OGNiNGRlNjA5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmE0MWQ3M2M0NTIyYmVhMzlmZjgxNWUyNGJjZjEzMTE4NTMxZDY3MWViM2NmNTMxMjE4ODVlMTFhMWM0NzI0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGE3MDhiOWYxZTlmNmFhZDU1NTMxNTk1N2I5ZDNjNWE3MDM1MjBkYmM2NWRkY2VjOGU1N2U1NGMwNTA1OWI5ZSJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_controller.dart#L537-L545",
+          "version": "repo-lines-v1:sha256:1494c4a263f8743d42c5710d64978b261314b17af9b155babb2984013a9dec20:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ0OWE5NjIwNWExNDdkZmYwZGYwNWRjMzZhYzU1OTk1YWEwNjdiZWEwZjQ1YWEwZDJlZGMzZTBiOTAwZDE0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVjMTMyYmIzOTdkYTE5NThmZDA2OTMyZmZkOTJkN2MxZTBhMmRkZDcyY2U3NTYxZDQ2NzI4ZDRkZTEzYjI2OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjk0ZjBhMTYwMDFkOGE0M2NkYTcyNmVmOTQxMWI4ZGE3NWJjYzU2NzUxYWI2MmVhMTdjYWI1YjdkOWNlYjNiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzViMWNkYjM4MjBjOTZjMzYxNzRjMzk0OWEzNmEzMTMyYTk5NGQzYjMzOWE3ZmJjN2UwZDg1MmViMTNlNDg5NyJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_controller.dart#L558-L562",
+          "version": "repo-lines-v1:sha256:691f507001fc760c867341d4c52915c889620375104e591370d41b9141bb8e73:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjdhYjcxNmE5ODU1YWIzNzI0YzZiZTkyNjdhNTExYjE1ZmU0OTNiMGRkMDI1MjIwYWU4NjEwZjAxZmZkMGZkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGJiNjE5MzFkNWM4N2E2OTNhZjQ2OTMyNGRiNjIzMjM3MjFlMjU5MTM4ODI3NDg2NTQ2ZWRlZDBiNTA5MDc3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTYyMDcwY2Q5MTNlY2E3ZTBlZDU4MmYxNzU0ZDNhYWEyN2E5NDY1Yjk2YzBhNjFhN2M3NjM4MWJiMWFlOTFlYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee09e2b22a564448888e2fb08617bb31",
+      "statement": "The integration's privacy posture: the endpoint URL is supplied only by the FOREX_API_URL --dart-define at build time (CI passes it from repository variables), requests carry only currency pairs, and error logs contain just the exception runtime type with no rates or currency codes.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L160-L164",
+          "version": "repo-lines-v1:sha256:c47f9db0ffd5592b312040ae1b8f64184670ab06f3c5ac1a8fa48156afae6314:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYThmMmNkNzFjMWUyMDg5MGI0OGJlODRiZGEzOTIyMDI0MjZlM2RlZmM3MTc1OWFlZTNkNTdhMjMwM2NhNDRhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWMzYmExODlhNGU1Mzg3ZjIxNTkxZDBjM2Y0MDJiNTMwMzEwMGMxYWZjMGEyMjljZjVhZTE3NWM4OTVjNDU2NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDk4ZjA0NDRhY2M4OTdhMWI1MWU3NDVlMTY4ZGUyMzcwYTY2Mzc5YTM2N2NhYzQzN2QyZWEyZjYxNTA2NWNiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjlmZDk3ZjkwYjUzMmM3Y2JmYzJlMWNiMGYwOWE1NTg2MTI0OGUyNTBlMjIxODM5NDc1YTA2ZWU1OTI2NjlhZiJ9"
+        },
+        {
+          "resource": "repo://lib/data/repositories/exchange_rate_repository.dart#L150-L154",
+          "version": "repo-lines-v1:sha256:50d06f58899074088deedad88a685c4490b3d60140a854dd03615fecb06180cd:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTdiMWQzZmQ2NTU1MDUyYWU5MTc5MTk1NzkyOWY2OTkxZTNiNDFiMzhhMGRkYjdjOWJmNGUzYzYzM2IyZGZlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVmNjkwMDdhN2U3NWNjZGIyYzE5ZWZhOWQ5NWM0M2JmNzg3ZjMzYTJiOWM4MjY1YzRhNWNlNjQyZmU2ZGJlYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzU5YTJiMzNkZTBlYjUwMDdkMjU0MGEzOGMwODIzMjRjMjJmNDYzN2ZmM2EwODhhMzA2YTdjMmYxOWYzMjQwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTdkODYzMmU1NGU5Mjk4YWJiOTU4NzI3ZTJkNTE0MDhhYmFmMTM2NjAzNTM3OTEwMTQwYWJmNjViMzBhYjYxMyJ9"
+        },
+        {
+          "resource": "repo://lib/data/services/exchange_rate_service.dart#L19-L34",
+          "version": "repo-lines-v1:sha256:317abff1d3c92a6f9414b5b25269481de87e793379716caef29a53a8bfea6f44:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkNWM5ZDQzNTUyOGEzYWU1NWMxMzY2ZDVkNTA2NTJjNDBlNmYwNDlhNTdkMTg3OWU3YjVlNGQ5YjdmMzdmMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMDMxNTk1N2FkZGFmYzk3YTVmNWU5YzMzMjczYTBjNzA0ZGJmMjRkOTZhOTlhN2RkZDMwZTI1ZDcwY2E5NGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2MGIxYTgxOTUzZTQwNmM1MjRlMjBkZjU1OWM1NmYxMDMxNmUzYzJhZjViZTU4ZDcwYTFkNDc0NDQxNTI2YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5ZmFiYzYzZDIzYmFmM2Q1ZWUwNjkzN2I4ZmE0YTk5NGFjYjBkZTk1MDNjNWQ4YjBkOGVlYzY1YmYyMGRiZTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cae94a2784c14df3906536ba6eb4e602",
+      "statement": "Rates are advisory display data: TLS relies on the OS-managed CA trust store with certificate pinning deferred, and converted figures are rendered with a ≈ qualifier rather than rewriting persisted money values.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/services/exchange_rate_service.dart#L21-L28",
+          "version": "repo-lines-v1:sha256:ffa7198833ace28f045dce44d42b124c91439ea18878728fc4a2339732ed5af6:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTg5NzFjNDNjMDQwZWQ2MWExNjM2MWNhMGE2NjhlYTM1ZmYwYzM1ZWQ2MDQxNGY2NzU1ZTFlOTU4MDI1OTFmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzNhMDNiZDBkMGU4ODFjOWQ0NjMwYTg2ZTFkZDJkMWQ0MGExOWFhYzEyZDhhOGE4N2VhMGU5YzdjMDdhZDQ5NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWRkMDM2ZDNhMTM4OTI1M2QxMDZmNGFjZWZiY2NiMTdlYWE3Yzg0NjYzNTRlNmZmNWRiNWY4ZWUwZWM4MDI4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzVjNTdjNzI4NTY2NjEzNzJhMGVjMjFhMGJhNTE4MzI0ODViMzZkMjFiOWJkNzU5YWRiNjlmZWFhYjNiMjUxMyJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/accounts/views/account_tile.dart#L264-L270",
+          "version": "repo-lines-v1:sha256:2e6e34fd7034e4d9fcbc7f9813737926e7be2578915c44bceeb44d0940599c50:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2NjNGU1ZjNmNDQ3MDk0MTEzZTY5ZWYzMjU3ODZmMTdlZGNmYmM4YmEzMGMzNmZlOTc4MDk3NTQ0OTRlNjQxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk2YjUxMmMyODRkMzkyNWY5MDk5Nzk3OGRlZGU2YWNjOTg2MWYyYjNhOTRhNDQ3ZjhjN2I0ODBmZGNhNzNlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODA5MDU5OGEzZDI3NDAxOTVmYTljMWI0MTI2YjY2NDYzZTgyZDdlNmI5NWUxZGM4MjFlMjMwMjQ4NWM2YjJlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOThjMmRjNTI0NDllNjNmMWQyYjQwNTNlMjNkYTM4YzdhNTBjOTYyZWVjODAyMTVhM2FjN2M4MmEwNTRkN2M5YiJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/views/summary_strip.dart#L196-L197",
+          "version": "repo-lines-v1:sha256:3ec7ee5699bcda69f7126b58e7711b8124dfccfa6cb083003dd4cef3320f121d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTg1NDYyNmJiNTkwNzg1ZTUxODgwZjdlMDFmZDgyYWVhNmMyMWYzY2ZlYWMzYzg3NzQ1NDI5NGUxZDUyNzU2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjdlZmRlNDFlOGM1ZmZkOTg2ZDgzNDNjYWUyNDczYzE4NzMyNWQzMThkYzViY2EwNjVmMDdhYmYwYmFlNGViNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTEwYzRiZTRlOTRiY2MzNmZhYjEzNjAwYjU0YTM4NmVkYWEzOTAyYjA1MjkxYzMyYTkyMGE5YWE4YTcwODgyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODhhNTBlYjc2YTVhMDc0MTRiOTI1MmQ3M2E2ZWM5OTlmNzQyNjIyMWIwMzM4N2U1M2JkMGFkODFlNTEwMTUwYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_356058b18ddd4f6dabb0bd8086844355",
+      "statement": "Tests pin the behaviour at three layers: the repository test covers forward-only upsert, sanity bounds, single-flight coalescing, silent failure and the startupRefresh lifecycle; the service test covers ticker building, malformed-entry skipping and ISO validation; the provider test covers the default-currency bridge.",
+      "evidence": [
+        {
+          "resource": "repo://test/unit/providers/exchange_rate_repository_provider_test.dart#L33-L64",
+          "version": "repo-lines-v1:sha256:787bda1151d1c3b323c6abfcda4b142ed4f84f9999b6e2d6a4e9883449b135ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMDJhZDIwODUxNDEyNzNlNzVkN2M4NWNhZDViYWFhODliMjk2NjQzNzk2YTJiNDQ2Zjc1MTJhNTcyYmRlZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0NDBlMTM5NmI5NTg0NjJjZmQwMTJjYzczNjdkZWEyMTJiMDU1YjBjYjg3N2VhOTdlOWMwYzk5N2U1NzMwMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/unit/repositories/exchange_rate_repository_test.dart#L90-L256",
+          "version": "repo-lines-v1:sha256:f4ca4ea8d7c5460aade1abbdca420308b698a0664e52c781d83859eb5d92c133:eyJzZWxlY3RlZExpbmVDb3VudCI6MTY3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjYmUzYzNiYjJmZTlkZjcxMDhkMDY5ODFiZjEzMjMxNjc1YjJhY2UyOWEzNmM5ZTQ4ZGI0ODEyOTM0YjlhYmYyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIyYmJmMDc0OTg5OTRiY2VlNzA5NTA0MzA4ZjFmMGZjZTVhOTA2ZmU4NGFkNTBiOTk1NTk5MjZlN2EyZTUzNzlkIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlNWZhODdjZTZiNjBmM2FkYTRkNjAzOTE3MjQ0YjJhODk0Y2VkMGM1MzlkMjQzMjQ4NGJiNWJjY2Q1ZjU5MTE0In0"
+        },
+        {
+          "resource": "repo://test/unit/services/exchange_rate_service_test.dart#L21-L197",
+          "version": "repo-lines-v1:sha256:90fbc9938d4daf67ae003bfab2095bc28bcf1a3f1a556767ab8bd8e57b10583a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTc3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4MjliOTU0YWI4ODZmNmMyMjFhYmJhMzgwZjYyMGYxMDU5YTQzYjk2OTU1NTk5ZGYxOTNlMmIxNTkxMmU3OWY3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1MGY1OTk1OWQ4Yjk5OGRjOWQ4MGMwMGNlY2Q4YTUxNTZkYzMwMjI1OGM4Y2RiNjAwMjY5Nzk0ZWFlMTYyNzliIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlMmUzODBjZjQzMTMzY2ExZWFjYzEzNzBmNWVhZmE4ODE1ZDY5NGFkNzlhMGU1OTY4YzI2NjRmNjAzY2IyNTRiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI3OWNkNzQ3NDc0Y2FjYTExNWU2MThhZDBhOWQ1YTMxY2RmNDAwYTJjMzE3MzcyM2U0OTliZWIzN2UwMWFlMWZiIn0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.0",
+    "at": "2026-12-17T07:34:21.773Z"
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0385025ab38847ae5cd1c176d92eb0a5c6229ef8035e9b00f32d902185cdb7e4",
+  "claims": [
+    {
+      "id": "claim_34812c5f78334ae0b9d3811e68e4506f",
+      "statement": "Generated artifacts (build_runner parts, lib/l10n, drift_schemas JSON, Drift migration-harness helpers, native splash files) are committed to the repository; the CI Analyse job regenerates build_runner output after `flutter pub get` and fails when `git status --porcelain` shows any change.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/check.yml#L27-L55",
+          "version": "repo-lines-v1:sha256:49631703c4e8c8dd4d05926e17eeb8e6390d921c3bf4946a1cd1c1d3bf756f3a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNGQ0Njc5NGY2YTZmNmU2NTZlZGQ1NGEzYWU1ZWYwZDkzYWRkNDEzODk2ODQyNmNiNmI5ZTQ5ZTJlYTdlNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmZTAzYTRjYTBjMGU3YjdhYmY4YTJjMzQ5YmFhNDQ5ZDUzYjM1M2M0ODUxODM4ZTllZjZmYzhjMGEyMTQ3NDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2NTQyOTAwMGIzNmUyZDQ3NjlmYmNiMDcxZTczMzlmMjZjMWI2ZTVlYzMzYTEyZDc5NGQ2NThjYmFmMjViYWYifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:3b1f6a210f13db8d3a20992140254fbcdfad139fcac142add05c87b2cde256c6"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2b39cd6e2ae489ebf1f6462a1694a59",
+      "statement": "Any edit to a file that has a generated part requires `dart run build_runner build --delete-conflicting-outputs`, not only an annotation change, because riverpod_generator hashes the provider source (comments excluded); the regenerated files must be committed in the same commit as the source edit.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:3b1f6a210f13db8d3a20992140254fbcdfad139fcac142add05c87b2cde256c6"
+        },
+        {
+          "resource": "repo://docs/architecture/dependencies.md#L107-L115",
+          "version": "repo-lines-v1:sha256:66c3276d936a6629ff8b6665fa2343874d3bedf2f09795b18b5089887a87da06:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWI4MGE5MmMzNDIwMmNlYmUwYjNiNTlkNzZiYWMwZTNlZTc2NWM2NGFiMDg0OGU0NTM0MzE1MzhkNDM2MmY1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzUzMDVhYmFhODg3Mjc0ZThiZTlkNDZmOWIwZWFhODFiMDY2OGNjZmMwMWJhMzVjNGIxZDY5ZjI2MmIxMDFlNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4278caaa5f954e03a0cf5cec7a3f6de8",
+      "statement": "A stale generated part does not fail compilation but makes runtime behaviour disagree with the source: a `keepAlive: true` added to a provider's source without regenerating left the generated provider autoDispose, and the `dependencies` list that the runtime scoping assertion reads exists only in generated files such as `router.g.dart`.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:3b1f6a210f13db8d3a20992140254fbcdfad139fcac142add05c87b2cde256c6"
+        },
+        {
+          "resource": "repo://docs/solutions/best-practices/adding-derived-riverpod-provider-to-scoped-analysis-screen.md#L55-L59",
+          "version": "repo-lines-v1:sha256:3f364dd003ac790a8540b1a48de9c7c6f0d5e64bc68d4d3cb668e8b4d3577e9e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGEzMmU3YWQyZmI1ZTAzZjY3ZWM5OThhZjE2YzFjNDYzNTFhNmQyMzZiMmQ2NDQ3NTgwNzkwMGRmMTM2OThmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDc2ZDA0NTMwMjBmYTk4YWFjYzc3ZjlkMGRhMmM1NDFkNDI2ZDFhZjk4MzFiZWFjYTk2YjhhYjkyMDdjNDA1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjJkNWI0MTNjZDAwYzZiZmZiNWE3YTk5YjJjMTE3OWQwOWM5NTViMTE2MDY3MzUyMTBhMTU2ZTRmOTI1NDQwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQwM2Q5OWUxMDc3ZTk2NmVkMDk5MGFlMmMxZjM3YWEyOWRlZTQ0MmRlNmQzZTQyMGIxNWY1MTI5OGE0MDY1NiJ9"
+        },
+        {
+          "resource": "repo://docs/solutions/runtime-errors/riverpod-cross-provider-dependencies-assertion-2026-05-10.md#L55-L55",
+          "version": "repo-lines-v1:sha256:4b01e73f4c7fd9e117cbc6a63a119e398f6f025089c476b6f41ed33bcc224311:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGIwMWU3M2Y0YzdmZDllMTE3Y2JjNmE2M2ExMTllMzk4ZjZmMDI1MDg5YzQ3NmI2ZjQxZWQzM2JjYzIyNDMxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGIwMWU3M2Y0YzdmZDllMTE3Y2JjNmE2M2ExMTllMzk4ZjZmMDI1MDg5YzQ3NmI2ZjQxZWQzM2JjYzIyNDMxMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTE5NDYzMzY2NmQ4MGNjY2U2MWEzOTI1ZjNiOTIyOGY2ZDA0NTNhODU2MTkwNTRiZGJmYzlmZjU1NjgwNGRiYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzA3ZWU3ODVmNjA1MzdjZTA4ZjVjNjUwYTE4Yjg2N2E5Yzg3ZDYwY2QwZWFjMGQzMDIxMDhmY2I0ODEzMDA4OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a1b98c4c018c44659c0276749b3b8f4d",
+      "statement": "l10n Dart code is generated by `flutter pub get` (the `flutter:` section sets `generate: true`) using l10n.yaml, which reads ARBs from `l10n/` and writes `AppLocalizations` into `lib/l10n/` with `nullable-getter: false`; the untranslated-messages report is redirected to a gitignored `untranslated-messages.txt`.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore#L125-L128",
+          "version": "repo-lines-v1:sha256:a435e5f09bde03d6fb5cbe7fc0b93e4aa8c0459b4c9c945ec8cadca69de5cb40:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGI0NzE5MWY2NjMwNDQ4YjdmYTkwYjA4ZTVjYzk0ODg4ODQwNjFhZGI0NzQ1OGFkZjA2MDE4ZWU4Y2ZlNTE3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDFjMzc4OGQxMWFhZDRjZWM0ZWVjZWNlMDVhOGFiMTUxZGM1NmJjMDJjMmUwOWUyY2UwMGQ3N2M4NjlmYWZmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjQ3NmQ4ZmNiNzJhMWJmNzQ5NjE0NDkwZDExYmVlYjQ2NGMxZGE3ZTNhMThkNWU1MDg3ZTJiMTQxMzcxNDhmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTc0YzUyYTYyNWY1ODA5N2RlZmM5MmIyZTU2MDFlYWEyNjYwYTc5ODg3NWFlNTFkZDgyMjY3YmFjZGYwNmRjNyJ9"
+        },
+        {
+          "resource": "repo://l10n.yaml#L1-L21",
+          "version": "repo-lines-v1:sha256:890fdbbce3079450cc94c1432e3708209bd0ef8d622c18843beb35c0f35c37f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllMTQwNTBjNWEwNjA4YTUzY2EwNTFmZTM4YjA5MjlkZDhhN2Q0NTZjZDhlYWU3MjhkYTBhMGMyNzNiZTdmOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkMGVhY2VmMGZkMGFkYTNlZTQ2YjgzNTA3YTRlYWMyNDNhY2JiYmZlN2NlNzA2YWY5MTk5MTYwMTRkN2MyMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://pubspec.yaml#L96-L100",
+          "version": "repo-lines-v1:sha256:11f8e0c410dbb29ab774d2af1bf2cd9b8a7ef9f2b054dab04d16bee1f41a4e06:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQxMWZmNzhlYTA5Y2ZmNmI0NmUyNWI3MzZlMmM1M2NmNGRmYzI5YzRmMjkxZWQ5ZmNjOTgwMDQ1YTBkYTllZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU3MzJhNGJlYjI2NTYzNDgxMTFhODlmNTI1ODU5MjUwOTI5ZWFjZGMwYjkxZGQ2OWEwZjdkZGY0MjhlOGVjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTJhZDM5ZmRjNzMzMGNkZGVjNmZiZGZmOWJjYzc5ZGY4NzVmM2E1YzQwZmRmOTBiNjA3ZDMyMjU5MTdkMzk2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDhiZmNiMmYyNzVmZGEwMjQwYzVjZTQwNDQyNGRkOTBmZWE3MzMzYTRiOTFjNTdjZGFlZmIyYmU0NmQ4MzMwMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7088b83e55a64c7db6a60b514e1d3cec",
+      "statement": "`l10n/app_zh.arb` must stay in the repository even though it only holds `appTitle`, because flutter_localizations codegen fails with `Arb file for a fallback, zh, does not exist` when only `app_zh_CN.arb` and `app_zh_TW.arb` exist.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture/dependencies.md#L40-L46",
+          "version": "repo-lines-v1:sha256:ad469df39d7b3318d18f72a523e184cd8c759f02c451d293e8308fa3c5ab7e34:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTYxNjE3OTQ4MWZmMTJhNDg2M2FhYjNkZjQ4YmZjMDA1N2Q1ZDU5OTEzY2I3NzllZjUzNTIwNzNiZTM1MDlkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFmMWFhZjdkZWI2NTU5YmJiMzliNzg4NGEzM2FiYTJlNmQ4YmVlNWQ4ODU2NzRiOWUzZjMyYmY2MGY5MGU0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTIzNGNiOTc5ODg1ZTY0YzA2MTQ5NmMwYzQzMTZjZDQwZjQwMGQzODQxNjlhM2Q0YTBjYTYxM2FjMmU0Y2IyYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWUxNTNiNjViMzUxZDBhODUyYTMyYjg2YzdmMzI5MDI0YTQwNWZkODA2YzMzZmM2NjI3YjUwMmVmMTIyMDY3MyJ9"
+        },
+        {
+          "resource": "repo://l10n.yaml#L14-L20",
+          "version": "repo-lines-v1:sha256:36dbb00e79ee0603a600b5ea0b4391359ca595e27f17781f6ecad8ae2429b5b1:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDE1NGFiNjc0MTQyM2YwN2Y1MmVkNGE5ZjRmYjNkODdkMGQzOWMyZjUxZTkzYTdiZTExOWY3NjRhNmU1ZjFlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDYzZDA4NGM1ZTMwNTdiOWI0MmYzNDM4OTY0ZmMxNjg2NDk5YzFjMzFjZDQzNzBhMzc5OGY3ZGRkZWQ2OTE1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2I0MzBlMmRmMWVjMjFhM2Q5OTQxNjc1NTVjY2IyY2FmOTlkOTUwMDRhZTQ0MzI2NWE5ZmRjNDEyZTliY2E2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2QwZWFjZWYwZmQwYWRhM2VlNDZiODM1MDdhNGVhYzI0M2FjYmJiZmU3Y2U3MDZhZjkxOTkxNjAxNGQ3YzIwZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d64dfa36b650471b9fcd1a51747d8d52",
+      "statement": "drift_schemas/ holds one committed JSON snapshot per AppDatabase schemaVersion created by `dart run drift_dev schema dump lib/data/database/app_database.dart drift_schemas/` after every bump (v1–v8 present, schemaVersion 8); an existing snapshot is never rewritten in place.",
+      "evidence": [
+        {
+          "resource": "repo://drift_schemas/README.md#L1-L24",
+          "version": "repo-lines-v1:sha256:9ea93c03ed5c892cd6db6db013cc9f5026ac88acacaad3cb54dc10e14aad1cfc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3Nzc4MmJjZWFlNjFkN2IwNzE4Mzg1NGUxN2Y1NGNkYjYwMTVkZDZlYThiMWE1ZmY0MGNhOWM3MjZmYTRiMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjZGI4ODA3MjcwOTUzNTdmZjUyYmQ1NzE3MGIwODM2M2VlMzQ4NDI5MzU2NWEyYmZmODIxNmEzMmU5N2YzNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/data/database/app_database.dart#L76-L76",
+          "version": "repo-lines-v1:sha256:763ad8f427a2608b1f7775044726637d4333447114e0bf00d652b021e93daf87:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzYzYWQ4ZjQyN2EyNjA4YjFmNzc3NTA0NDcyNjYzN2Q0MzMzNDQ3MTE0ZTBiZjAwZDY1MmIwMjFlOTNkYWY4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzYzYWQ4ZjQyN2EyNjA4YjFmNzc3NTA0NDcyNjYzN2Q0MzMzNDQ3MTE0ZTBiZjAwZDY1MmIwMjFlOTNkYWY4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDMyOWJjOGQ5Y2VhMjA3N2YwZmI5MmQxYzAxNzNkOTIwZDUyMDYyY2EwMzc2YjkxODU3OTMxYTJiOGM5ZTExYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDFiYWRkZDlkMDVjNTU1YzBhZmViY2JhOWI4YzU4ZWVmOWZiZTk1NTgxZGQwM2U4MTcyNTBiZWE2M2FhOTJkMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d62539bb3fb499b9b11fc3096a6b963",
+      "statement": "`dart run drift_dev schema generate drift_schemas/ test/unit/repositories/_harness/generated/` produces the committed `DatabaseAtV<N>` helpers and `GeneratedHelper` consumed by the migration harness tests, and that generated directory is excluded from the analyzer.",
+      "evidence": [
+        {
+          "resource": "repo://analysis_options.yaml#L25-L31",
+          "version": "repo-lines-v1:sha256:04d0a6396bceb1b737b53c126b93dd7877fa68fa3eb87b66dd3054e5fa47f3ae:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFkZDI5ZmY5MTkwYzUxZDc5Yjc1OWZlZjAyNmQ4ZWNjNDE3OTY1ZmY0MjE2MTU2YmUxNThmZWU5YWY1ZWViMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY0NjRhNDZkN2RhMjU5NzQ2MDM5ZDE4Y2JjMTAyNzgzNjM4MjJjYjVhYzhhYjQxMzQxZDJjNjM3ZmVjN2M2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTk2OWE5YzA1YzkzMmNhY2U0NzUxOGQwZThjNDI3NTkzNGQxYWEyMDE5MGNmYjJlODQ4NmYyMzYwZDgwYzNhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmI3ZTgwNjVlNDVhNmI5OWM0ZDNlZTk2YzdjMTNhYjdjMTFkYjExOTMxYzYxZTVlZjljM2M1ZDU5ODVlMzU1NSJ9"
+        },
+        {
+          "resource": "repo://docs/architecture/testing.md#L46-L46",
+          "version": "repo-lines-v1:sha256:3e7bfaaeef346246d8b336b38f6b4b2661d2141da47861b092e9ba1c34591fd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U3YmZhYWVlZjM0NjI0NmQ4YjMzNmIzOGY2YjRiMjY2MWQyMTQxZGE0Nzg2MWIwOTJlOWJhMWMzNDU5MWZkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U3YmZhYWVlZjM0NjI0NmQ4YjMzNmIzOGY2YjRiMjY2MWQyMTQxZGE0Nzg2MWIwOTJlOWJhMWMzNDU5MWZkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzc4MjgzODRlZjMyMzc5OWUwNmNlNmI0ODFkM2JhOTFiNGE5ZGQzZTI0MzVjMzJmZWQ3ZGU3ZmM1YmYyYWVhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQ4YzJiM2IyMjlhZWM5Mjg5YWZiYTVmNGY2YmRjNzc1YjE0N2QwNmRlNWQzYWUwMDY0MTY4ZTg2NTk5MDZjNSJ9"
+        },
+        {
+          "resource": "repo://test/unit/repositories/_harness/generated/schema.dart#L1-L30",
+          "version": "repo-lines-v1:sha256:d1f09507f11b72b1524f012bb1a679ccb67d4a1c7cf0de829cb9c0e4d02065f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2MGJjNDA5MjMzMGRkNmEwYmVkMmNmYTNmNDcxODc0MjQyZTdjOTM3YjQ0N2ViYjZhYzg4NWYwMjEwM2VhOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlNjc4YjYwMzgwMmEzNjI3NTE2MzViNTFiZTlmMGU3M2FmNDQ2MGIwNmViZmIxYzBkODY4MzM5OTc4M2ZjZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3YTUxN2M5MWRmNjkxZTRhMjAwYjg0N2NlZDUyZTI4ZGRmYzVlNmFjMTE4OGRkYmVlMDdjZjg4NzQwZmMyMzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3325d2b38f474d1ba61fcfc01942030f",
+      "statement": "Native splash configuration lives inline in pubspec.yaml under `flutter_native_splash:` with `background_image_android`/`background_image_ios` pointing at `assets/splash/sun-splash.png` and an `android_12:` block of explicit fallback colors; regeneration is the manual local `dart run flutter_native_splash:create` step whose platform diff is committed and never run by CI.",
+      "evidence": [
+        {
+          "resource": "repo://docs/plans/2026-04-26-001-feat-m6-integration-polish-plan.md#L440-L440",
+          "version": "repo-lines-v1:sha256:d778ba77e6501b67578d729adcebae5e25324ae7edb97d3cbb0672e00c05bb15:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDc3OGJhNzdlNjUwMWI2NzU3OGQ3MjlhZGNlYmFlNWUyNTMyNGFlN2VkYjk3ZDNjYmIwNjcyZTAwYzA1YmIxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDc3OGJhNzdlNjUwMWI2NzU3OGQ3MjlhZGNlYmFlNWUyNTMyNGFlN2VkYjk3ZDNjYmIwNjcyZTAwYzA1YmIxNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2FlMmNkNjUyOTYzZjhhYWI0MDYzMzE5ZTg2NjlhNWIxM2U0ZjExNDQ2ZWNiY2EwYTBmOWQ5NzNjMGNjYTA1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzk0NWI2ZmZmNmE4ZWVhZWRmZDg1MzRiMGJiZjcwNGRmMmEwZWQzOTE3M2UyZTFkODUwNTdlNjA3ODU3YmJlMyJ9"
+        },
+        {
+          "resource": "repo://docs/plans/2026-04-26-001-feat-m6-integration-polish-plan.md#L61-L61",
+          "version": "repo-lines-v1:sha256:2eb20f42d53b286717a23f4d67c58c71cfcf8ef0eda68d2a6bf7965dd7060b9e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmViMjBmNDJkNTNiMjg2NzE3YTIzZjRkNjdjNThjNzFjZmNmOGVmMGVkYTY4ZDJhNmJmNzk2NWRkNzA2MGI5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmViMjBmNDJkNTNiMjg2NzE3YTIzZjRkNjdjNThjNzFjZmNmOGVmMGVkYTY4ZDJhNmJmNzk2NWRkNzA2MGI5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmZjZGY4ZjUwNzQ0OTUyNzE2ODA3OTRkOThiMjU3MzA3ZjY0OWE2ODVkMDZlZjQ2MmQ5NmZjYTBlZGY5ZDFiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA4NzFhYTJkZTFiOTJiZWVjZDFiM2Y0MTE5Mzc2M2I5ZjNmZDgzOGMwNzBlNzk4MzgzNGMzOTQzMzBjY2ZkYiJ9"
+        },
+        {
+          "resource": "repo://pubspec.yaml#L102-L115",
+          "version": "repo-lines-v1:sha256:0485e991598903a8f479530a7f9fda5c4908bc9ac4b6dad8f594b83a0036eb62:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5YjZmMThjYTZkYzc3YzJlNTRkMTk0OGFkY2M2MGE2M2JmYzAxYjU2MmM2YWZjM2MzZWQ2NjUxZWRiYmY4NmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhMTc3Y2RhOWM2Y2YzZWMzOWIyMDlmZDVkNGQ2YTJmZWNkZGE0MjMzOWJmYmFkNDk3YmYyOGViOTI5NTI0OGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzYmJjZGQxNjQ1MGZiNWMxNmIxYmE5NWNkMmM2YWI3MzllMTM3ZTBmMjliNWNiN2U4NzI1NjllZWIwY2MyZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhNjcxMGUxYmE5MWUxZGMwZmZiNTRmZmJhNGYzMWNkNWE3ZDUwODYyMzNkZTA2NGFjMTJmYzUzNDczNjQ3MWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e4558288a9f4fa1bda2c79d445af056",
+      "statement": "The light and dark native-splash entries must not point at the same image, because flutter_native_splash copies each entry separately and duplicate entries once shipped three extra 704 KB copies of the asset.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:3b1f6a210f13db8d3a20992140254fbcdfad139fcac142add05c87b2cde256c6"
+        },
+        {
+          "resource": "repo://docs/solutions/performance-issues/flutter-performance-audit-riverpod-lifecycle-and-emit-path-fixes.md#L162-L162",
+          "version": "repo-lines-v1:sha256:19c87cc2dadf449aa4c64968a1cedc35dff2d9fc74389a022afd75e4a1f776b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTljODdjYzJkYWRmNDQ5YWE0YzY0OTY4YTFjZWRjMzVkZmYyZDlmYzc0Mzg5YTAyMmFmZDc1ZTRhMWY3NzZiOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTljODdjYzJkYWRmNDQ5YWE0YzY0OTY4YTFjZWRjMzVkZmYyZDlmYzc0Mzg5YTAyMmFmZDc1ZTRhMWY3NzZiOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjA2ZDVhZWY0MGFmNTNhMDMzY2RlZjkyOTcxNmY4YThiN2IzNjkxMjgzZjdiZjE5NTA5YzA3ODUxOTMxYzc0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmU5Y2RlNWIzODYyZDUyZTRmYjE4ZDBhN2M1NTRiNWEyZmUzYjUxY2JjOTI3MDNjNzZkN2E4NjQ5OGUxNWVlMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5041800117aa45bab9cbe84dc72a7ede",
+      "statement": "`pubspec.lock` is committed (root .gitignore ignores `*.lock` then re-includes `!/pubspec.lock`) and every workflow runs `flutter pub get --enforce-lockfile`, which fails if the lockfile is missing, disagrees with pubspec.yaml, or would change; a dependency change commits pubspec.yaml and pubspec.lock together.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/check.yml#L36-L38",
+          "version": "repo-lines-v1:sha256:7b8fbf08d07a3a6a270aed63bd907cb5f5ed18ffb27fac5d7ede06448a2c1547:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGI0ZjE4YjAyNTIyYmVlOTE0N2NlNzc0MDA2NDBiY2QxOWQxNjlmNzMyMTg5OGE0NjIzYjk2YTE2NmY2ODcxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIzMmI5ODcyNjNkZjIxNjNlNzI2ZDQ4YjkyZjZmOTY1MTQ4Y2I2YjZkMjgzMTc5MTUxNGM5MzlmODM3YTE0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDg2NmNhY2VmYWMzMmJjOGMzOTcyM2E4YjZmZDRhMzQzMzcwZDhlZmQ0MDNkYTU3ZTFkYWExYzM5N2E2ZDUyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDM3NWU1YTI4YWJkNDEwNmExMGY3YmRkOWFkMDIwNjcxNjM0ZGU3ZTI4ZTczZTZmZGIzOTMxMmU3ZGEyOTc0OCJ9"
+        },
+        {
+          "resource": "repo://.gitignore#L1-L6",
+          "version": "repo-lines-v1:sha256:c5e5734ec0c2f13972aa05114779f980be9673fa719a516e70faa737a314b114:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFjNGNlNjQ2MWJkMzU4NGY4MDg2NjQzMzVlMWY5OWZlMTE2NzIyMjQ3MTQ5MGZhZTVmOWJlMjFjNDk3YjEzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjEzMTQ1MDc1OTI2NTBmZWNkYjgxNGJmYWI1MWYxOTYwYjQ5ZDA5YzFiYzY1MTlmYzRiZDk4ZGY5ZjFmNDhjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjE1YmI3N2IyZmUyNTk1Mjg4MTA1MGJhNmJkOGEwNTk2ZjBlODQ4MzEzMjczYzA1YmVmZjJkZWM0Nzk1MmFhYyJ9"
+        },
+        {
+          "resource": "repo://docs/architecture/dependencies.md#L117-L123",
+          "version": "repo-lines-v1:sha256:325c9b48ffed15213aa05cc096cb5400892628f52b3bd0288803103a37bf2c6e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWY1OGVmNDJlYjBhYTQyZjA4MmQ4N2M1OTExMTliMDg3ZGFkYTE3MzBlODYxZjlhZDRlZjM1ZGFkYjljZmExZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b70a818e0c63491189658b61b52433f4",
+      "statement": "`pubspec.lock` is in the `ios-nightly.yml` path filter, so a lockfile-only package upgrade still triggers the iOS build job.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ios-nightly.yml#L13-L20",
+          "version": "repo-lines-v1:sha256:f5ae8512e5d31270e7992f660b207a373a66f0f7a789e9a5b17d2cacb8db379d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzZhMjdkZTljNWM4MWMxNGNmOTliMGQzOTA0NTI2MjM3OWRjN2RlZGEyYmYzMjgwZmI0ZGU3MzE2Y2VhNTgzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODgxNzI3MGRmNmVkNDRkNDE4NmZjZDM0NTQ1ZTM0MDZiMmQ2NWI1MmMxMzcxNmE0OGE0ZTg2M2ExNWU5NDhlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTM1MzM5Njg3OTkyMjBlMTgzZDM2Y2YwMWJlMzBjNjg3NjQxM2EzMmM0NGUzMzk5ZThiNjI3MGJlYTNhYmM0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTI3YWM5ZDc4NTMxZWJjZTU4ZTE0M2U4NjBhN2U2MThjOThmMzliYjczZDliZmVhZDNmZjllMTI4MDBjYjc0MCJ9"
+        },
+        {
+          "resource": "repo://docs/architecture/dependencies.md#L123-L123",
+          "version": "repo-lines-v1:sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjVjYzJkNDM2NjAzZWJjMGY4ZTM2ZDNjNzcxMDE5MjI4OTVmNTU5MzZhYTMwODEzNDFkYTQwYzY4NDgzNDNkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e487c6488b35411ea6bab8a3dd3e2c92",
+      "statement": "Flutter bundles a dependency's fonts and assets even when the app never imports them (the unused `material_symbols_icons` cost about 34 MB), so assets are listed by file rather than by directory — `assets/splash/sun-splash.png` is listed explicitly so the folder's README.md is not bundled.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:3b1f6a210f13db8d3a20992140254fbcdfad139fcac142add05c87b2cde256c6"
+        },
+        {
+          "resource": "repo://assets/splash/README.md#L1-L20",
+          "version": "repo-lines-v1:sha256:3ff27895bc5420afdbf560f28d7d1b1a89affd290684fca513454328649e898f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmMjUyMjZjNTg2MWQ0ZTM4ZWViZjIyZTk0ZTYxOGFjMDgyMjcyYjkzNTRjZjBjNTc3ZDFjMzc5ZDA2NWMyM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3ZGFmMmQ1YWYyYTc5ZjZjNmNlYzNkZjAwOGYyNzM4YjhkMjcyYjQ4MGJhYWNmZWU2M2RiYmUzOGM0Y2UzY2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5NWU5MmFkOGY4ZGJiMzk3NTcxZmQwNjE3OGRmNGE0NjllMDM2MGRlODZkMTJhODAyNGFkOWRlM2YxYTdiMTUifQ"
+        },
+        {
+          "resource": "repo://pubspec.yaml#L96-L101",
+          "version": "repo-lines-v1:sha256:08e56bd7c6335482626ad1b473469c854ffc813a60ff25954c43432dd5d61bbf:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQxMWZmNzhlYTA5Y2ZmNmI0NmUyNWI3MzZlMmM1M2NmNGRmYzI5YzRmMjkxZWQ5ZmNjOTgwMDQ1YTBkYTllZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDBhODVkOGEwMTJiNzI3YzU1NDFhYThiZTFkYTcyNmQ4NTg3OTdmNDI2ODAyNzYwMDk2NzM2NDdhYTA1M2EzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTJhZDM5ZmRjNzMzMGNkZGVjNmZiZGZmOWJjYzc5ZGY4NzVmM2E1YzQwZmRmOTBiNjA3ZDMyMjU5MTdkMzk2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzhkYzJjNDE2NDFkNzgxODcyM2QzMzI4OGI4ZmQwYmQwMzVkMGExNzQ4ZWE2ZTJlNmVlYTVlMWVlZWRlYmY4NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_862e5ee70b4f4ea993709d74612e1e14",
+      "statement": "Ledgerly imports `package:material_ui/material_ui.dart` and `package:cupertino_ui/cupertino_ui.dart` instead of the Flutter 3.50-deprecated `package:flutter/material.dart` and `cupertino.dart`, with both as direct dependencies; the two Material copies have separate types, so ancestor lookups are type-keyed and dependencies reading the theme or MaterialLocalizations must be on the same copy.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture/dependencies.md#L48-L55",
+          "version": "repo-lines-v1:sha256:0d6094d296b7c67eb0715ca94032c578f6635be34163f37e177dccf3bf6eb2f2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmU4MGFlMTY0MjIzYzkzYTAxNWE3YjdhYTNhMjZiNzJhOTMwNTg5ODA4NjkzYzNkZTRjYmU0M2Q1NGE3NGRhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWEwMmJhOGVkY2MzMWQ4ZjU1NjIyOWQyNTkxMTFkYzY1YjE3YzhkZjM5NjAyMjU1OGQ1OWQyMzA3NTA3NzRmYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmYyOGQ1ZDdhMjUwZTZiMzBhNGZlMTU1MjczYjJiOWNmZmQzNGQ0NTFjNzA1ZjJmNGU1YmNiZmUxMTZiZDEzNSJ9"
+        },
+        {
+          "resource": "repo://pubspec.yaml#L33-L38",
+          "version": "repo-lines-v1:sha256:ba385bbfc90eb99cdcecc5095fb9627e906619c6c394a07afdce001d9efea9e4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjgwMWM3OGZjNTJmYThkY2Y2OTU4MmNhMjhiZTNhYzNkMjFjOTEwYzVmZTI1Yzk2NWFjNzc2NjM3NGVkYjcwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdkZjdkYjFkMTMzNGM2ZmZkNWM3NDM1NTIzOGM4ZjQ1MDFkODUxNzE4NWZiYmZhY2U0YjE5NTAyNDc0ZDc4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjQxNDk4NDMxZjE5YWEyOGFlMjViOTA0YjkxOWEzMDZiYjVhZWYzNmVhMWFiOTIxM2Q5YzE0NmU1NzYxODI3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGY5ZmUzOGU0MTY3ZTg3YTQ4NzNiOTBiMDgwODEzYmVhZjgwYjEwZjU0MTNmODRkMGEwY2NiNzE3YTdlM2QzMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3216e4e0a504db68caa5b518af45377",
+      "statement": "Keeping `material_ui` a direct dependency is required for l10n codegen: since Flutter 3.50.2 gen-l10n emits `AppLocalizations.localizationsDelegates` as `AppLocalizations.delegate` plus material_ui's GlobalMaterialLocalizations delegates, and without it gen-l10n falls back to deprecated flutter_localizations delegates that material_ui widgets cannot read.",
+      "evidence": [
+        {
+          "resource": "repo://analysis_options.yaml#L1-L10",
+          "version": "repo-lines-v1:sha256:27097152d6ab85df781a21467674cb9308ab4cd6434716578cd03bdeb87fd198:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkMzNlODBiZWRjNTdkOWI3NmFhMTllNmE2YWQ4YmNlODZhMDAwODkyN2VlZjkzODg0Nzg5MTI5ZGFjNmNkMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzNGI5YzYyZWFlM2JlNmUzZjlhYzY1YmY1YmUzZjZhOGI2NzFlNzRhMzJmNjkyZDhiYjhjYWM2NWUzMDRkZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxOThlNmRiM2M4MTExNWEyODZkNzM5YzYyZWEwNzE0NTI3MjNmNjk2YTk4ZWY4ZGFiNDcyNTc3NzQwZDhhY2QifQ"
+        },
+        {
+          "resource": "repo://docs/architecture/dependencies.md#L50-L55",
+          "version": "repo-lines-v1:sha256:037eee265947dc313ddefa9e3d87315b7af70ffa81c197e87e9fae817a626cd4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDBmZWExMWExMGQ5NDhhMDM4OWRlNzJiYmY2OGU2ZTNiZTNlYTQ5NTQzYTMzODY0ODYwZWRiYTBmZDE4ZjA4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWUxNTNiNjViMzUxZDBhODUyYTMyYjg2YzdmMzI5MDI0YTQwNWZkODA2YzMzZmM2NjI3YjUwMmVmMTIyMDY3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmYyOGQ1ZDdhMjUwZTZiMzBhNGZlMTU1MjczYjJiOWNmZmQzNGQ0NTFjNzA1ZjJmNGU1YmNiZmUxMTZiZDEzNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e7669cc7e194ff3a9cd4e025da95236",
+      "statement": "riverpod_lint 3.2.0 is loaded as an analysis_server_plugin through the top-level `plugins:` key in analysis_options.yaml rather than as a pubspec dev dependency or custom_lint plugin; because a version that cannot resolve is skipped silently, `tool/check_riverpod_lint.sh` writes a temporary probe file and fails unless `dart analyze` reports `avoid_public_notifier_properties`.",
+      "evidence": [
+        {
+          "resource": "repo://analysis_options.yaml#L40-L54",
+          "version": "repo-lines-v1:sha256:98a1fc87c8637ff95122f062b2a3b32ff9f1151cf1a1902ec3597aa0fca307d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZWQ2YWEzMjMxNmJjYWM1MGQ0NTA1MGFlZTg4MDc5ZmRmZmZkNDExOGJlNGNhZGJmNmViZTM5NjRiNmNmOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5ZDVmMDRmMzk4NGJhNTc2MWVmNzg1NDM0OTViZjY2Yjc0OTg3OTZkZTZmODEzNGExYWNkNDE4ZGRjZDAyZGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlNjdkMmM3MTcwYjE1NmQzNzVkODgwNzkxOTk4NmU4YmIyYzlmMTZhNGZmMTRhOTlkNDQ0ODE5ODJkMDM3NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlM2I2MjQ0YTE4OGY2NmExMGZiNGMwZmNkOTc1OTkyNGZlN2ZlZGZjMjQ4NjVlNGZlM2ZmMzcxMmIwZDc1YjUifQ"
+        },
+        {
+          "resource": "repo://pubspec.yaml#L70-L76",
+          "version": "repo-lines-v1:sha256:4e14d2efd625fcd78a6b7431ca6dcaeeb399ae918e7224c7f345af35aaff7b75:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQxYzNjYWVmMWI0MjQzNmI3MTYwMTI1OGRiNGY3YzJkMzNkNTU3NDE3OWQ2MThlNjQ5ZmUzNDg5MDU0ZDEwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDgwYTA1NGZiMTZjNjllN2ZhYTA1MTI5Y2Y4Yjc3NzgwYjRkYzM0NTUxZDcyYjFkYWUwYjYwZWI3YzkyNDVlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGFjNzAxMTg5M2U4ZmU0MTZjNzgwYmUyNjRjODZiOTkwZGE3ZWVjZGI5OWZjOGQ3NDNlMDk2NWZlZDAyNGU4ZSJ9"
+        },
+        {
+          "resource": "repo://tool/check_riverpod_lint.sh#L1-L26",
+          "version": "repo-lines-v1:sha256:cc9373b5d1ff5ec768b3cd7f328fd761879fc9d6e701797934581ca3fad833fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4aaf7bbaba8e454eaef07d02e69f5166",
+      "statement": "CI runs `dart analyze --fatal-infos` instead of `flutter analyze` because `dart analyze` waits for the riverpod_lint analysis-server plugin and reports its warnings every run, then runs `tool/check_riverpod_lint.sh` as a separate step.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/check.yml#L49-L66",
+          "version": "repo-lines-v1:sha256:0a91dd39abd96a55ec19580a6634b1f1439a9d5a597329b6abd1ff6d7491adb6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjZThiODJlMzgwNWEzYTE4MDAzZjJmZTQ1ZDRmNWRiYjQ3YWZkZThjMmRkZjU1OWNlZDJiNGZkYzRmNDA2MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyYzU0OWIwNjE2ZTM0YTMyZDkzODg4YTEzMDM0OWE5ZTY1ZDE1OTZjNDI5YjNmNDg5ODg4YWM2NmYwMjExNzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0YjcxNWYxY2IxYjZhMWM1ZjA3NjhhMjVkZWYxYWJhYTViMDEyNzI0NTgzNGY2Nzc0NDYxZTJlMDcwZjc1NWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhZWEzMzBkZWQ2MDQ4NGMwYmM5ZmE3MDQyNGRmNGNhNjljMDc3MzljZWVhNzU1MmQ3NTU5MDQ0YTZlMzQ5NTUifQ"
+        },
+        {
+          "resource": "repo://analysis_options.yaml#L40-L54",
+          "version": "repo-lines-v1:sha256:98a1fc87c8637ff95122f062b2a3b32ff9f1151cf1a1902ec3597aa0fca307d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZWQ2YWEzMjMxNmJjYWM1MGQ0NTA1MGFlZTg4MDc5ZmRmZmZkNDExOGJlNGNhZGJmNmViZTM5NjRiNmNmOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5ZDVmMDRmMzk4NGJhNTc2MWVmNzg1NDM0OTViZjY2Yjc0OTg3OTZkZTZmODEzNGExYWNkNDE4ZGRjZDAyZGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlNjdkMmM3MTcwYjE1NmQzNzVkODgwNzkxOTk4NmU4YmIyYzlmMTZhNGZmMTRhOTlkNDQ0ODE5ODJkMDM3NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlM2I2MjQ0YTE4OGY2NmExMGZiNGMwZmNkOTc1OTkyNGZlN2ZlZGZjMjQ4NjVlNGZlM2ZmMzcxMmIwZDc1YjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_74104fda276b4695a0fb85e7196dc9b9",
+      "statement": "Generated l10n is analyzed like hand-written code while other generated output (`*.g.dart`, `*.freezed.dart`, `*.drift.dart`, `*.config.dart`, `lib/generated/**`, the Drift harness output, `.dart_tool/**`, `build/**`) and the platform folders are excluded from the analyzer.",
+      "evidence": [
+        {
+          "resource": "repo://analysis_options.yaml#L12-L31",
+          "version": "repo-lines-v1:sha256:48dd4f95a4f3c19a0a9ce6e43b770bf630dbfe197d6c920ce17a7c28074ee0f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NmNhNDRmNWNkMmE4NWYzNTM5NDZmZGJmZmMwZGRkN2UzOGEwOGQzM2I3NTFmYzRiMjQ0MmU2ZjhiODJmYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NDY0YTQ2ZDdkYTI1OTc0NjAzOWQxOGNiYzEwMjc4MzYzODIyY2I1YWM4YWI0MTM0MWQyYzYzN2ZlYzdjNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExMTg5MDRiMGIxMzg1MzNmNWJjMDJkYWQ2NjJjNThkOGYyNWQ5YjM0NGViN2Q4YjVjOTgzYzRhYWEyZmI0NGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiN2U4MDY1ZTQ1YTZiOTljNGQzZWU5NmM3YzEzYWI3YzExZGIxMTkzMWM2MWU1ZWY5YzNjNWQ1OTg1ZTM1NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b529876871e0423ab182d1a467c87557",
+      "statement": "iOS uses Swift Package Manager only with no `ios/Podfile`; `ios-nightly.yml` fails if a build creates a Podfile or fails to embed `sqlite3.framework`, and `macos/` is not a supported target that still uses its original CocoaPods setup.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ios-nightly.yml#L33-L50",
+          "version": "repo-lines-v1:sha256:2062b4625f568929354ec63ab5f492f9be501b4207ca9d7da6b417a6fa3262fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2YTkxMTQzOTUwMDAzYWYwNGFiMGRhNmJlZTdjZjhhNjg5NzFiYzhiYmRiYmUyNDIxYjcyYzU3ZTBjZjI2OWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzNzVlNWEyOGFiZDQxMDZhMTBmN2JkZDlhZDAyMDY3MTYzNGRlN2UyOGU3M2U2ZmRiMzkzMTJlN2RhMjk3NDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhYzI4M2Y5MDViMTAwYjIxMzZmMGNjMmIxZjZmNjBiYmRhODMwZjFmNGJjNzkxZjUyMjgyYmRmOTc4ZGM1MjgifQ"
+        },
+        {
+          "resource": "repo://docs/architecture/dependencies.md#L96-L104",
+          "version": "repo-lines-v1:sha256:74cb6470e7dfaf0a83a6a8a1040e92b77a1667d8952d8d50effd6fffabad4f32:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTE0MmE3YzFjZTc3YjI5OTkxMjFmZDU5NjNiZGQ3YzRhODkxNWFlODM2ZDFjOTg1MzlmMWUzNjVhNzM3NGQzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI4Mjg3ODBhYmZmZjk0MTA1NmNiYTg0NTI1ZTcxMDEzYTM5YjU0NTA0OGFiYmZkNWU1YjU5Mjc1OTk2NzAzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2JlOThjYzAzODM0ZGI1YjUwYTlhNzRlYjVhOTliYzBlNzI4YTk2YjdmMDAxNjg2ZGFkNmUwNzEwOGE1NjIzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWU3NTVhMmQxMDIzOGRkMmJiYTZiOTI3YmUxOTk3NGIyNTE3NjM0MjdiMzFmNWJjNjA5MjBlMGM1MWIyY2ZkYSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.0",
+    "at": "2026-12-17T07:34:21.773Z"
+  }
+}

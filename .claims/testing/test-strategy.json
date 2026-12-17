@@ -1,0 +1,476 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:aa041f1c07a59db943b1076624a1d05f990eb4f56455eb3fbce99cb0ea175b9c",
+  "claims": [
+    {
+      "id": "claim_bce766a7041349dfb30d6cf457ecc798",
+      "statement": "The test suite is organised by architectural layer rather than by feature: `test/unit/` mirrors the `lib` layers (app, controllers, providers, repositories, services, use_cases, utils, l10n, seed, architecture), `test/widget/` mirrors the UI (features, app, theme, smoke), and `test/integration/` holds cross-slice flows. A new widget test goes in `test/widget/features/<feature>/`, or `test/widget/app/` when it covers `lib/app/` or `lib/ui/core/widgets/`, and never in the root of `test/`.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L201-L201",
+          "version": "repo-lines-v1:sha256:a2ab6aff31c488233c5c6ce90df7eefa5bb42cd85d4051c268303f4cad7f6ec4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTJhYjZhZmYzMWM0ODgyMzNjNWM2Y2U5MGRmN2VlZmE1YmI0MmNkODVkNDA1MWMyNjgzMDNmNGNhZDdmNmVjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTJhYjZhZmYzMWM0ODgyMzNjNWM2Y2U5MGRmN2VlZmE1YmI0MmNkODVkNDA1MWMyNjgzMDNmNGNhZDdmNmVjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzQ3ZTA4ZDNjZGFkNDQ2Y2RjMjZmNjdlMGNmNTM5MWYxYjUxN2EwZDMwM2FmNzQ3ZjY1N2Q4MTY1OGEwZDAzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTE3YjNjY2JiNGFkYTAxZmM3MzUyNWY5YTkyNjNhMjFmNTNmNDRhOWUwZWM3MDQ4Y2ZkN2E2NTA3Zjg1NmQxMyJ9"
+        },
+        {
+          "resource": "repo://docs/architecture/testing.md#L1-L12",
+          "version": "repo-lines-v1:sha256:4368a2feec7446b247ffa9752005860fae036b93a8b02151c906841e73840033:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjNGQzN2E5MTMzNGJjZTIwMTg1ODcwZWVhZmRmZDA5ZTJlMzQxNTczYjgwMzFmYTA5ZGUyNTY4OGNmNWZkYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1ZWVjZjI0NWQ0ZDQzYzJmZGMzYzY1MDNjZjY0MDYzMTdiZjU1ZTdkYzM1ZDkzNzg5NjQzZTJjYzY5OTBkM2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0f669b74497429795e1b3bce6c82bbc",
+      "statement": "Every test runs host-side under `flutter test`: repository tests use an in-memory Drift database, controller tests a `ProviderContainer` with `mocktail` overrides, and 'integration' flows are widget tests driving the full app shell against an in-memory database. There is no `integration_test` package, no `test_driver/`, no device job in CI, and no golden test (`matchesGoldenFile` was removed and no `.png` fixtures remain under `test/`).",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L210-L210",
+          "version": "repo-lines-v1:sha256:2c0d3ea6f3a85ca249975f883527cf1226754b0406188b33a8d6f20392242746:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmMwZDNlYTZmM2E4NWNhMjQ5OTc1Zjg4MzUyN2NmMTIyNjc1NGIwNDA2MTg4YjMzYThkNmYyMDM5MjI0Mjc0NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmMwZDNlYTZmM2E4NWNhMjQ5OTc1Zjg4MzUyN2NmMTIyNjc1NGIwNDA2MTg4YjMzYThkNmYyMDM5MjI0Mjc0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGZhYTUxMTQ2OWI4Yzc2MmI1OGMwMDM2YjJjN2Y3MDQ0ZTY2ZDMxZjFiM2I4N2RhOWVkNjNjMzM5OTJkYzgwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGE4MjM5MWVkMzMzZjU3ZGUwMDY4YWRjNzZmMGY0ZmRhZmY0Mzk4Nzc1Y2JiYzQ3M2Q1NzViYjU0NzIyMDFlMCJ9"
+        },
+        {
+          "resource": "repo://docs/architecture/testing.md#L14-L26",
+          "version": "repo-lines-v1:sha256:161196cb1b558f3e92dab167a9e5bafde3a3fc283a517f8bdbfd79c152473364:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyNTk2M2EzZWM2MjZhZTM0Yjk0ODhkNWViN2QyMTRiMDcyYTFiMjk0Y2IyMzc3NzUyODExODcyYmJkODYzMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhYWVlZGY1NGE2MmM0MTRlY2NiNjViYmU3MWIzMzg0Y2ZiYmIzNWZkZDE5NzUxZGZhZDNhNWE1NWI3NjhkMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlYzcxMzhjNGU5ZWUwOWFiY2FiMDRhMTVkYjc5NTYyZTczNDE0NmJlODlhYTMzZmE3NWJiNDI1OTg1ZTgxOGUifQ"
+        },
+        {
+          "resource": "repo://pubspec.yaml#L76-L96",
+          "version": "repo-lines-v1:sha256:9ebf4d1a4bb01f70c49ad239e7a32e48bed702610adc171152e293ea6af8b848:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkMTFmZjc4ZWEwOWNmZjZiNDZlMjViNzM2ZTJjNTNjZjRkZmMyOWM0ZjI5MWVkOWZjYzk4MDA0NWEwZGE5ZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxZTRmZDczNjJkMTBiMTM5ZDdjNGI1NTBlNjkwNjQ2NTY2NDdkZjU0MzIwYzNlZDQ2NTliZDE2ODMwMWY5MzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3NjZlM2UyN2ZiNTIyZGYxNTQxNzg2NzVlYmIxMDhiODAwNmY2NTM0NTE4Njk2MGZiN2E4M2JhZTAxOWJiMWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_867aa435ea4b4b9ab9faad80db610a46",
+      "statement": "No test makes a live network call: HTTP services are exercised against a mocked `Dio`, and exchange rates are stubbed with a mocked `ExchangeRateService`, an `exchangeRatesProvider` override or `newNoRatesExchangeRateRepository()`; Google sign-in and Drive are likewise mocked.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture/testing.md#L14-L34",
+          "version": "repo-lines-v1:sha256:8c7a38393778253970ebc38d2f3c0280c1af32f216ac307aac1de73d7c6038b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyNTk2M2EzZWM2MjZhZTM0Yjk0ODhkNWViN2QyMTRiMDcyYTFiMjk0Y2IyMzc3NzUyODExODcyYmJkODYzMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmYjllMDAyY2JiYzQ2ZWNkNDYwYThkMmJhMGNjZDIxNjI4MTVmZDFmNGFmZTdhNjY1YTNhOWUzM2U1YjU0MGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhYWVlZGY1NGE2MmM0MTRlY2NiNjViYmU3MWIzMzg0Y2ZiYmIzNWZkZDE5NzUxZGZhZDNhNWE1NWI3NjhkMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyNjdmZTAwMmJlMTM1YzJjZjlhYzI5OTY5ZWRlNzZkYjRhNDk0YzIzMzRmN2EwMWYyOTc1Njg1M2VhMDVlMDgifQ"
+        },
+        {
+          "resource": "repo://test/unit/providers/dio_provider_test.dart#L1-L15",
+          "version": "repo-lines-v1:sha256:43e7812e63d8edd9a1231c4b06c243241c25f8ec55811f347dc57c71f8b6464d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiZGJlMDAyZWNlNDI5OTdiMzRmY2M5MzQ4Yzg1Y2EzYjFhYWE2OTIyMDE1MTI5YWYzODZiNTJhMjE0ZDU0MjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxNzA5NzlmZDQxYTA2ODA1NzUxYTRjNDc2N2E4ODBmZjk2ZTYxMjE1YjM2MDE0YWNjYzczOGVlOTYzZTgxMTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmMGMxNGE3ZDQ1YWQzNzBjYzhkZGFjNzAyMzZkMzE5YTE4ZjFjMGNjNmQ1ZDQ2YzAyMjkzNmRmNjZhNzE0Y2EifQ"
+        },
+        {
+          "resource": "repo://test/unit/repositories/_harness/test_app_database.dart#L54-L66",
+          "version": "repo-lines-v1:sha256:c1720f44682044519e8a60b1024039cdb155e1873446899f3a9f81222d515156:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1YzdkNzA0ZWVhNDQwMDExM2MwNzhhNjIxMzEyMTg4ZTQzZDcwODZiNDM5MjkzOWNlMzZlMmQ1YmViNGExMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1Njg2MDFjNWNlNDFiZTUxODdhMTNmMTdiMjUwZTFjOGZlOGE2NzhlMzNhMGQxMGYwYmVkYTg0MDJjMGZkZWQifQ"
+        },
+        {
+          "resource": "repo://test/unit/services/exchange_rate_service_test.dart#L1-L15",
+          "version": "repo-lines-v1:sha256:0177124947f818cfdfe51f6c1f71d0c28d2f85f90cf1a0e98e1e46eb64e65125:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjZDMxNDhiODMwNmJmOTEzNDQ0YjZjYmU4NzQxM2I1YmZjMDFlNTdkZDQ1MTViY2ViNGJiNzcwMDgxOTY1OTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhNzQ3YTJhMGMyNDBlYzNlNzYyNzM1ZmU5YTUxMzNhNGE2ODUxZTcxMDA2NDYzYTUxODFhZTMwNmYxNGZlYjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_69f20096b03e47e1a4baa6c25efd2a07",
+      "statement": "`test/support/test_app.dart` is the canonical app-shell harness. `makeTestContainer({db, extraOverrides})` returns a `ProviderContainer` with `appDatabaseProvider` overridden to the test database and `retry: noProviderRetry`; `buildTestApp({container})` wraps `const App()` in an `UncontrolledProviderScope` backed by that container so the test owns the container and can dispose it in `addTearDown`. The `UncontrolledProviderScope` is what lets Drift's stream-query cleanup timers fire inside `addTearDown` instead of during implicit widget-tree teardown, which would fail the pending-timer assertion, and `buildTestApp` carries an `@Dependencies` annotation for the scoped providers it reads.",
+      "evidence": [
+        {
+          "resource": "repo://test/support/test_app.dart#L1-L25",
+          "version": "repo-lines-v1:sha256:fa9bd3b55adf0493edb745276c02a6da008bae7f8712415203db4353c0bd23f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjOTk3NTIzOTdjZjdhMTM2ZTEyMTQ2YWRmNmQxZGJiNDYxMWVkMmZhOGM2ZDQ0NmI4MWE1MWNiZTcxNzIwMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4NWIxMWNkZjQ4NTliMmUzYzc1Y2E5MmVmMGE1MDRhZjg0ODdmMjA4MWJlM2Q3ZGE0YjY2ZGQ2N2U0ZDZjNmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwZTg2YmQwYWQxNmEzNTBjYTcxMzFlODJiNzMyN2IyZDJlZTFmZDM4ZGQ2Njc3ZjJiNzZhMWQ1ZTZlNjExYTIifQ"
+        },
+        {
+          "resource": "repo://test/support/test_app.dart#L90-L120",
+          "version": "repo-lines-v1:sha256:994f5be68b9cc9f1a99b8d6b8250bdac122fd7fca51316ca4adf6a229a38bf29:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMDE2YTEzNDk2NDQ5MjBkODg0NjgyMDNlZTUxMTM3NzM1MmVmNjg3M2NhMjJlYWQ3MDNkZGY1ZmY2NTY0ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlZjk1NDEyYTYwYzMyMjY2MGI5OTQyNmJiNDYyZjFkNjA0ZjdiNDQ1OTExZjdkYzBhMzU0NjU4NzBjY2QxYzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7b4bbea7016401d8aa91880d7fa7aa2",
+      "statement": "`buildBootstrappedTestApp({db})` runs the real `bootstrapFor(...)` with `files: noRestoreFiles`, an `openDatabase` that returns the test database and a `FixedLocaleService('en_US')`, captures the widget passed to `runApp`, and rewraps a `ProviderScope` into an `UncontrolledProviderScope` carrying the same overrides and retry policy while registering the container's disposal — so tests can pump the production startup path manually and still own container lifecycle.",
+      "evidence": [
+        {
+          "resource": "repo://test/support/test_app.dart#L124-L162",
+          "version": "repo-lines-v1:sha256:8ed892190b9824ff399f7352da6887d2c61ed5c87c0fb92ac8aa3ef32f927e76:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzNTY0YWVmODI4ZWUwNTMxMDc1MWVjZDI4NDlhYmQwNDY3M2IwZTNjY2Y4YmEwYTY2MGQwM2NlN2FjMWJjMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlZjk1NDEyYTYwYzMyMjY2MGI5OTQyNmJiNDYyZjFkNjA0ZjdiNDQ1OTExZjdkYzBhMzU0NjU4NzBjY2QxYzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3NzY0NDVhZjRjOTE4M2NkYzE2YzBmN2JjNWU5ZDRjMTBkYTY3NWRkNjNlNjdhZDA3NDU3Y2RmYmZiNjNlYWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc1b57f86ec4425d9d877f1cd24c2a0a",
+      "statement": "`noRestoreFiles` is a `DatabaseFileService` whose documents directory does not exist, so a bootstrap run on an in-memory database finds no staged restore and no `.old` database file and can never swap or roll back.",
+      "evidence": [
+        {
+          "resource": "repo://test/support/test_app.dart#L53-L60",
+          "version": "repo-lines-v1:sha256:8bc72adfc2c20d526193898edc4abe0a50f9b8537224dcb3a3248d1f5d6cb563:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2IxYWMwNmEwMzk5OTRjMTRhMTNmY2ViYTA0YjE4NTg4NzUzY2JiNGI0Y2IyYzgyNTlkMzBjMzY1MDZiMjYwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBkMTBmYzU3OWM5YmFiOTg5MzQzYWQ0MzJmOTVmOTM1OTJjOWI3MTZmZTk4MGU5YmY1ZDI2ZDE5MjRkOGE2OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWRmMWNkMDEwZjk0ZmI3Y2YxN2MwYjM2MGNiMTc4M2JjMmM5Yjk5NzJmN2QzMTEwZGQyM2FmMTU1N2Y5MzMzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTBkZTBiMmE0ZjFlNDlhYzUzMWJjNjI5YThiYWM2YTA5YTkyMGNjMjkzODM3YjYxMDQzZDQ5Y2JjOGI5ZGNlNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_52573f9f17754c9f9409a1abcbe04bb0",
+      "statement": "`pumpUntilFound(tester, finder)` alternates a 10 ms real delay inside `tester.runAsync` with a `pump()` for up to 200 iterations, then calls `pumpAndSettle()` and expects exactly one match. It covers flows whose Drift queries need real async time or whose spinner never settles under fake time.",
+      "evidence": [
+        {
+          "resource": "repo://test/support/test_app.dart#L62-L73",
+          "version": "repo-lines-v1:sha256:8d8778edd2984cfd4acbcdd85b268ea02e47a02f08b99f4151647bafbdd54117:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyNzE4Y2QyYTg0NTZmZDQ1Nzc3NmZkMTJkNDZkYjZkNDNkYWY1M2EyNTNhZWM3NDM3Y2ZjNDQzNzJiNGQwYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyYjFmYjhmYzBiMjFkNDQ4NmE0ZjBiZTA5MTgxOTNkODRkNmI2ZmYwM2ZkMzA5MDE1ODAxNDE5Y2RkMmVjNTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmNDEyNjk2ZTE1NzYzNWRiZDBmNGZkMmZlODM3ZGVjNzNlODRiYzYzM2UwYWFhODFmMmJiYmUzM2IzZDBhOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4NDk0NTAyZDk3ODRlMWVlYTJjMDAyMzY0NWU0Yjk3N2Q5ZGM2YWU5ODRmNmVkOTk1OGRkMGRiOTgwN2Y3NjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_58f3c8f610dd4fb4babfbfa93f76afce",
+      "statement": "`runTestSeed(db)` runs `runFirstRunSeed` across the real Drift repositories with a `FixedLocaleService('en_US')`. The seed is wrapped in one transaction and is idempotent (it short-circuits when the first-run flag is already set), and it is deliberately not built into `buildTestApp` so the unseeded state stays testable.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/seed/first_run_seed.dart#L283-L296",
+          "version": "repo-lines-v1:sha256:35bc723dce88bb4f280aac6fd9362b91642649d5c02d4ec7684777e83e0d5abe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkNTVkOGZiMzk5MjI4NjU1YTVmYjE2MWQ0NTdjNjhkNWFmOGE1OTdiODEwNWRkMTU3M2U4MDllZDdhMTY0ZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2NjIzYjBiMjA3MGQ4NTg0NjkxZjQzM2M4MDI2Yzk0Yjc4N2YxZTI2NWRkZDExYjllMzBmYjMyZDE1MDkxMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlNTQ3Yzc0NzMxOTg1MDAzNGM3M2IxM2M1OGQ5YmVmMTU3ZDc2MWI0Mzk2OTE3Y2QyYTAzOWZiZGNmOGJhODcifQ"
+        },
+        {
+          "resource": "repo://test/support/test_app.dart#L75-L86",
+          "version": "repo-lines-v1:sha256:c6bf2daf924b803a3cbf56adedf2628cc81d1795006ffc8e9f3bf6d634367786:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5YTAyY2E0MDk4ODBjNGU1N2Y1NTUzZGM1MGZiOWMyNzY3ZjUxNDU5YmQzZTUxZDViNjUxOTA2NmY5MjRmYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NTVkNTA0YjczZWNkZjJhNmUwYWVhY2IzMTkxNjBiOTBkZjQzMDVkODUxNzFiZGNmODVkZjY4MTU1NTI3N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlMDE2YTEzNDk2NDQ5MjBkODg0NjgyMDNlZTUxMTM3NzM1MmVmNjg3M2NhMjJlYWQ3MDNkZGY1ZmY2NTY0ZmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_30f02415b8004f9a8154995e547dd341",
+      "statement": "The repository harness defines the only in-memory database helpers: `newTestAppDatabase()` returns `AppDatabase(NativeDatabase.memory())` with `PRAGMA foreign_keys` turned on by `AppDatabase.migration.beforeOpen`, and `newFileTestAppDatabase(File)` returns the same database on disk for restore and backup tests. It also holds the shared raw-SQL fixtures (`seedRepositoryFixtures`, `seedUsdCurrencyRaw`, `insertCashAccountRaw`), `FixedLocaleService`, `newNoRatesExchangeRateRepository()` and the `uuidV4` pattern, and no test file may fork its own helper.",
+      "evidence": [
+        {
+          "resource": "repo://test/unit/repositories/_harness/test_app_database.dart#L1-L48",
+          "version": "repo-lines-v1:sha256:b58a33368eb65153c3fc94e6d02a17310cebd2138717b20fd98774c087928f13:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1M2M5NmZlZTQ3MjBlNGY3OTliMDJmYmFlNmNkZmRiZTI1NjI0MGY4MmZhODQxOWI4ZmY1MWFhNDIyODNkMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMjJhZTMzYTc4YWRmOWQ2NzgxYjY1MDI0MjUxNGMyOWQ3NjRkMTM3NmMwYzJjMTRiMjc0OTk5ODdkMzk1YzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1MWJkZGMyMDk4ODlkZThmMjUzYmJkZGM1NzZmMmE1YTE4NzM3M2Y4MzcwZjdiMTI1NDVhNTkxZTIxNWRlZGUifQ"
+        },
+        {
+          "resource": "repo://test/unit/repositories/_harness/test_app_database.dart#L58-L92",
+          "version": "repo-lines-v1:sha256:45851b37dd60981f50a75a786c55b371dabde6f2e353e1b0d35c449945af0347:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhN2Y4ZWE3ZmY5YTUwM2VjNjc0Nzc3MGI5ZGYyODdiZGIzMzVjNTQ2OTMwNmYzYzM4ODhjNTllNDRmOWFhNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllNWNhM2NjMzM1NTBiZWMzZDAyYzA2NmE1YjdiYjM3YWZhMjIyMTNiNTUwNDNmMzYxNGQxOThhNTdhNDBhNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjMzA0NDhjNzUwNTQ4MzU3ZGY2MTliZmRkYWJhNDUxNTQ1ZmE5OTFlODc2NzQyOTQ2NmRkNWU5OTU1MzkwNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxNDI5ZWY3YjY1NmM2NWY1NzQyMjFiM2FlZjE3NTkyMTJkOTYyZTFhY2JjYzI5NmNlYThiZDllZDIyYTY4ZTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5497c58cc08f432ebddc789933cd3a8b",
+      "statement": "The widget and integration data helpers in `test_app.dart` — `insertTestTransaction`, `createTestAccount`, `getAccountTypeId`, `getSeededCategoryId` and `getDefaultAccount` — all execute repository code, so callers must wrap them in `tester.runAsync`. `getDefaultAccount` deliberately reads the `default_account_id` preference and then `getById` instead of `watchAll().first`, to avoid scheduling a stream-subscription cleanup timer under `FakeAsync`.",
+      "evidence": [
+        {
+          "resource": "repo://test/support/test_app.dart#L162-L267",
+          "version": "repo-lines-v1:sha256:4aa3e4489029e2b5d1166daaf22821fabec0033b33e1c0cb30e3f6c8e66878f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhYWY1NDE2ODliYzE4N2M2NDlkMjk4ZmZkMzRjNTQzMGYyZGM4NjA3NDlhMmZiZjRjMzRhZjc4ZjM3Nzk0ZTg1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_416ff93ef4604ab199ae7c78de934c1e",
+      "statement": "Because `testWidgets` runs in fake time while Drift's `NativeDatabase` schedules real timers, database setup and direct repository writes performed before the first `pump` must run inside `tester.runAsync(...)`, as must lookups and reads that assert on the database after a flow. Creating the `AppDatabase` and the `ProviderContainer` may stay outside `runAsync`, and writes triggered by a tap need no `runAsync` because the following pumps fire the queued timers.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L205-L205",
+          "version": "repo-lines-v1:sha256:da16cf942be1841c5a771f500f5a6e0c73e99f3dd44b8fcaf455d86e12b8c81e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGExNmNmOTQyYmUxODQxYzVhNzcxZjUwMGY1YTZlMGM3M2U5OWYzZGQ0NGI4ZmNhZjQ1NWQ4NmUxMmI4YzgxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGExNmNmOTQyYmUxODQxYzVhNzcxZjUwMGY1YTZlMGM3M2U5OWYzZGQ0NGI4ZmNhZjQ1NWQ4NmUxMmI4YzgxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTE3YjNjY2JiNGFkYTAxZmM3MzUyNWY5YTkyNjNhMjFmNTNmNDRhOWUwZWM3MDQ4Y2ZkN2E2NTA3Zjg1NmQxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODY3MGJhYzI4YjBhMTU3Y2U3ZTQ4MDY5YjMwODcxZjQ1MTg1MzNkOWQ1MjVkNGMzZjZlZmNhNjA3ZmU2MjcxNCJ9"
+        },
+        {
+          "resource": "repo://docs/architecture/testing.md#L27-L30",
+          "version": "repo-lines-v1:sha256:79e4508f9f22273f7f083d3acc6f78ff79d3b1e74ebc386dbaa38f8a598a0b26:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk0ODI4YWUzNWI2NzE4NGQxMDdmMDFiZDAwY2FjYzU0NjcwZTQ5Yzc3ODdkMGM3ZGQ1NDc2MDg1ODNhZWMyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTg3YWQ2NGFiNjY3ZDA5MGQzM2E5OTczNDRhZDYwMjhiY2MxY2NiNzMyZWFhMDAwZmE3MmVjMTM4M2Q0OWI5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzQ4YmUzYjAzNzI1MmMzMzUxODdhODU4ODBlYzI0ZmUwYjc4YjE3NGJkNjg2OTBmYTc4MjM2NDgwY2E3MjY5YyJ9"
+        },
+        {
+          "resource": "repo://test/integration/bootstrap_to_home_test.dart#L1-L14",
+          "version": "repo-lines-v1:sha256:ccfcc61eea299a54d2df116b2df120e935bc78da43e1f062bf50bd25e1cf9ddb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlNDE4NzZkYjMyZjY5YWU1ZmU1OGQ3MDBlMjY5ODY0OWY3MjY5Njk1YTY4ODkxN2FhYjJlY2M5MjcyYTgwODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMWJhNTQ2Y2Q5NjM5ZGI4NzFmOGU2NDVhM2U1N2IwODZjYWZhZWE0NDNkMzI0NDBiZmZkZWU5N2NhZWEyM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyNzRiZjE4NzNiMzdlZGU3YmY3NGY4YjUyN2M3MDUxOGU1NmJmYTJmMTE2Y2YxYzA3NjhjOTU1YmVlNTQ1Y2IifQ"
+        },
+        {
+          "resource": "repo://test/integration/pending_approval_flow_test.dart#L50-L100",
+          "version": "repo-lines-v1:sha256:c78c157c79ec156f0a821ce49b54266dfdd6a09b9caeb481416d9ab393ad1a56:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlNDVkZTY5ODJlN2YyZThlNDc3NzYyMzdiY2U3YzFkMDZkMzlhZmNlM2IyMTEwOWQyYjJhMTgzNTYwMmIyMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2YWQzYTc5NTAzOTQ0ZDI5OGUyNzY5ZWFkY2VmMmZmMDdlMjY3NDU3MTM2NGQxYmJhZDNhZjYwZjZhMzRmZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzNWZhNzE3ZGI5N2I2N2QwMGM1ZGYzYWZhYTFmYjdlZTdlMzcwMWU1MGI2ZTZmYThhOTllYjY5N2NiYmY3N2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiOGFmZGQzNmFhZGI1YmM0ODY3OTBmYzYzOGMwZGNjZDczMmQ3N2FlNmIyNjE4MGMwMzViYmNhZTM1MzUzNmMifQ"
+        },
+        {
+          "resource": "repo://test/widget/smoke_test.dart#L1-L12",
+          "version": "repo-lines-v1:sha256:27d4c6c4645e95fa086161a16c26ab535031fb52b6fce9f462351897e0ae36f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3MjkwM2VhMTJlY2IzNGQ1ZjRkOWM0MjkwMzYwYjM1YTA2YWFjZDFmNjJlMWJhODg3ODA4MTQxZDFiZDcwYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5ODc1MDE0ZWJmNjM2MTcyM2UyZjc5MGU1YTVlMjJiY2FmN2VkZmZhMTMxNmYxMzZlOTZhMjBhYjJjMjYxODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2NzNmMmZiMGM4MmJmNDgyOGE3MmViNGZjOWVjM2U2NzBmODIwMzY1OWUzMjhjNjUxYjZjMzFhYzJmNmEwODgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a3a5f92ea7f49b2a88ccc8176313486",
+      "statement": "Under `FakeAsync` a repository write performed mid-test does not propagate to an already-subscribed Home stream, so the first-launch flow asserts on seeded state and the write-then-render paths are covered at the widget layer instead (`transaction_form_screen_test.dart`, `home_screen_test.dart`). A mid-test preference write does propagate: `bootstrap_to_home_test.dart` disables splash from inside a running test and the `SplashGateSnapshot` stream re-routes the router to Home.",
+      "evidence": [
+        {
+          "resource": "repo://test/integration/bootstrap_to_home_test.dart#L105-L155",
+          "version": "repo-lines-v1:sha256:6b87f25ad684611fff1a7507dfb7e456ed7a8f360ba93bce429299709cc69e06:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmOWQ5ZGIwNGQ1ZTQwMjM3YjdiYmUzZTkwMDk2ODBjN2MzYTk1NTMyYzljYTdlYTFlZWFmODcwY2FiMTBlODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5MDVhNTYwNDA0ZDM1N2NkNjE2YjY1OWRjMWNhMjcwYzI1MDMyMWUyOTM3NjcwZmViMDg1OTg2NDkzY2ZjNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/integration/first_launch_flow_test.dart#L1-L18",
+          "version": "repo-lines-v1:sha256:3335009d02d6eaf4611f56f43e4a743838b1d3f04735d6e760751bf2478f406d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3NDk3YTc5NjJhNTMwNzViMjk1ZGEwNzIyZDc3MDNiYzY5ZjQyYTc0MmIzYjQzMjRiZGFiZDA5NTQyOWE0ZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiM2EyMTZiMDhmYTg3MDkyMDlmNjI3ODE5NmVlY2JkMDU2MjZhNWUzNGIxMTk5NTkxN2M0NTM3NWUwN2M2YTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjZWEwMGU3MzhhOGVmOGQ3ZDVhZDRiZTU4YjVkOTk3OTE1MTM0MTFkN2MyYWIxNmI2YTE1ZDRmNGFjNjg2YzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_13c0690a85ff4367b93d448f7cc3d350",
+      "statement": "`noProviderRetry` (which returns `null`) is the app-wide no-retry policy defined in `lib/app/bootstrap.dart` and passed as `retry:` to the root `ProviderScope`, because Riverpod 3 otherwise retries failing providers with exponential backoff and reports them as loading. `makeTestContainer` and `buildBootstrappedTestApp` apply the same policy, but a `ProviderContainer` constructed directly in a test keeps Riverpod's default retry, so a test asserting an error state must pass `retry: noProviderRetry` itself.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L160-L170",
+          "version": "repo-lines-v1:sha256:8b35d9fef184d2e27055c7eae8698fa95d1916d3ce2e394b79a16a416633bdaa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMjk4NTAxMzdmMzgxZWUxMWIyYWMxYmFmOWY2MGVlNGQ0YjVhNmUzZjhiMjg5OGNiNWJhYTg3MDFlNjQxYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NzNhNjUzN2UyODU3YjYzMjdiOGQ1MWIyNThlMmJlNjBmYjRmODE1MjY1ZDYwNGEyNmIyNTczNzk3ZDM5MTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlZWNkMDExMTJhMTViMTBkMTVhNzNkMzcwZTg0MTVhMDA2NDk0ZTk2MmQ4ZmJiY2Q3MmMxNGZmY2JkNGFhMjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlYWFiZWE0YzA5YTI5MzU4MjBiMjA3ZDllM2NjMjA3Nzk3NzlmMGJiMGRiNGYzYmY3ZWRiYTZkYzg3MTIxYjYifQ"
+        },
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L55-L62",
+          "version": "repo-lines-v1:sha256:a601fe7299a0e70bb8cb516add15a405a6853b75b9c54bd21ce6f192caf50d11:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmU4MTRkNTMwMzYxOTFmNWU5OTQ3Y2M1ODAwMGE4YzI4MzliMjU5MjUzMTJkNzg0MDM0NTc5YWNhMDMyYzA1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTBmMjBiODVhZWFmOGVlMzdlZDNkOWFkNjQwNzVjZDNhNjBiYjVlYzY0N2VlZWViZmZhNmE4ZTYyNTZiODljNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzM2YzJhMTI1NWM3ZDY5MGVkNjcyNTg4NDcxYmUyNDYyZTJkOGJkZjlhZmMxNzllNmIyNTMyYzBiMzg1NDNmNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTcyMjY3ZDMyMzE3YzM3ZDRlNWIwOGM5ZGEzNTYxOWQyMTdiNzhiNzQ1ZjljZDU5ZTE1ZTU4YWMzYzc1ZTExMCJ9"
+        },
+        {
+          "resource": "repo://test/support/test_app.dart#L90-L100",
+          "version": "repo-lines-v1:sha256:2cc4d9e8b8712e571d90bb18e11ac70d39256c4b907bb81ed881a9c94bef231b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiMTdhYzRjZDU0YjMwNmMxZDc3NjFmZjRiODM4NTE3ZGYwNWU2YmJiZWQzM2RjM2RhNzI2YTk0ZWJkOWE5YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMDE2YTEzNDk2NDQ5MjBkODg0NjgyMDNlZTUxMTM3NzM1MmVmNjg3M2NhMjJlYWQ3MDNkZGY1ZmY2NTY0ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2NDI4MGU2YmY0MWMwZWNlMDA5NTRhNWM4ZDBjNzhjYTE4ZGQ5NzVhMjFlMGE0OTY4MzcxYWMxZDgwYjc0ZmEifQ"
+        },
+        {
+          "resource": "repo://test/widget/features/settings/settings_screen_test.dart",
+          "version": "repo-file-v1:sha256:75c24f03ed7c00919daa5dfa466f2d92c7c97c2668671107bb6cfb9170ad7401"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca38666cb78d4f7eaa1402537c83edd7",
+      "statement": "In Riverpod 3 a stream or notifier provider with no listener is paused, so unit tests add `container.listen(provider, (_, _) {})` before awaiting `container.read(provider.future)`; this subscription-first pattern is used throughout `test/unit/controllers/`.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture/testing.md#L29-L30",
+          "version": "repo-lines-v1:sha256:7f1c5498eec15eabb566142ff02f908a554b22dcf1cc72a7fcaf177f555dbd60:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjgwNGFjOGU0Yjc3ZDFmNjFiYTFmNzkzZDdmOGJmMmZmYjE3NjVjZGQzMDNlMzQ3YmQwNmJkYjgyNGRiYTcyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjlkZmMyMWIyMTVmZTQ3MGVmZjQ2ZGM5MzM4YWFmODM2OGI4MGQ1ZDc0MjI5NGQyZWMxMDk0ZjQ1ZmM3YjM4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzQ4YmUzYjAzNzI1MmMzMzUxODdhODU4ODBlYzI0ZmUwYjc4YjE3NGJkNjg2OTBmYTc4MjM2NDgwY2E3MjY5YyJ9"
+        },
+        {
+          "resource": "repo://test/unit/controllers/categories_controller_test.dart#L96-L101",
+          "version": "repo-lines-v1:sha256:393963d4a5a31a1fb3810a41a966ece70a6b5c35775fdc7e067f4eae4a26d9e1:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjgyNjI3MjcwZjczZmI5ZjQ2N2YxMjM5NDg3ZTc0ZDc0Yjg4MzEzZjFiYjJkOGY3OTZiYWE5MzdkMzg3YTU0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTg4NWUzNTYyYTU4ZjM1NWEwOWE0NGJmYmUyNzJmYzVlYjU2Y2FjY2JmM2IxOTU1YTMzNjkzN2FiY2JkMTQyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWQ2MTgyYjIyNWMzY2M4OTY2NDU2NjcyNjBlNWMwMGFmNzllYTI1YmFlNWFjN2E2YWI2OTU4NGFjMDBlY2EzYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dabd2923a48349d0be107c301cb6165e",
+      "statement": "`riverpod_lint`'s `provider_dependencies` rule, enforced in CI by `dart analyze --fatal-infos`, does not see `ProviderContainer` or `UncontrolledProviderScope` overrides. A test `main()` or helper that reads a scoped provider or pumps a widget annotated with `@Dependencies` must therefore declare those providers with `@Dependencies([...])` from `package:riverpod_annotation/experimental/scope.dart`; the annotation is lint metadata only, and the names are copied from the lint's 'Missing dependencies' message.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L204-L204",
+          "version": "repo-lines-v1:sha256:61e63b1660c58e0085c70eba0001f1083576215b23acb15ec22e6d802e5ec769:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFlNjNiMTY2MGM1OGUwMDg1YzcwZWJhMDAwMWYxMDgzNTc2MjE1YjIzYWNiMTVlYzIyZTZkODAyZTVlYzc2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFlNjNiMTY2MGM1OGUwMDg1YzcwZWJhMDAwMWYxMDgzNTc2MjE1YjIzYWNiMTVlYzIyZTZkODAyZTVlYzc2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGM5ZTY5NGQ2NTJhYjlhZjIwY2M1MjkzODQ5MDUwYzU3MmVmNWE0N2NkOTA4ZmYzY2M0ODExODFkODM2ZTQ2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzM2ZjE5OGZhNmZlZDNjYmQxNmQ5ZDJiMjZkZTZjMWFlMjZlYzM2Yzg4YTJkZjcwOTVmNDFmNzUwZTU0MDlkYSJ9"
+        },
+        {
+          "resource": "repo://docs/architecture/testing.md#L30-L32",
+          "version": "repo-lines-v1:sha256:29697aa406a80235a8c51b9eae96e3944d741e6cb17071a2cf604d7d6ba47d8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjlhNTE5ZjVhNDU5ZDllZmRhNjgzODdhNTg2ZjBiZDM1OGZmNWE3MDZhMzQyMDRlZGI1NWY3NTAyNjM3MjJjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2VjNzEzOGM0ZTllZTA5YWJjYWIwNGExNWRiNzk1NjJlNzM0MTQ2YmU4OWFhMzNmYTc1YmI0MjU5ODVlODE4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjFiOGEzY2IzMWEwZmUyNzM1ODU2YTIzOTliYmI5ZmEwNmQ2YTZhMzY3MzdhNzg2NTRlNWY4MTAyNjM2MGEyYyJ9"
+        },
+        {
+          "resource": "repo://test/support/test_app.dart#L108-L118",
+          "version": "repo-lines-v1:sha256:b6cf2d8a4c19ecc8793af515d6b6ccab316077395d0b4b247a9efe7203bd8934:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkNGU2MjVkMGVkY2ExYjgwZDRjZjI0NzNjNzY3ODlhNzMyY2UzYWFhYjkzNWJjZWFjMjQyYTZlNzI3MzE1MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5MTcwOGY1YmMzN2RhOTc1MDMwNDQ2ZDM2ZTM4OTcxMzA1OThhMDQ4YTgyNjAyMjNkNTNlNWViZGQ3MjZhNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2NTVjYjZjNWExYWEyYzE5NWI3M2U2YWNkODJiNjJjMDUzZTRhZDUwMmY1MzVkYmQ1Njc3OWI4NzAxNGFmNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliOTAyYjcwYWQ3ZWFkOTcwODM4OGZlODc1NjExNzg4MDI1NTUwMTQ3YjNmZjc2ODQzZGUxNThkZjVjMjNmNzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_04055fb5172c48e4a1adaa394a538dbe",
+      "statement": "`test/unit/repositories/migration_test.dart` drives Drift's `SchemaVerifier` against every committed snapshot in `drift_schemas/` (v1 through v8) through the helpers generated by `drift_dev schema generate` (`GeneratedHelper` plus `DatabaseAtV1`..`DatabaseAtV8`). It defends itself with three checks: the live `schemaVersion` must equal `GeneratedHelper.versions.last`, a parametrised loop upgrades an empty DB from every older snapshot and asserts `PRAGMA foreign_keys` is still 1 afterwards, and the full first-run seed plus `validateDatabaseSchema()` cross-checks the committed snapshot against the live schema.",
+      "evidence": [
+        {
+          "resource": "repo://test/unit/repositories/migration_test.dart#L1-L72",
+          "version": "repo-lines-v1:sha256:c5c8c3fdc78f4a7417116d9374612ef51b0719200d86984dfa5ac86ee25d885f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxY2NhMTVlYmU5OGQ2MzI4MzQ0NzRhOGU3OGEyNzgzM2U0OWNmNjM3NzgzOWNiYTZjNTAzMTBkZGJlOTBlY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2FmMTEwMWM5N2I3YzJmNTI1NDA3ODJlNjM0Y2M0NDQwZjBlOTcwMzQxZTUyZjk3NTIzMTFkNzhiN2Q3ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4ZTc2N2JjNzhlMjBiMjg0ZDM3NWNiMjBmZGE1Yzc0ODM4ODBmM2Y4NTQwZjk5NTU4MzhiOGZhMWJmNDgxMjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_50562f6dcd364af8869ba6b8dfd3b216",
+      "statement": "Migration assertions are per version: v4 adds `recurring_rules` and `pending_transactions` plus the imperative partial UNIQUE index `idx_pending_recurring_unique_partial` (Drift cannot express the partial WHERE clause declaratively); v5 adds `exchange_rates` with its currency FK and `CHECK(rate_scaled_e9 > 0)`; v6 adds the nullable `transactions.amount_formula` so existing rows read back with no formula; v7 is data-only, appending `category.investment` unless it already exists and deleting `category.personal` only when nothing references it, archiving it otherwise; v8 rebuilds `transactions` to add the UNIQUE `uuid` column with a fresh v4 UUID per existing row.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/database/app_database.dart#L78-L145",
+          "version": "repo-lines-v1:sha256:36bdc84fb67dd7f6c1e8f6a606c70e3a498cec1db13f849573d418be59d03b69:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZTlkNDYwMTRhMTFkYWRlMWY0YWUxNWY5NTQ2NzI2ZTY0MzgyNmFlZDI0M2Y5MjMxYjMwOGJjOTNiYTJjOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0MDU4NTFlMjRhNzdjYjJjNTJjNGYyMDk3ZmQwNGI0M2I2NGM2OGIyYzk4ODc4MTM2OGU2NDVmNTdlOGM1YTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiMmE5Y2MzMjRiN2EwMTNlZDM5MzhkYzRmOTU5ZTA1NDgwZTJlNDUzYTg4YjRjMjAwODAzYWQzNWQ2M2ZlNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjMmZiNWEzMjc3NWJjMzBlODYzZWRhOTM1YTVmOGE0MDVlZjBhMjBkNjZlY2YzNTk2MTZhNDdkZTdmMzQ2ZjgifQ"
+        },
+        {
+          "resource": "repo://test/unit/repositories/migration_test.dart#L180-L289",
+          "version": "repo-lines-v1:sha256:686951da895e025b1a70c885a73f144b18fef0fc8690efd45577681a12ba6d8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkMWM5YTQ5OTlhY2Q2NWIwZmU4OTBmZTZmNTQ4ZGUxNzZjM2RlMDdlM2I5ZmI3MjhmMjczYWFmMTUwNjMzZmZlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlZTA2MTBlNDZjNzE0YTVkOGY1NWNiOWQwYjgzNDM3MmFhMzBkMTEzNDZkYWJjYWQwOTYzM2JkM2Y0ODZkOWQwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5NDZlMGYzY2EyNWQ1NTJiMjdlMzgzYWNiNTM1YmNjMjI5YWU2NGZjOTk4MGVlZWJiNmNjMTI0MTZjNDI4OTE4In0"
+        },
+        {
+          "resource": "repo://test/unit/repositories/migration_test.dart#L320-L455",
+          "version": "repo-lines-v1:sha256:789a4e87d9471c7b93370f2ac485b5e6b0208ff74e6e40fb7f01c1df0ba287f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5MjEzNzE5NTJkYWQ4ZWUzNTdlOGRjZjE0ODU3MzczYTIxODlkYmJhNGI5YmE5NWQ1Mzg3Mzc3YThlMTk3NTlhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlZTA2MTBlNDZjNzE0YTVkOGY1NWNiOWQwYjgzNDM3MmFhMzBkMTEzNDZkYWJjYWQwOTYzM2JkM2Y0ODZkOWQwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI2YjExNzQ0MjhhNmU3NjZkNDExOTY1YjIwMDYyN2YwMWNiZGZmMGVkNmJlM2U0NmMzNmY3M2I4ODk1N2QyNGI3In0"
+        },
+        {
+          "resource": "repo://test/unit/repositories/migration_test.dart#L456-L641",
+          "version": "repo-lines-v1:sha256:5f5a61a62da4f80bc76a4f5de23a46c8ce49e695767b725e2158ff87dfb673b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTg2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhZWE5MjUwM2U5Y2RlZmU0MzJlYTRhMDYyMWZjZWU4NjhhNzBjODM1MGQ5NWI5YWUwZjA3MjEzMmZmMzcwOTA5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkM2Y5NzA1NWRjOTdkNThhY2NlYjkzZWU5ODE5NTczODE0Yjg4YjA5ZDI5ODlmM2ZmN2Q5NTI5NWY2NTY3MzczIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI3ODczOTMyM2RjNzFlYzE5MzBkNWE3NzRkNDg1ZDczZDM2MGYxMzBmZDlmOWFjMjJmNzJlMmJhNmJiMTFmMjVlIn0"
+        },
+        {
+          "resource": "repo://test/unit/repositories/migration_test.dart#L642-L716",
+          "version": "repo-lines-v1:sha256:06295fb65b14afe9d9a89dff1081a122f0a33d352390a35e4bd7c5b069318306:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5NjVmNGQzMWIyYzBhMjhkNDRlMmJiZTA1MzI0OTI0Njk1OTEzYmUyYzZiZGRjYWM0MDY1N2VlMjlhZWY4NjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2FmMTEwMWM5N2I3YzJmNTI1NDA3ODJlNjM0Y2M0NDQwZjBlOTcwMzQxZTUyZjk3NTIzMTFkNzhiN2Q3ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlMDYxMGU0NmM3MTRhNWQ4ZjU1Y2I5ZDBiODM0MzcyYWEzMGQxMTM0NmRhYmNhZDA5NjMzYmQzZjQ4NmQ5ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3NjBhNjEwYTU2MDNjZjY0MjI2NmU0OTg3MjkxOTcyMDBkMmRkMzAyYzZmMTVkZTkwZmQxY2I5YWM1OGYwMTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a79a2c9bd3274e0cbbffce64eaa4f236",
+      "statement": "Adding a schema version is a fixed handoff: bump `AppDatabase.schemaVersion`, add the `if (from < N)` block to `MigrationStrategy.onUpgrade`, dump the new snapshot with `dart run drift_dev schema dump lib/data/database/app_database.dart drift_schemas/`, regenerate the helpers with `dart run drift_dev schema generate drift_schemas/ test/unit/repositories/_harness/generated/`, and extend `migration_test.dart`. Committed snapshots and merged migrations are never rewritten in place. The generated directory is excluded from static analysis.",
+      "evidence": [
+        {
+          "resource": "repo://analysis_options.yaml#L10-L20",
+          "version": "repo-lines-v1:sha256:023320b28b4073567450b1852fc4303bc1513b6653f4ac188c719033baff387a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzNGI5YzYyZWFlM2JlNmUzZjlhYzY1YmY1YmUzZjZhOGI2NzFlNzRhMzJmNjkyZDhiYjhjYWM2NWUzMDRkZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzZTNlNTc0ZjZmNDIwMjkwZDhmNzQyNTQzOWU0MmU2MTA4MDRhNzM5ZDM2NmE4YTBkM2FmZTUzODNiZTk4MWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5MDZkZjU3ZTBjM2RiNTAyZjRlNmVmMTk0MzMxZmUwNzVkYWQ5ZTdjMzg5Nzc4MWVmMDExN2Y0ZmY1OTg0NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5MDFhZGY5MzA3NDBiNDAyZmFmNzhjMTExYTEyNDgyZjk1NmI4ZGRhMWI4ZTliZDVmMTU0N2FhZTcyZjgyMDcifQ"
+        },
+        {
+          "resource": "repo://docs/architecture/testing.md#L48-L48",
+          "version": "repo-lines-v1:sha256:d306f8e42828d5ae5655635fe01be85145ab8a26e6510e6e1b5e549cdbf46e2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDMwNmY4ZTQyODI4ZDVhZTU2NTU2MzVmZTAxYmU4NTE0NWFiOGEyNmU2NTEwZTZlMWI1ZTU0OWNkYmY0NmUyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDMwNmY4ZTQyODI4ZDVhZTU2NTU2MzVmZTAxYmU4NTE0NWFiOGEyNmU2NTEwZTZlMWI1ZTU0OWNkYmY0NmUyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzc0NmU4ZjllNjkwOTU0ZWE3OTNhNDM5ZjdiZGJlOWQ3MDMzMDI5NzgwZGRlZDE4ZWVhZWFhNWJmN2QwNTFjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://drift_schemas/README.md#L1-L24",
+          "version": "repo-lines-v1:sha256:9ea93c03ed5c892cd6db6db013cc9f5026ac88acacaad3cb54dc10e14aad1cfc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3Nzc4MmJjZWFlNjFkN2IwNzE4Mzg1NGUxN2Y1NGNkYjYwMTVkZDZlYThiMWE1ZmY0MGNhOWM3MjZmYTRiMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjZGI4ODA3MjcwOTUzNTdmZjUyYmQ1NzE3MGIwODM2M2VlMzQ4NDI5MzU2NWEyYmZmODIxNmEzMmU5N2YzNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9353d86e52ed4fd482b44f95ad57b74b",
+      "statement": "A test that inserts `transactions` rows with raw SQL must supply `uuid`, because the v4 uuid default is a Drift `clientDefault` on the table and therefore applies only to Drift inserts.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture/testing.md#L48-L48",
+          "version": "repo-lines-v1:sha256:d306f8e42828d5ae5655635fe01be85145ab8a26e6510e6e1b5e549cdbf46e2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDMwNmY4ZTQyODI4ZDVhZTU2NTU2MzVmZTAxYmU4NTE0NWFiOGEyNmU2NTEwZTZlMWI1ZTU0OWNkYmY0NmUyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDMwNmY4ZTQyODI4ZDVhZTU2NTU2MzVmZTAxYmU4NTE0NWFiOGEyNmU2NTEwZTZlMWI1ZTU0OWNkYmY0NmUyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzc0NmU4ZjllNjkwOTU0ZWE3OTNhNDM5ZjdiZGJlOWQ3MDMzMDI5NzgwZGRlZDE4ZWVhZWFhNWJmN2QwNTFjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://lib/data/database/tables/transactions_table.dart#L32-L32",
+          "version": "repo-lines-v1:sha256:39fd8f4c1152989483a8595b07d016048407b835b0415170e6bff20894b2b8dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzlmZDhmNGMxMTUyOTg5NDgzYTg1OTViMDdkMDE2MDQ4NDA3YjgzNWIwNDE1MTcwZTZiZmYyMDg5NGIyYjhkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzlmZDhmNGMxMTUyOTg5NDgzYTg1OTViMDdkMDE2MDQ4NDA3YjgzNWIwNDE1MTcwZTZiZmYyMDg5NGIyYjhkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTdlNjQwYTE4OWY4N2Q2NmVhOTkyZWE0YjlmNzU5M2JkM2QxMjhjZDhjNmZlMzRkZDg0NmUxNzQxZTNhNGNlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2RjNDYxNWYwNDE2MDIxMTViNjMxZmZkYmM1NWNkY2QyZGZjMjM4ZGJhN2MwZTI5YTM0YTM5NTM1M2M2M2U3ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a11d7dadc0094459b9582b81743df096",
+      "statement": "`test/unit/architecture/layer_boundaries_test.dart` is the only reader of `import_analysis_options.yaml`: it scans every hand-written `lib/**/*.dart` directive header, normalises relative and `package:` URIs, and fails on a new violation or on a baseline entry that no longer occurs (the baseline can only shrink). CI runs it as its own step before the full suite.",
+      "evidence": [
+        {
+          "resource": "repo://test/unit/architecture/layer_boundaries_test.dart#L1-L24",
+          "version": "repo-lines-v1:sha256:7694eb2a73c05df5384042fb00665867b7e1adc97337afca01ac3c0223980df7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViOGJkNzNjZWQ1MTZlYmUxZjc4NzJkYTUxNzFjMGIxZGJhYWEzYmJkMWJhOWQ4NTM1MDRiZmM4NWE4ZmFlMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjZjU5ZDRjMTYwMDEzNTk0YzgxMzJiNTA2MDUwNmMwYTAwNWMwMzQ0YjgyYzQwNDljMjdkZDBjYWVkOWVmOTUifQ"
+        },
+        {
+          "resource": "repo://test/unit/architecture/layer_boundaries_test.dart#L494-L535",
+          "version": "repo-lines-v1:sha256:2d63acb69ccb9edfa04bc5a4fc15a22e665d252aaef9a43d1ea2bb2b0650e102:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlNGViNjAxZDEwYzA0YjUzZDM4YzJiZjY4ZDUyMjVmZWFiMDdiOWQzZDA1ZmQ0OWI5ZTU1ZjU1NmMxNzZmYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNjNhYmE5NjU5ZWExODM5MGE0MWYxYTY5ODE3YzA1ZTljNmYwMzIwMjY3NDlhZDc0ZDA2NzEyYjFhNzZjODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhYTNiZGUxMjAwZjJlODBmYzU1NDBlOTUzMDM1NTQyMWE2ZmVjMDdhNTg3YzFiMjI3MDBkMmRmMDdkYWE1ZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1Y2IyY2I3ZWIyMTE0ZDlmMzY5MjM5NGEwYWJiNmMxODlhNzEwZjFlNTFiOWViYTY2NzQ4MTFhYjQ2ZDNjNDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_149fa2e4ae234e58aca3492de830acf9",
+      "statement": "`test/unit/l10n/arb_audit_test.dart` parses the source ARB files as JSON and asserts key parity between `app_en.arb`, `app_zh_TW.arb` and `app_zh_CN.arb` plus the single-key `app_zh.arb` pin; it needs no Flutter binding or widget pump, so it is the cheapest gate on an ARB edit.",
+      "evidence": [
+        {
+          "resource": "repo://test/unit/l10n/arb_audit_test.dart#L1-L23",
+          "version": "repo-lines-v1:sha256:4a11568c47ce02f04d9f6a1a13e85c86ca40f1d1c1dfa5923fbfbf65f91b6dd4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMDA0NzNhZDU5MDMyOGEzZTY4ODI1ZmQ2NTFhYmUyMWM3ZTEyYThjNWQwNWI3YzM4MDQ1M2U4M2RjMjlmNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5ODc1MDE0ZWJmNjM2MTcyM2UyZjc5MGU1YTVlMjJiY2FmN2VkZmZhMTMxNmYxMzZlOTZhMjBhYjJjMjYxODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1NTZmYTA3ZTBhOWU0ZWMwMjkwOWEzYzg2NzMzNTE2NTdmNDY5MzljNGUzMjI5YWQ2ZmIzOTFmN2RjYWYyZDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8fdb4494e3fd48aaa0bb261a848214e7",
+      "statement": "The Android manifest and release-signing tests read repository text rather than behaviour: `android_in_app_update_manifest_test.dart` pins the install permissions, the non-exported status receiver and the `ledgerly/apk_installer` channel in `AndroidManifest.xml` and `MainActivity.kt`, while `android_release_signing_test.dart` pins the four-secret check, the release-vs-debug build switch, the keystore path and the release-only signing enforcement in `.github/workflows/check.yml` and `android/app/build.gradle.kts`.",
+      "evidence": [
+        {
+          "resource": "repo://test/unit/app/android_in_app_update_manifest_test.dart#L1-L40",
+          "version": "repo-lines-v1:sha256:85ae24d1edcb6ffd36e261762599b3a55649949670339c53a051ac205ef9f99f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMjgwMmRmMTI1M2FhNjczN2U5Njc5N2JkZWVmNTkwODQwMTU2OWE5MTVhZDNhZTE3NzkwYWRjZWYxZjc5Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/unit/app/android_release_signing_test.dart#L1-L68",
+          "version": "repo-lines-v1:sha256:05d1592ff2002e09a72ba6db681d5ace03e3520dedacb5cb1a8797f87eb50b4b:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmZjU0Nzk3YTZmMzRhMzkzMmZjMTExNjlmN2UyNWYzMTQwOTgwNTkxNDA3OGE0YTJkMTMwYmNhZjM4ZGFhMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a6fc9692895f4887abab2d7714d15255",
+      "statement": "`test/unit/providers/provider_graph_test.dart` resolves every keep-alive repository provider against an in-memory `AppDatabase` so a provider that leaks a DAO or fails construction breaks the suite, and checks that the CSV import use case picks up a `csvFileServiceProvider` override.",
+      "evidence": [
+        {
+          "resource": "repo://test/unit/providers/provider_graph_test.dart#L1-L16",
+          "version": "repo-lines-v1:sha256:45c9681a72e41eabca2d6ca21e46190e57501732692d0b15f27c0ceb6dae0c9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ZmZlZDRjYmU5MDJjYTc3ODFlNGUzNzk3YjRjNjBlY2E3ZGJlOWJlZTA4ODNhN2I1MzdhZDUwZGI1ZDQ1NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjNjNiOThiZDkwYjI0YzY2MzUzMDUyNWI2MGYzYzcyYmU4M2Q3ZjQ1Yjk4OTQ5OTE1MzIyMWJiZDAzMWY5ZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmNDY1MGYzMGNhMzFiYTdkZjM5MzVhNjVhMjA0Njg0NDU0ODcwNDZjMTEwMjNmZjQzNmYxYTkzMTNiMTY0OTYifQ"
+        },
+        {
+          "resource": "repo://test/unit/providers/provider_graph_test.dart#L50-L88",
+          "version": "repo-lines-v1:sha256:92b5c1ca9fd3e3e2febe739139dbd941315b843e40f3a02d3c318218817da7d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNDhhZGY0ODRlNjcyZDIwYTdhMjM5NzIyNjk5OTg0NjdmZTI5ZGIyZmRlYzc0MzJiNTc1ZDFjNzZiNzJmZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzhlMjUwM2I4Y2YzN2EwNmY3ZDZmMGEzYTZiNmZlMzU2OTFmYmNhYjUwYjg3NzVjYWI2ZmFiYzcxYzU5MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5YjdmNjU3YjhjNzQ5MjNiNDYxNmZiNDE3NjkzNjFlYTlmMDAyMjc2M2I1NGQxMTk3ZjY4YWFjY2FjMDY3ZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2NDM0MTUwMTg2NTg4ZWJjNmUwOWNmODRhN2FkYWQ2YzZhYmI0NjIwZmUxNGJmYzAzMTk0NWFhOWFjY2NiNzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_76fc0adf3f704a7f8e9d627fedfd4acc",
+      "statement": "Currency conversion coverage spans the layers: `exchange_rate_service_test.dart` for ticker building and payload parsing, the `*_conversion_test.dart` widget tests on the summary strip, transaction tile and account tile, and `currency_conversion_flow_test.dart` for the repository refresh and rate persistence path (including that the inverse pair is not stored).",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture/testing.md#L38-L38",
+          "version": "repo-lines-v1:sha256:1ba2b080afb7039794acb66270219d3c20febec9badb83a8b2cc6f643c9b5b7e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJhMmIwODBhZmI3MDM5Nzk0YWNiNjYyNzAyMTlkM2MyMGZlYmVjOWJhZGI4M2E4YjJjYzZmNjQzYzliNWI3ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJhMmIwODBhZmI3MDM5Nzk0YWNiNjYyNzAyMTlkM2MyMGZlYmVjOWJhZGI4M2E4YjJjYzZmNjQzYzliNWI3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODI2N2ZlMDAyYmUxMzVjMmNmOWFjMjk5NjllZGU3NmRiNGE0OTRjMjMzNGY3YTAxZjI5NzU2ODUzZWEwNWUwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGRlOTNkOTVjMTMxNDFhNTYzZWIzMTliMmQyMTE4NzdhZTY0YjQzMTZmYzAxYTRkODgyOTM2NmQ4ZWIwNDM5NSJ9"
+        },
+        {
+          "resource": "repo://test/integration/currency_conversion_flow_test.dart#L49-L110",
+          "version": "repo-lines-v1:sha256:c01509c575a60bb89661cf093459dd7aabbfaed4ecff32aee4cd9c99a0fcc514:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiMTljMDRlYmNhODllMjYyMzRkMzg4ZmQ2NWY1NTE3NDlkYzE5Y2E3OTQxZjY2YTdkNTA5NjI5YTc3OTFkMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmZjRmOTk1NGIxNmQwNTdmOTM0NmZmMzc5MjY1MDdiMDRlYmE3M2ZmOWVlY2E2Nzg5YTE4MDRmOTUyOWM2NjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzM2U1NzBhNzQ5OWE1ZjgyMDkxM2YyZDg2NmIxZWU2MGNjYzZmMmJiNTA0MDVkZTYxMjFjNTgxZjkzMjA0YzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlZjI1YTBiMDE1N2NmYzA0Y2U1OTYwMGY1MDVlYzEwODA0NThjZmM1MmM5YzljYTNlOWU1NzhhZGFjMDZiMDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e75adfb10184f4d80729735df0a3644",
+      "statement": "Analysis/Charts coverage is organised by area — page and section, per-card widgets (`test/widget/features/analysis/widgets/`), slice selection and drill-down, account filter, All period and ranges, and the period picker — with the 2× whole-page check in `analysis_page_text_scale_test.dart`, repository-side filter coverage in `transaction_repository_charts_test.dart`, and flows in `chart_display_flow_test.dart`, `analysis_drilldown_test.dart` and `analysis_all_period_flow_test.dart`. Chart tests that need only the projection layer override the chart lookup providers instead of the database.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture/testing.md#L39-L43",
+          "version": "repo-lines-v1:sha256:94f1b5b7c6713e2d5077ad2c264e0727d01ca503e8832998c57a555a2fa30c26:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFiNGY5YmZjOTI4ZGE5MmM2Yjg2NWIwMDQ2NDI2YzgzMTRlM2IyMDM5MWZlNDJkMDMyODU3MTVmODY1Yzk4ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUzZTQ2MmFkNTY2ZDJhYTJmMDkyODIxYzdjNGFmZjM2OGE0YzdmNzhmM2M2N2JlZGM2ZTA3OGMxNWNjZjc4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTlmNzI4ODBjOGM0MDBmNDE5MTA1ZWI1ZGVkZmZlOGE2NDQwOWQzNjA0OWU2Y2ZmZDc4Mzk0ZDkyNGYyZWUxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjRmODdjZTYzZWIxOTQ1NTAwODFmYzBmMjg0Mjk4OTc1MjExOWQ2ZjVhMmI3MTkwNmZlZWYwOTBhM2QxNTA5MiJ9"
+        },
+        {
+          "resource": "repo://test/widget/features/analysis/analysis_page_text_scale_test.dart#L1-L100",
+          "version": "repo-lines-v1:sha256:270787f73234464a7a82e155a167f2ad6afd8b3030cc50bbc53cfd70bfed5178:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2Yjg0ZTlhMjJiYzU0OTc0ZDc1NmE1MDAzNDQ1MWEwNzEzMzNhYWMxOTM3YTQ3MDBmNjZjZDIyZGY0OTRkZWNiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzOTE5ZjgwMmRlMWY5NzUwNzk2Y2Y0YzY1NTU1ZDFiYTU3ZTc1NzkyYTIzZWE5NzRkNDc0YzZiMzczNTdmODJhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzNjk4Yzc0YjgwNjUzYWM4NzZlN2NlNDk2ZDBiN2VmMWVkZGExN2Y1OGQwOTk4MDc2MzNjOTIwMmY2YjQyOGI3In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f721f8f2b0e49b4a6df2a3fee0dc256",
+      "statement": "App-update coverage is complete on the Dart side — release asset parsing, download with SHA-256 verification and reuse of a verified file, install outcomes and clean-up, the provider and controller, the manifest pins, and the browser-fallback versus in-app badge flows — while the Kotlin `PackageInstaller` side has no test harness and is verified by hand on a device.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture/testing.md#L44-L44",
+          "version": "repo-lines-v1:sha256:aed6ba9d5c0077e388929f24419bcf696dc450da163f41f14624d10dde31165b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVkNmJhOWQ1YzAwNzdlMzg4OTI5ZjI0NDE5YmNmNjk2ZGM0NTBkYTE2M2Y0MWYxNDYyNGQxMGRkZTMxMTY1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVkNmJhOWQ1YzAwNzdlMzg4OTI5ZjI0NDE5YmNmNjk2ZGM0NTBkYTE2M2Y0MWYxNDYyNGQxMGRkZTMxMTY1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTE1MGNmZDgxNTViMTI0NGI1YTRmOGI2MTE5ZTcwMTA4YzBhOWQ4ZmU0NWEzM2I2ZDQ1YjM0OTI5ODc3N2VhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc0NmU4ZjllNjkwOTU0ZWE3OTNhNDM5ZjdiZGJlOWQ3MDMzMDI5NzgwZGRlZDE4ZWVhZWFhNWJmN2QwNTFjZiJ9"
+        },
+        {
+          "resource": "repo://test/unit/app/android_in_app_update_manifest_test.dart#L1-L40",
+          "version": "repo-lines-v1:sha256:85ae24d1edcb6ffd36e261762599b3a55649949670339c53a051ac205ef9f99f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMjgwMmRmMTI1M2FhNjczN2U5Njc5N2JkZWVmNTkwODQwMTU2OWE5MTVhZDNhZTE3NzkwYWRjZWYxZjc5Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0154bb0093ee40eeb28fa754bcde288d",
+      "statement": "CSV import coverage runs from the pure parser/matcher/rounding tests through the file service, use case, controller and screen up to `csv_import_flow_test.dart` and `csv_round_trip_flow_test.dart` (a Ledgerly export re-imported into a fresh install with its uuids, into both databases, and back into the source after a row edit). CSV export mirrors it with `transactions_csv_test.dart`, the export use case, controller, screen and `csv_export_flow_test.dart`. Fixtures are the sample CSVs in `test/data/`, and the shared repository write/read paths (`insertImported`, `getImportSignatures`, `getDateBounds`, `getInDateRange`) are covered in `transaction_repository_test.dart`.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture/testing.md#L45-L46",
+          "version": "repo-lines-v1:sha256:ab763e491566fc92dbaa2d3ccb98cf7d904385ea004e5e60e3e9c4d76aea29d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U3YmZhYWVlZjM0NjI0NmQ4YjMzNmIzOGY2YjRiMjY2MWQyMTQxZGE0Nzg2MWIwOTJlOWJhMWMzNDU5MWZkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZThkZTAyNDU4YTgwZWM2ZDI1ZWEzY2ZmOTU2NzIwY2E0NGNjYjlmM2VlNjU5OGVmMDE3YmJmZWE3ZmY4MWYyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQ4YzJiM2IyMjlhZWM5Mjg5YWZiYTVmNGY2YmRjNzc1YjE0N2QwNmRlNWQzYWUwMDY0MTY4ZTg2NTk5MDZjNSJ9"
+        },
+        {
+          "resource": "repo://test/data/import_fortune_city_unterminated_quote.csv",
+          "version": "repo-file-v1:sha256:f508e2b4fbd97e4ebaeef32a359d2aebc2b85c1020e75efca129e621851c8179"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f4ce54624df4f42a82cb8c5437d7513",
+      "statement": "Cloud-backup coverage runs on a file-backed database with mocked auth and Drive services: `backup_repository_test.dart` for the due check, upload-then-prune, clone check, a lost upload response, failure mapping and restore staging/round trip; `database_file_service_test.dart` for the staged swap, rollback, confirmation and every interrupted state; `google_drive_service_test.dart` and `google_auth_service_test.dart` against mocks; `bootstrap_restart_test.dart` for the in-process restart through the real `bootstrapFor` and the rollback of a restore that fails on a cold start and on a restart; plus the preference-key group, `backup_controller_test.dart`, `restore_failed_snack_bar_test.dart`, `backup_screen_test.dart`, `backup_trigger_test.dart` and `cloud_backup_l10n_test.dart`. Google sign-in, Drive and the restart are additionally checked by hand on real devices.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture/testing.md#L47-L47",
+          "version": "repo-lines-v1:sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjRmODdjZTYzZWIxOTQ1NTAwODFmYzBmMjg0Mjk4OTc1MjExOWQ2ZjVhMmI3MTkwNmZlZWYwOTBhM2QxNTA5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDMwNmY4ZTQyODI4ZDVhZTU2NTU2MzVmZTAxYmU4NTE0NWFiOGEyNmU2NTEwZTZlMWI1ZTU0OWNkYmY0NmUyYyJ9"
+        },
+        {
+          "resource": "repo://test/unit/app/bootstrap_restart_test.dart#L85-L115",
+          "version": "repo-lines-v1:sha256:bb9f583a959b74a76abf8ec119b0e330e4612de34d9ea53a936bef63cb9d5ee3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlMTA1MjllMzhiMGZjNDVlMTA0YTZlMzUwMjY4NjIzOTMyNmE5YWRmMWIwMzFkYjZiMTQxODAxMmZlMWQ1OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxZWMyZTRjOTI3YjQ4MWEzNDE0ZDE4NDViY2MwYzFjOWViMjM0NmIwY2MzMjg1MTMwY2JmZDdiZGE2NjYxNmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzNzZjNjM3MzAyZDI2ODg3OWY5OGVmNWRlOGFkYjc5ODk1OTBkODc2ODE1NDdhM2MzOTY5MGU4YmQwNTJkNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlZGZhY2Q3MjFmYzA4OTc3MDMyNWY0ZGM5ZTRkNDAxYjM4ZjcxYTZmNDZjYWQxMDE0MzVkMTYxZWMxNGM1M2MifQ"
+        },
+        {
+          "resource": "repo://test/unit/repositories/backup_repository_test.dart#L152-L160",
+          "version": "repo-lines-v1:sha256:85b16c90d72411ada02c7818e817cd096244be9ce93f00764553f45e720582ff:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2JhNzYzMTU0ODM5MmI0OGQ3ZjNlNTBiYWExNGM0ZTk4YzliOGNiYzgxM2YzOTYwOTgxMDVjN2IyOGY4YTJkOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWEzYzhjYmI0M2FjZTMzNzlkYWVhMzNlMWVjMmU2MjdhZGNlYjUxYTk0ODZkODE5MjlkYzgyMjllNzNhNzgwNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjdjYzhhNDYwODkwNzM2ZWYzMGQ4ZmMwY2UzNzNhYzY0Yzk5ODFjYzI1ZDkwMGQxNTE5OWRkZTc1ODlmYzFmZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjhhNTdlZGEzZDQ5OGY3ZWU5YmE3ZWVmYjFmNTE0ODlmMGZiMDg4MjczYzJhMDVjNzkxNzk0NzJmYjhjZjVhMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_db091096bd694451abc112628b4bfc86",
+      "statement": "Pending-transaction coverage is split between `pending_controller_test.dart` (the fake-async skip window), the Home-side widget tests (`pending_section_test.dart`, `pending_transactions_screen_test.dart`, and the undo/skip-failure cases in `home_screen_test.dart`), the `/settings/pending` route and `PendingSnackBars` host in `test/unit/app/router_test.dart`, and `pending_approval_flow_test.dart` end to end.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture/testing.md#L47-L47",
+          "version": "repo-lines-v1:sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjRmODdjZTYzZWIxOTQ1NTAwODFmYzBmMjg0Mjk4OTc1MjExOWQ2ZjVhMmI3MTkwNmZlZWYwOTBhM2QxNTA5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDMwNmY4ZTQyODI4ZDVhZTU2NTU2MzVmZTAxYmU4NTE0NWFiOGEyNmU2NTEwZTZlMWI1ZTU0OWNkYmY0NmUyYyJ9"
+        },
+        {
+          "resource": "repo://test/unit/controllers/pending_controller_test.dart#L1-L60",
+          "version": "repo-lines-v1:sha256:82170f12b87bf726565a13ba21b6fa8b53dc0bef29e0f38d5632a5b6a9a864ae:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxZDMxMDJhN2YwZDBlMjE2NmQ5YjM2Y2VlMDRlZDBlMjU5OTIzYzlmMTczNGY3ZGM4NTg4ZmQ3NGE4ZjkwN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhYTJmNGQ5M2NmZjdiNjAxMDI3MTA2MjQzNDExNzljOTUxZGE5NmQ5OTliOWQ1N2RlNDA4MjNhZWQ4OGJjMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3ODc2MTcxZmEwNDc0NjU1NjRmYTBkYTQwYmU4NzU2MTlmOWFmNmY3ZTdlNWQwOGQyZDBlOGE2MTFmODAzYzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2840920dd5664330aac7a4247f3bf969",
+      "statement": "Authoring rules that bite in widget tests: never call `pumpAndSettle` while a spinner is on screen (step time with explicit `pump` durations instead); a test ending right after a `CalculatorKeypad` tap first runs `pump(kDoubleTapMinTime)` to drain the 40 ms multi-tap timer; fit-to-width tests load Roboto with a `FontLoader` from `$FLUTTER_ROOT/bin/cache/artifacts/material_fonts/` and put that group last because the font stays loaded; 2× text-scale cases host the widget with `textScaleBuilder(2)` and assert rendered size; and a `MaterialApp` host must pass `AppLocalizations.supportedLocales` or a `zh_TW` test silently renders English.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L202-L211",
+          "version": "repo-lines-v1:sha256:ff0e90e3ba73277c2f0ca444dfc15bc81f4ad9cea392057f5099bdcb013e0d14:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhOWJjNzg5Mzk4NDBhNGMwZjM3NmE5NDAxMTk2YzQxYmRjNmRjOGE1NmE5MWQ3YWZkOTAxNDA2MWI5YWEzYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmYWFmNzZjNzUxMThmNjNmODc3OTE0ZjRjMzNjMmZiZmNlMjE1NWIyMTBkZjU0Yzk4NmY2MWUyZDZhNmZjNmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlODYzNDFjZWI0OGVlZTgyNTY2NzUwM2Q1NWEyMjAwMGYxZGJjYjI1MzgyNzFlOWU0YWUyYjM2NDJkMGFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2OGM3NTNiY2QxZmRiYjY3MzZiMTBhYzc3YmM1MDIyMWY0YTQzZWMzZDY3MjU2YzUxODI5OTI1YTA4YmZlNmIifQ"
+        },
+        {
+          "resource": "repo://test/support/text_scale.dart#L1-L10",
+          "version": "repo-lines-v1:sha256:1d7903a74205bc1fb0a2a364bb2de81bcc735c6e7d8d9552a4be9e66c131dee1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmYzM1ZGU1NGIwYTU4YTMyMTFmZGIxY2FjMmFiZTg2NmRkMzJiMzI3OWZlMmU1ZWYxYzMyODI4NDhkODViZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e7d17a430ac42d3a66c45d1c146d0b2",
+      "statement": "Two further test traps are recorded from past failures: a lazy `ListView` at 2× text scale never builds its lower children (scroll the last child into view before asserting, checking for overflow on both sides), and `tester.getRect` includes the Android stretch overscroll scale after a drag past a scroll end, so geometry must be read after the animation finishes or with `getSize`.",
+      "evidence": [
+        {
+          "resource": "repo://docs/solutions/developer-experience/flutter-widget-test-and-device-verification-gotchas.md#L60-L80",
+          "version": "repo-lines-v1:sha256:5bd5c7a744d7bac368694cdb064eed51d60468e00218db16d074338abd625a23:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5ZjRmZmUwNDcyMjhlYmFmMDYwZTA0MWE3ZTg0MzFkZDUzMWQ1MjUyNTJmZGVkYzkwYWY0ODU3ZjBhMjFhYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhY2JmZmY3YzcxOWQ2ZTVkODc1MDk2ZWY2Y2FjZjk4ZGFhMGExZTgyZTVlNThjZTM5ZDMxYzZiNjQwNTc5NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiNGY0YTA4MjM5M2VhYzEzZWUyYTJiZTk3ZjYxYjQ5ODhiZGJlZTMyYjRiN2ExZWM2Y2Y2MDZlZDJjZDFlYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5ZjhjZDlkMmFmZDVkY2QwYTRjYTYzMGFmY2RhMzI0OTMxZmJiZmYzYWQyZmMzZGQ1Yjk3ZGIyODk4MzgwMGIifQ"
+        },
+        {
+          "resource": "repo://docs/solutions/test-failures/widget-test-getrect-skewed-by-stretch-overscroll-after-drag.md#L1-L40",
+          "version": "repo-lines-v1:sha256:40a24217522bb352483b2f02867822eb3ff7d046ed221c644f536ffe9f8e272c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkMDc0Y2QwYmM0YWY0NDU4MWY4YzVmOWM1ZjJjYmI5MGMwODUwZGU4NjZiNjEyMTZkYmU3MDQyMjBiMzYxOWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2ODFmNWIyZDg0NTk3YTY4NzYzZGIxZjY2Zjc2ZDFjNDY2OGRkNTRkMTBkMTA4ODE3MDUxMTc4ZGVmZjY5OTIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.0",
+    "at": "2026-12-17T07:34:21.773Z"
+  }
+}

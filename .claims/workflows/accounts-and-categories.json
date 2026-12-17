@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f0aaa09a1cf9d74d95b4f16b54fcd28f0b6fd63ba5a97aefe35764f51bb50ef3",
+  "claims": [
+    {
+      "id": "claim_4b7504269bc8494e9e46cd2dcf9e7c1b",
+      "statement": "The account form hydrates from `accountFormSeedDataProvider`: in Add mode it seeds the currency from `user_preferences.default_currency`, in Edit mode it loads the account plus its `AccountType`, and an unknown account id yields a missing sentinel that renders a not-found surface instead of the form.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/accounts/view_models/accounts_providers.dart#L65-L90",
+          "version": "repo-lines-v1:sha256:ab093430d5df1eec53970a4eec5b4e0c1cc6dec9613e24ee8b612bbaeb29a065:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkYjE3ODhiYjE5YTFlZmE5OGNlNTVhNDdmOTg5MDQzMzAyZTdiZWU0N2VhZTFlNWQwMDRiMTU5MzFiMTk3ZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5NGI5YTk2MTgyNjI4ZTRhNmNhZmRlZjc5Mjk5OTRiNzIyODM4N2JiMjAwYTE3ZDE4YWRlZjhlYzg2YWRmMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjNTRjMzZjOTc4ZjJjNWExMzk2YmU5YTEyZDVlNmI4ZDM4MGNmZDVjZTBhODMxNmI1NTYxMTQxZjRmOThhM2MifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/accounts/views/account_form_screen.dart#L70-L100",
+          "version": "repo-lines-v1:sha256:40973caa53c3a6b974243937361c50c09bb38e9b0c67acd91e5d6c9d0afda9a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyNWJkYWIxOTg3MjY3MGRlZDZiZjRjM2FmZWVhYTM3ODFiOGIyMzM1ZGM3YTdmMzI2MWU5ZGJhM2U4OGNhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzNDJmNjY1Y2YzYTUwNjNiZTBjNzYyZGQxYWI0ODE5MGJiNTliMTMwN2ZiMDc1NmIwM2Y2ZjhlZTY4YzYwNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlY2Y3MjRiNzlmMGJmMDE3MjU0N2U4NmMxNDMyNWRhNzgwYWIyNWIzZWJkZGU4ZjEyYmU2OWZkZjIzMjViNzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fdfb4fa1fec14b318550fbcc596ede98",
+      "statement": "`AccountRepository.save` pre-checks the currency and account-type foreign keys (throwing `CurrencyNotFoundException` / `AccountTypeNotFoundException` before Drift can surface an opaque SQLite error) and throws `AccountCurrencyLockedException` when an update changes the currency of an account that `isReferenced` reports as used.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/account_repository.dart#L164-L192",
+          "version": "repo-lines-v1:sha256:3650cf8599554dbb64521fb40d72f585a8a25a3bc66c228e511fae898d5a941f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlMGVlNWYyZWRkZThiZTRmNjg3NGU0MDdhMGFkMTg1ZjM5YjJlNjQ3MTQ2M2M4NDhiMmIxOTQzNmVlNGY5OTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkNzBmYjRhMjI0NzJhMGZiMTU4YzdlOGMzZDI0ZTEzMjJiMmZkMmVmYjM0NGU1ZTQwYTkwNjdkYzFhODRhYzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5MDJlODI5OThlZmU1NGMyMGVlZjQ5OGMwNGJmZWE2NjhmNTJlNDQ4ODc2YzE3YzY2NTE0YjdlZTFjOGQ2NDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_19903a34498c497383b423d9dd11f69b",
+      "statement": "`AccountFormActions.save` never throws: it maps `AccountCurrencyLockedException` to the form's `currencyLocked` outcome, and when the saved currency differs from the default currency it queues a debounced (30-second) exchange-rate prefetch so a burst of saves collapses into one round of `fetchRate` calls.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/accounts/view_models/accounts_providers.dart#L92-L145",
+          "version": "repo-lines-v1:sha256:a97ae96fd581e8a1add8547c43d547df656497da01798cc3a4130e8e18d34f30:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4N2ZhYjJkYzViYzMxOGI5ZGNjZTU1ODI5YmQ0YTljZmNjNTkwNDZjOTQ5YmNmM2MzNzc0ZjNjZmVjYzA2ZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3ZTY2NWQ1MDAwYzJhODRlMDlhYmM4Y2NiNjY4ZDA3ZTBlY2MxNzgwYjliMzU0NzVlZjVmMWUxZDExMDY4MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkOGI5MDAyYjg4OGM2OGM3Zjk0NzE5ZWU1Njc2NjRmYWRmNWE1ZDQ2OWQ1N2M3NDZjMTVlYjk1MDliYzY2M2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_12ff44fe69ee47dc9b26a08f26c36e87",
+      "statement": "An account's currency seeds the transaction form's display currency but never binds the transactions recorded against the account: `TransactionFormData.displayCurrency` is initialised from the account and re-seeded on account change unless the user has touched the currency, while transactions store their own currency and `watchBalanceByCurrency` groups by transaction currency, merging `opening_balance_minor_units` into the account's own currency group.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/account_repository.dart#L232-L285",
+          "version": "repo-lines-v1:sha256:9b4d905a2fc9a6d1fa1ae600cb00d435de35ca33749188c8ea168087984d7b9e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZTlkNDYwMTRhMTFkYWRlMWY0YWUxNWY5NTQ2NzI2ZTY0MzgyNmFlZDI0M2Y5MjMxYjMwOGJjOTNiYTJjOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjMDUwMzU0M2VkNzZiODM2MGFhMzkwYzY5OWNlYWQ2YmNiYTllZmEwZGE3ZDNkYWVkNWI0ZDhkZmNmY2JkZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4ODgxOTVlODFjZjIwOTMzNmUyMDNkZWU0ZDRiYzUxYTU2YjBmMWM1MzQ5ZWMyNjRmNDgyZTRmYjU3YmQ2YmEifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_controller.dart#L120-L140",
+          "version": "repo-lines-v1:sha256:553184aa350e3412b6048fed81eb4382236b96d7c1e6a60cebc7fee966e61d6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyZGE1YjVlMzYyYjIwMjFhYTBkOGE4ZjU3Mzk2YmQ1NDA0MjEyYzZhMjQ3ODU0YmIzZmRmNTM3YTY3MjA2MDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNjM4NjI3ODhhMjQyYjY3NmZiMmEwNmM3ZWE5MjYwNzEzNmI0Njk4ZGZkMTI0ZmZlNmExMTY5OTZmN2Q5YmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiNTI2ZGU2ZGQyN2EwMDE4MzZiYzZiYzNmYmY0OTBkZmM0ODdmNTNmYWQ5ZDE0Nzc3ZDZlMDY2OWVmZmFjMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjMDhjYjdiODU0OTI2NGYxNWIyNGMyM2EzOTJiOTQ2YjM0ODM1ZTMyMDg1NGUwYWM1YTA1MzNjNTZjOWMzNmQifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_controller.dart#L393-L432",
+          "version": "repo-lines-v1:sha256:650ced8f0244e591780d09c2f544474f6d239c1600821199aa71bddeaa2c2cbf:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0YmQ2YjRiMzk4NmE0Y2U1YjJlYWFjOGI3MjIyMTRmZDBmYjliMWNkY2I1NDg5OTExNDdkMTQ3YTdlMGY1ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkNzgyYjJhZGZkOTAxNThlNGNjZDAxM2YzMGI4YzdhYTUxMzUyZWUwZjllNTBiZmU4NzM0MzQ1ZDBjNzc2YWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5YmIwNWI0ZGEzZjZiOTYyMjY2YTlhYzVkNzQzZTY1MWRiZGRiOGJiMGM4ODMyN2RlMjNlNWJkY2M2YjkyNDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_914e0e197cc148c08ba4837d87c48c5b",
+      "statement": "`showManageAccountsSheet` is deliberately non-dismissible (`isDismissible: false` and `enableDrag: false` on the bottom sheet, `barrierDismissible: false` plus `useRootNavigator: false` on the wide dialog) and offers only an explicit close button, because the surface must stay mounted beneath the create/edit form routes pushed on the root navigator so the form's pop returns to it.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/settings/views/manage_accounts_sheet.dart#L28-L56",
+          "version": "repo-lines-v1:sha256:b69b0ffa0b54c37c00fbef11c6a2d95bb1d2e284e33e8b8ffcf8b7b6c4854f89:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxMjAyZjBlOTM5MmY1YThiNDAxZTQwYzQxNDgxYTk1NDcwMDA1ZjQ5ZGI1ZTNkZmQ5MTc5YzFjMzhhZDhkZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkODllMTY0M2U5MTJhOGUwNWZmZGFhNTIwZGIwNzk4MzYyMTVkNzZlOTU3MWY4NmE0NjQxOTc3MTljZTk1OWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyYzBkMDkzMzNmMzczOGVlZWFkM2Y1MjFhYjNmNGJlZmE4MTU4YWNlYjAyMTM1ZGFlNmM2NzljZGUxMjgyZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmZjQ0NzU5ZWRmZTNmMzhlZWY3Y2JhZjQ2YzJhMWVlMDIxNTIwM2QzYWE4ODVjZGE1OTU4MzFmYzcyN2EzZDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a3f3e649fb34b3e8694c3b8bd7acee2",
+      "statement": "The manage-accounts surface keeps a fixed three-zone layout (title row, `Flexible` state switcher, always-visible create CTA) so the title and create action survive loading, error and empty states; Retry invalidates the accounts controller provider and the create CTA pushes `/settings/manage-accounts/new` without awaiting or consuming the returned id.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/accounts/views/manage_accounts_body.dart#L24-L85",
+          "version": "repo-lines-v1:sha256:7332b3277f4f27e3f9e2270e8c56a68c5267a0de48d3e8b67b0baca7225a5727:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MGRiMTNkYjRlMDU3OTc3ZjRjMmJmZDk5ZTNiMGMyZTA4OGQ5MDcxNGUwMWEzZmNlNTU1ZDg0YWFlMWZkZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxODk3ZWI1MjJhMjU1YmEwMGUwZjdkMWY2YTgxZGFkMWY5YTk3MzFlNDQyZjYzZTNhMjVjOTdmOGJkNDNlMWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzZjhjZDA0Mjc3OGFhN2U5MGY1ODY5NWVlNDVmYTE0MGJiNjZhNzEzNjc4OTk4MWM3MmRiMjVkNTI4YmM0YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhYzYyN2UwYWYwNjMzZjViYWVmMzU1NWJhZjViZmMwMDFmYjhjODk3OGM3M2JhZGUxZjRiMGM1ZDMyNjU4NDMifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/views/manage_accounts_sheet.dart#L58-L125",
+          "version": "repo-lines-v1:sha256:bd5c181846854f2465fd430c2e800554e3ea82da9f4390bf5357233831d573db:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0YjQzMGYxMThkYWM1M2JkOTZjZjUyZDFmYmIxMTU5NzJhMjcwZjQxN2FiNWM2YWU4NGU0NDVhNmQ5NGNlZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5YmQxNzQ0ZjQwMmVjNWM4NGQ1ZWQzNWYxZTQwZThlMTA2ZDNjYzJlNTgxOGVjYzBiMzQyNDQwYjhhYjdjNjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0NmYzYTBiNWFhYmQwYjNjZjA1NGI2MWQ4MTRjNjY4M2Y2NWYwNWJkMDA3ODk2ZTNkZTdlZmRiMjc4YTRhNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjNzMzYzc5YzM1YjI1YTEwNWRiZGYyYmFmMzExY2EwODFkMjgyOGEyMDZkMGY3NmQyMjA5NDcyZmNhZDQ4YTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d43e87c92a9742c8918c7073b420476e",
+      "statement": "`AccountsController` composes the account list, default-account id and per-account balance and reference streams (re-subscribing as the account set changes, and emitting only once every row has both a balance and a reference emission) and derives each row's affordance from that same state: only an unreferenced account with a zero opening balance is offered for delete, a single remaining active account is `archiveBlocked`, and everything else archives.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/accounts/view_models/accounts_controller.dart#L150-L325",
+          "version": "repo-lines-v1:sha256:4d7cc5f6ac39beb9e3647e8ae53c6cc54a141913903c6cade3e10c330c0edb37:eyJzZWxlY3RlZExpbmVDb3VudCI6MTc2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4MmM1MmVlYzBhNWQzZjI1ZDYxNmM3M2E2NWQ4NmZkNWY1ZDE3N2RkODY0OTFkMGUxOGNiNWUyMWFjNjU5OTMyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmZDQxMTRiZTRlZDJlYmIxY2E1M2FmNGJlOTE1NjY5NjhkNjk3YjE5MjA4Y2RhZjE0NTNjYWFjMDlkNjcyYThiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiMTJlMWI2YWQ0Y2Y3YjA1OWFjZmUxZmU0YzRmN2Q5ZWRiMDk0MDRiZTBiZmY2ZDM1ZmM3NGNkNGQ5NTQ4ZGNjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyNjk1YTE1NTIyOTk5Y2ZiNzdlYTgyODQwMTQxYTU1ZDhkYjE0ZmZlMjMxOGE5M2MyYTQ2NmNiZThkMGJkOWVkIn0"
+        },
+        {
+          "resource": "repo://lib/ui/features/accounts/view_models/accounts_state.dart#L18-L35",
+          "version": "repo-lines-v1:sha256:4dce30d2a4dbc7a8b8d81ad04c6a374fa345cd076d10b6143257f3d744957e41:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2MDVhMGExYmM5MWYxNjRkZWZiZTc1MTNmYTIwMTJhODIxZDIzNjJkNjc4NjA3YTAwM2IzZWJiYWVhNDQ2NTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2M2Q4MjhmNzg3YWJjODAwZDU1NTVmMzI2YmEwMGMxOTQ5NTBmZDhlZWM4YWQ3NzY1M2EyNjg4NTMwODU3NGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2Nzk0ZGUyOGU1OGEyNjRkYWJkNWIzZTA0ODBlOTEzNTU0MTdjZTMxMTBlODQ3N2RkY2I3YTNmMTk5ZDJmZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiZDM1MGE0YjBhNzEzMjRiMjUxMmMzYmI4MDFjNDA4Nzc4ZDE5ZGUxZGI4YWY4MTFlZDI4M2E4M2MxMmYzNjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b213f8ef463c4db0be83f0116cfce954",
+      "statement": "Preference-dependent guards run in the controller before any write: archiving or deleting the current default account is refused with a blocking dialog, archiving the last active account is refused outright, and the repository's `AccountHasRecurringRuleException` and `AccountInUseException` map to their own outcomes instead of propagating.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/accounts/view_models/accounts_controller.dart#L78-L140",
+          "version": "repo-lines-v1:sha256:ed3d7634673a93b06cc0c0281dec76270d2e9b30d2db6b37c3c33f3c870322ab:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5ZjM3OTc3OWQ3YTQyMmVjNTI3MzAwZTQ2ZDFhZjE3MTA3NTgzYjNhNDlhOWI4Mjk2YWRkZjUyMzliNGI3MWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxYjUxYTE2NDhjMzY0NzI3M2UzNzFkZGRiYzY2MDY0MTc0YzIxYzNhNDMzNThjYWEwNjI0NWY2MDc1NjliOTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1OWRhMGYzMzM1MTc2ZmNjM2Y0ZTBmNjU0MmJiNzg5NzIwZTQ5YTQ5Yjk5NjI1ZDNlZjNkMzQ2NzZlYTRmZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1Yzc2NWZlNmM0ZmIxN2FmYzBiY2FhMzNhMDRlN2UwNzVlOGI5ODQxZDUzZTBkOGE4MTYxMWQ1NDQzZGI3NDYifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/accounts/views/manage_accounts_body.dart#L140-L240",
+          "version": "repo-lines-v1:sha256:ba3be11b8c3318031aadd3624428b7b77270929f0ee3d94d2ea4551699bea339:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3OWJkMTc0NGY0MDJlYzVjODRkNWVkMzVmMWU0MGU4ZTEwNmQzY2MyZTU4MThlY2MwYjM0MjQ0MGI4YWI3YzY4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmZmVkNzMyMjcwMzAwYWIwY2QxYTc5N2U4MDFlNmIyOGM3M2ZiN2Y3OTcyMmJlODJkZTAwMGE5ZWZmODUxYzUwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxNDNjNzc4NjdiMWYzZDkwMjhlYzVmNTMxY2UxYmUyMGFiNzY5NDc3YmQxMzBjNGMwMWZlMTg1NmE5M2QzOTcxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyYjkzOGYzODNlOWI1YjBkZTBkZWE1NzRmMDUxZDQ2NWQwMTUxZjE4NDE0ZjJjZTg0ZDAwZmMxMWYyZmQ1MjkxIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_86c478f4655144b4ab42b422795c1053",
+      "statement": "Destructive actions are guarded by typed exceptions that route the user to archiving: `AccountInUseException`, `CategoryInUseException` and `AccountTypeInUseException` block hard delete when a transaction, active recurring rule or shopping-list draft references the row (and, for account types, when the row is seeded), while `AccountHasRecurringRuleException` and `CategoryHasRecurringRuleException` block archiving while an active recurring rule points at the row because future occurrences would be generated against a hidden row.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/account_repository.dart#L194-L213",
+          "version": "repo-lines-v1:sha256:063860e333f3229a67067ad11cf42c5ab727f608291004038b338da046a37158:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNDVkNTcwMzMxZjYxOWU0Yjc0MjY0ZjVjZWYxNzAzYTE2ZTcyNmU4Y2JjOWM2YWY2NWYyNzgxZDI3MTgyNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4NWY4MjEzYTI4YWE2MmJmNzUxOTVmYzRiYjUyZDhmZDkxY2RhMjhkNjk0NTQ5Yzc5Y2YzMDFiOGE2MjRmZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwMTdhYTllOWNkOGNlN2U5ZmM2NDk5NzkyZjU0OGIzNzAxZjQwODMzYjU0MmQ2YWY5MzE4ZDYyZWM3ODhkZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0MTliOTAxNDg0MGI0M2ZjNjUzMjU3NjMyYmM5YWE0Mjg5MGM2ZTQ0ZWQxNWU0MmM1Yzg5NDM1N2VhNGYzNjgifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/account_type_repository.dart#L226-L250",
+          "version": "repo-lines-v1:sha256:683a0ee12ee4aee2f3d085b7f2563e14585a3d38753db10bd5bd944e5d477bdd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNDVkNTcwMzMxZjYxOWU0Yjc0MjY0ZjVjZWYxNzAzYTE2ZTcyNmU4Y2JjOWM2YWY2NWYyNzgxZDI3MTgyNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwMTdhYTllOWNkOGNlN2U5ZmM2NDk5NzkyZjU0OGIzNzAxZjQwODMzYjU0MmQ2YWY5MzE4ZDYyZWM3ODhkZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjOTA2YmM5ZDY1ZjI5YmZkZTA5MGE3ZGVkMDA1NWZkMWZjN2QxMTI5MWViNTQ5YTBhYmZmMzkzNjQ1ZTE5NGEifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/category_repository.dart#L275-L305",
+          "version": "repo-lines-v1:sha256:3f45aba4884efc4d46829ff1572b5d477af3959943b6bac10f8d55cb6871da80:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZWY2MWZjZmJiYzljNWViNGI0NDc1ZjZhODQyZTA1YjY4NmFiMmE1YThkY2UwMWI4ODE0NmJkMzcwZmU4ZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZjY5MDA3YTdlNzVjY2RiMmMxOWVmYTlkOTVjNDNiZjc4N2YzM2EyYjljODI2NWM0YTVjZTY0MmZlNmRiZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwMTdhYTllOWNkOGNlN2U5ZmM2NDk5NzkyZjU0OGIzNzAxZjQwODMzYjU0MmQ2YWY5MzE4ZDYyZWM3ODhkZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiMzc5Mjk0ZGM0Yzk2NTRiYTdjMjFlODllZTQ5NGQ4NGYyNTkzMWYzMjBlNWFmZjI5ZDlmZjcwODBlMGI3Y2EifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/repository_exceptions.dart#L76-L110",
+          "version": "repo-lines-v1:sha256:6ed9b30ccffe7540cfa6f8f28108acad766afd38b6a8e06eb9a6a932e359874b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzZWI4YzI3ZGIyNmExZDY3NGY0ZjEzY2RmMWNmMGI4ZThjMjRkNzJmMjY4MzU3N2Y1NTNiZjgxZTI1NTk3ZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYjhmMmNkMWVmMWYzZTAwMGM3MWFlNzJmMDRhMDE3YTY0NDU1YTE1Y2I4NDA0YTk1NGU2OTNiZmVjNDI3NzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_185f3c63ef99461f9ebb1ebc26da2f37",
+      "statement": "`isReferenced` and `watchIsReferenced` count transactions and active recurring rules but deliberately exclude shopping-list drafts, while `delete` does check drafts, so a row can show a delete affordance and still be refused; controllers therefore map the resulting in-use exception to a dedicated outcome instead of treating it as a generic failure.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/account_repository.dart#L203-L225",
+          "version": "repo-lines-v1:sha256:2ef1c2c4e394dc6cd5a544ac45fd1d24ca0de8eef2b312d2ea5077c247e86bd0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhNDRkN2RhMDcyM2I5Y2Q0MjFhNDFiMzg0NThiZGY5NjQxYzhhY2I5MjhkM2UxMjFlN2ZjOTI3MTY5ZmEyYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MDJiODEwNjJjMmEwYmYwNGYzZGI1YTNhODljYTk5N2MwMTY2N2MyNjRjNjcxOTkyM2Y3Y2NiZGZhOTY2OGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwMTdhYTllOWNkOGNlN2U5ZmM2NDk5NzkyZjU0OGIzNzAxZjQwODMzYjU0MmQ2YWY5MzE4ZDYyZWM3ODhkZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0ZTU4NGU2NTUwYzU3ZDBiODgyN2U4YmM0MDljYjU0NzU0MmJlNzg5MzIxOWNkNjI2MmE3ZDVjNTgwMTc1ZTAifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/category_repository.dart#L290-L330",
+          "version": "repo-lines-v1:sha256:c966a89c0f90f7ced81ad479304781611e1643157f865c94f8803829fd2927e4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2NmY1ZjI2M2Y5NTAyOWM2MTg1NTU1OTYyYzljMTUzZTY1ZWNlNzczNzk3NTYxY2Y0NzRmZDYxZmQ1MzIxNzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxOTk0NDQzMTBmYmZhNDljZGExODdhNWI1NmNhODk3YWRiNDQ1ODA3MWQ1MzI0MjQ2MWU5YWFjZDFmMzczMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmY2RkZGUzMjQwYWRmZjE2YjNjOGE2MTM0YzgwMDVmOWMxYjNkOTVhMjg5YTExNDc2YjlkNjA2ZWNmMGZhMzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f941df131c9e4b008bee599f9f69bb5e",
+      "statement": "Seeded categories are identified by a unique nullable `l10n_key` with an optional `custom_name` override: `rename` writes only `custom_name` (trimming it and normalising blank input to null so the localised default returns), and `save` refuses any change to the stored `l10n_key`, leaving `upsertSeeded` as the only path that may write it.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/database/tables/categories_table.dart",
+          "version": "repo-file-v1:sha256:2a3aa8e0c9e3a5c3f99a84a93e602342e06ab8fe14c5d0740baf67241bdd5eec"
+        },
+        {
+          "resource": "repo://lib/data/repositories/category_repository.dart#L225-L256",
+          "version": "repo-lines-v1:sha256:9fe2847c66c3b408055605c27312aeb388c78d576abe022dc7afd1acbab330a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3ZmIyYjA2NTYyODhmYWJhYTA5OWRhNTYxZDgyNTliMjZlMjZmOTk0OTcxNjVlYmVmZWM4NWRhYjRkZjc3NGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZTlkNDYwMTRhMTFkYWRlMWY0YWUxNWY5NTQ2NzI2ZTY0MzgyNmFlZDI0M2Y5MjMxYjMwOGJjOTNiYTJjOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwMTdhYTllOWNkOGNlN2U5ZmM2NDk5NzkyZjU0OGIzNzAxZjQwODMzYjU0MmQ2YWY5MzE4ZDYyZWM3ODhkZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyMzAzNjAxMTgzMTY5NmNmMTVmMGM1YmNkYjY3MThmM2Y2MTY3YzdjMmFiMjM3MWUxOTI4NTBlYWYyNjBiYjMifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/category_repository.dart#L257-L275",
+          "version": "repo-lines-v1:sha256:7d45f4e99902f051eef91b803d2520d9299d52c3c1cfb3435390360fc63f7ae1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3MjMzODMxOGRlZmMzMjUxNGNhOTIxMmZhMjMxM2MxM2Q3MjQwOGFhOGU3NDc3OThjOTcwY2E3ZWVjMzU4MjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZWY2MWZjZmJiYzljNWViNGI0NDc1ZjZhODQyZTA1YjY4NmFiMmE1YThkY2UwMWI4ODE0NmJkMzcwZmU4ZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwMTdhYTllOWNkOGNlN2U5ZmM2NDk5NzkyZjU0OGIzNzAxZjQwODMzYjU0MmQ2YWY5MzE4ZDYyZWM3ODhkZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkNjBlODQ3ZGI5NGZmZjJhMjUwYjk4NzI3OWM5OGU3ZTdjMTc2N2I4YTYxMWM2ZmY1M2MxYTg1NmM0ZmIyNTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ca8c16033cb4bf8b3ba2f111527c3cf",
+      "statement": "A category's `type` freezes on first use: `save` and `upsertSeeded` throw `CategoryTypeLockedException` and leave the row untouched when the incoming type differs from the stored one and at least one transaction or shopping-list draft references the row, while a category with no references can still be flipped.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/category_repository.dart#L168-L215",
+          "version": "repo-lines-v1:sha256:eba15821d920c9ae6b1c861ff88ed7e4eda8591a708dae05695f4b1d2090f31b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NzVjZTg2OTJkNzIwZTBlMTQ1NGIwNmNlNmE0ZjMzYmJjMzY0ZDc4YThiM2ZiZTVkNzRhYTIwMmEzODY2ODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyODZkZTE0ZTZlOGRkOGQ5ZGQzNDgwZWNlNTg3NWMwYTI2MWNlMGRjODIwODViZGFkNDNjM2JjZTQ1YzQ4YWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5OWRkZTA1ODJlNjU1YmM4YzgzNjBlMjA2NWYyNzIwODc1OTlkNTE1MTkyMzI0MGIzMTFhZWY1NTdhN2M4NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhOTNiZjM2NmZiNmMwNzVjMTE2ODRjNWI1YTBlMWM3MjM4ODg3NzhkOGJlMTU3MzI5ZmUyMWE4MjE5YTkxYzYifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/category_repository.dart#L225-L256",
+          "version": "repo-lines-v1:sha256:9fe2847c66c3b408055605c27312aeb388c78d576abe022dc7afd1acbab330a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3ZmIyYjA2NTYyODhmYWJhYTA5OWRhNTYxZDgyNTliMjZlMjZmOTk0OTcxNjVlYmVmZWM4NWRhYjRkZjc3NGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZTlkNDYwMTRhMTFkYWRlMWY0YWUxNWY5NTQ2NzI2ZTY0MzgyNmFlZDI0M2Y5MjMxYjMwOGJjOTNiYTJjOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwMTdhYTllOWNkOGNlN2U5ZmM2NDk5NzkyZjU0OGIzNzAxZjQwODMzYjU0MmQ2YWY5MzE4ZDYyZWM3ODhkZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyMzAzNjAxMTgzMTY5NmNmMTVmMGM1YmNkYjY3MThmM2Y2MTY3YzdjMmFiMjM3MWUxOTI4NTBlYWYyNjBiYjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c545423fceb4a42a6881aed489d699c",
+      "statement": "The category form sheet disables the type segmented control in Edit mode with `categoriesFormTypeLockedHint` beneath it, keeps Save disabled until an icon is chosen and the name is non-blank (seeded rows may stay blank), defaults colour to palette index 0, and on edit issues at most a rename then an icon/colour write, stopping at the first failure with an inline banner while the sheet stays open for retry.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/categories/view_models/categories_controller.dart#L106-L125",
+          "version": "repo-lines-v1:sha256:840354743d9dc643d13b2cd24c336acd42a2f4554c169ad0e7787b92f75205d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMmExOGQ4ODM0ZTlhNDUyZGY5MTQwNjIwM2M5NTYwYWU2YjQ5N2ZlM2ZjZDMyMzgwMmNiNjZlMGZmMWU1YzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZGY4N2E0NzMxNmM3MDhjNTUwMjA5OGU5YWY2YzQ0NTM0ZWI4MGJlYWRjZjYwNjMwMjhlZmNhODU5MzdhYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhZTNmZTIzOTY5ZTczMDc3YjQ5N2RiYTg2Y2E0ZWYyY2I1NTM2YmMzNWUzMTkyOGIyMTA4ZWRiZTA1NTNlOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyYThkZGQzZWE0MDBiZDZmYzQ0MTA0OGE3MGFjZWQ1ZjAzZGMzYTU3ODVmYzE3Yzg4NzgyYjE4ZWY3NGRjMGMifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/categories/views/category_form_sheet.dart",
+          "version": "repo-file-v1:sha256:b0717f4cae4da62747b8a036e026aecad168d6afa54bc99ffbba6e08fa50ad30"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e529679a9ad48d6bd1095ed24ad0ae5",
+      "statement": "Category row affordance is computed in `CategoriesController`: a row with a non-null `l10n_key` always shows archive even when nothing references it, a referenced custom row shows archive, and an unreferenced custom row shows delete; the controller also splits rows by type and sorts each lot by `sortOrder` (nulls last) then display name.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/categories/view_models/categories_controller.dart#L195-L242",
+          "version": "repo-lines-v1:sha256:33382a708b716160fc64429d3bf5fc447f6de477146920b3be10d163815b5200:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiZGQ1MzQxYzFhYWY1N2FiZmE4MDJlZjBmZjRmMzk2Y2U4OTNjN2Y3MzdmZjk3MWQ4OGVkMzdkNzZkZTJmMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/categories/view_models/categories_state.dart#L20-L30",
+          "version": "repo-lines-v1:sha256:69dc9552f299966ddc9535b9be6de9c4badab35ec9b33fe089adf220dbbee630:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5MDJlYmVlODliYTA4MTVlNTFlMWU0YmY5YWYzMmQyMTYzNjViOWMyYWQxNjJjYTZkNDJlMWQ3ZTZhNmU5YjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjODhmYTBhNzM0MjFiNGJlNGExYjMxMTVlMDg1ODA0MDUwZjEwZWQyMmFhODFjNTg4MmUwZTNjZjM2NjRkOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5N2NjMzgyNjc0NDY4ZmU5ZWNhMmI1MmExMWZmOGZjYzljZDA4NDgwYWRiYjI5YmQ3NTk0MTIzODIyNDZjYWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_202c288b7eae40ff8577b6a5a0afd29f",
+      "statement": "`CategoryRepository.reorder` writes each row's `sort_order` as its index in the supplied id list inside a single Drift transaction, so a failed write leaves the previous order intact and an id with no matching row is skipped.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/category_repository.dart#L305-L322",
+          "version": "repo-lines-v1:sha256:9e55cfe84628c23e384340bee8c8b96c82ea64ee29658584cb4502292ec7f569:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZjY5MDA3YTdlNzVjY2RiMmMxOWVmYTlkOTVjNDNiZjc4N2YzM2EyYjljODI2NWM0YTVjZTY0MmZlNmRiZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZTlkNDYwMTRhMTFkYWRlMWY0YWUxNWY5NTQ2NzI2ZTY0MzgyNmFlZDI0M2Y5MjMxYjMwOGJjOTNiYTJjOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhNzcxYWY1OGUxZDZjMTg0ZDgxN2JmZDlhNmE2MmI5ZTdmOWRlZjU3MzM5YjUzMDZlZTBkOGIyNDlmMTY3YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzOGFhOTQzOWVlM2U0MWJhOGIyN2E3NjJiMjc0MTllYzE1NmM2OTJiNDg2MzVjZmIyNzEwMTE4Yzc5MDc0NDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4929e6c8ec474958b38e74604c0fac85",
+      "statement": "Account-type rows use `l10n_key` as seed identity: `upsertSeeded` keys on it and preserves the user-owned `custom_name` and `is_archived` on update, `save` re-reads the stored row and keeps the stored key on update, `updateCustomName` writes only `custom_name`, `archive` does not cascade to accounts of that type, and `delete` refuses seeded rows and rows referenced by any account.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/account_type_repository.dart#L150-L250",
+          "version": "repo-lines-v1:sha256:10ea3bf36c24301a81c596187778c792f8af63d580853721cc9b3a940246a215:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzMDI1ZjkyN2IxYzQyMjE5NTEzZThmYjY0N2VmNmE3ZGU1ZTliNmIyZmQ3NzJiYWUzOTc4ZGE4OWVkZWU1YTdlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhYzkwNmJjOWQ2NWYyOWJmZGUwOTBhN2RlZDAwNTVmZDFmYzdkMTEyOTFlYjU0OWEwYWJmZjM5MzY0NWUxOTRhIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_46c9535a2dde46568157dc6c9cfaf93d",
+      "statement": "`showCategoryPicker` takes an optional `type`: a caller can push one type in, and when it is null the sheet watches the `categoriesByTypeProvider` family for both expense and income, renders expense first and income below each under its own section title, and omits a section together with its title when that type is empty; the sheet carries no title of its own and always excludes archived categories.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/categories/views/category_picker.dart#L38-L118",
+          "version": "repo-lines-v1:sha256:ad9cf53c9bae7f48d277980bb488b21876c4567460a98d8ae25fd3dba616e2f5:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwYzM0NzI4ODIxZDU2MDZkNTRiN2UxYTk3MDVmMWU5ZmJkOTBkODYzNTU4ZjYxOWZmNDhjZjEzZDU0Y2MzYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3ZTkzYTBkNmMzNzE1NGM2OGExMjJiYjkyM2I1NGY2NmVlNWNiODM0NDliOWViNGIyZDQxMjg4MGJiY2NjMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiYjg4M2E0OGY2YTdmNDdiZGRiYWFmZTVkOTE3OTM0ZmM4ZjYyNmFjZmY1YmExMmVjZmJiNGYxNDQ3MmFlMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkYjNlN2NkMGMzYTYyMzA0NzY2ODE2MWQxMDRlOTlkODYyMDljYTNlNzc1NGEyNWIxMTlhNDkwNzg3ODA0MjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d233bf40d2864f1d86a056fcb2211475",
+      "statement": "The category picker is view-only with no inline create path: its empty-state CTA pops `null`, so the transaction form decides before opening the picker whether any category exists and routes to `/settings/categories` instead, and `categoriesByTypeProvider` is deliberately not `keepAlive` so the subscription is released when the sheet closes.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/categories/view_models/categories_controller.dart#L27-L32",
+          "version": "repo-lines-v1:sha256:ccbf60c6a900392d5c9a5553ce24679e71597980015456b67cd6e984a192220d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWNkMGUxZjA4M2FmMjQyM2U2Y2M5YjY4ZjczNGQ1ZjVkZDRiYmJiNzEwNDU2ZjI1YjYzMmU1ODdhYmNhNTc3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzExNDI1Y2YyMjU0MTJiNzNiMTQ1NWVmNjZkYWFlOWUxNmY5ZmFlZWRjNDIyZmEwZDdlYzZjOWQ2MDFjODE0NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTc2Mjg0ZjBjMmIyOTg1ZmE5MDU0NjVhNDlhMzQzYTY4MWMzNWIxNDU0MDdlMDM0Mjk4YzMwYzYwNDRiMmM0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWYxN2I0ZjU2YzdiOGVkODYyNTUyZmE0YjQ5N2Y1N2RmMDIwNTVlYmNmODQxZDQ5YzFkMWI3Zjg0ZmMwYTc0ZSJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/categories/views/category_picker.dart#L145-L165",
+          "version": "repo-lines-v1:sha256:9610965b2758d101b632bc51855fc7a0c8995f5588a17d2583d0921f83c65324:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzYjA1OTc4OTYyMWM0YjJhYTk2NTk3ZGJkNTQ0MWY1MjEwNmU0OWY1YmZiN2FiZjVlNzdjODlhNDQ0M2VjMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkNzM1ZjUwNDI0NjQ0YTVmMTNiOWMyMDc4MTMwZDBkOTFlOGM5MzNhYjhiNmI5ZWEyYTA4NGQyY2VjNmUwMWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmY2ViNWNiZjlhNTk1YWNlNmEwYjdhNWU0YWRhMDYxZjQzMjI3Njc1NzRhNGIwYzZiNzYwZGIyZjkxNzNhZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzNDhlNGM1MzM4YjVjYzUzYzFjNTYxZGI1ZGJiYzhkMmRjOTJkOGExYTlkMmVlYjZmZjY3ZDM0MTliZTg0YjAifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_controller.dart#L735-L775",
+          "version": "repo-lines-v1:sha256:08be6a1dca5977c6cfb6febf5f7f449726902cb4d545617b6d5298a05af7c31c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMDJiOWZhN2VkNTU0OTRiZDE2OTdhZDY5MDJmZDczMzgyMWUzNGEzZDEzM2M4NDVjNWI2ZmQwYWE4ZTJiMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5MTY1MTA4M2ZkOWMyN2YyZDQ0NzM4NjA2ZWZhZmEzZDc0YTU3ZDNiNjEzMGY0YzJmNWU0ZWQ4MTg4MjNjODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmNzQyMjhiYTUzOTMwYTMxMDgwZWM4ZTFlODIxZThhZTJhYmE1NmQwMTg4YmExY2RmM2RhMzIyOTJkNWRkNjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b40e3c256bac45008cf1cb20472102f5",
+      "statement": "`CategorySearchTile` is a dedicated search-result row rather than a reuse of `CategoryTile`: it renders one (category, currency) aggregate with a total signed by the category's type and navigates to the search detail route, while `CategoryTile` is a management row carrying a pre-computed affordance, a slidable archive/delete pane and a reorder drag handle; both resolve their label through the shared `categoryDisplayName`.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/search/views/category_search_tile.dart",
+          "version": "repo-file-v1:sha256:f854fb5c3fb603cd520a5293b4b258f7678bae80d9c489b3a47fe46b9745b85d"
+        },
+        {
+          "resource": "repo://lib/ui/features/categories/views/category_display.dart",
+          "version": "repo-file-v1:sha256:34ac9963a57d09920f26e844158df26558beba4784959c3990aeeeec2a8358b5"
+        },
+        {
+          "resource": "repo://lib/ui/features/categories/views/category_tile.dart",
+          "version": "repo-file-v1:sha256:9f87ae6860eb3244c12bfb91d4a9ecc31af9659559f944b97d5bce81dba86823"
+        }
+      ]
+    },
+    {
+      "id": "claim_a78ade2c411f4a588a482f755dbdeeb2",
+      "statement": "The only account-type flows with a screen call site are selecting a type and creating one inline from the account form's type picker (which saves via `AccountTypeCreationActions` with `icon: 'wallet'` and `color: 10` in a nested sheet isolated from the outer form); `updateCustomName`, `archive` and `delete` remain repository API without a UI caller.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/accounts/view_models/accounts_providers.dart#L155-L190",
+          "version": "repo-lines-v1:sha256:431bebcfdfe88e390e748f534f0c1f5237b717666c61ad1b5bbee9e67ac16538:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiNmVlOTdjZTdjOWRiOTc5MWZiZDA0YjhmMzJmYTdlOWQ3MjQyNGE2MmQzNThlZjc5YjczZjNmMmFmZmFhMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExMGQ5Y2I4MDgyY2EwMGNiNjkzZjA4YjU2YzI2NDIzMjIyMzQ0NDg5ZTg4YTk2NzRlNjdiZWZkODRjNjNhOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/accounts/views/account_type_picker_sheet.dart#L78-L140",
+          "version": "repo-lines-v1:sha256:bd1accf9dbdbf5dbd1cc716286f2c9095c2178e1761f4ed316760f1ce61a968a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3YmVkYTViMzk2NWJmNDNkNDEwYjhmM2ExYTBmMjM0MDM1NGY1YjNlNDAyYTA5ZjQzM2M0NTI1MDFjM2ZiMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkZmVhZjE2MjE4NDRlNGJlNTU1NWY3ZWI1YTc0YmZiNjM5ZDQyOGM4MTdlOGZkNDQxMmYzZjQxN2RjN2JjYjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlMWVjMDc4ZmI5ZTM2ZjA4YmNiNmRmNjU1MGFkODRhM2EzZjQ3NjVmMjdkZjUxYjc3NTc0OTMzM2JjNDlhZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2MjkxYmNlZWQ3MjNlZWQwMDg1ZjU3ZWEyYTAwMGZiODQ4OWIxMDJkOGYxZWE4OTQzOWMyZWJlOGMzZTU3NGYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.0",
+    "at": "2026-12-17T07:34:21.773Z"
+  }
+}

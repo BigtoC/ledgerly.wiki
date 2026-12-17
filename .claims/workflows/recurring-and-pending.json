@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a5df85a72a8cfeb469f0e46cdcdae7335f95542f5030165bf5e8b08d1a62a50e",
+  "claims": [
+    {
+      "id": "claim_8b2021010a6d4255beabcf22a5f9cc9f",
+      "statement": "Recurring rules never write to the transactions table directly: a due rule only stages rows in pending_transactions, and a pending row becomes a real Transaction solely when the user approves it.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/pending_transaction_repository.dart#L111-L165",
+          "version": "repo-lines-v1:sha256:b00b82a6d0f43f04b91848eb4bc8ebcb83dd78f5c54911db7327e2f77cc66a03:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkNjExNmQxYjE1ZDVjOTZhNWQ3ZTYzMTczY2U5ZTRjNTQ5OTRjZDEyNDk4NTAzZTdjNzI1YzdlNjZlOTYyOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwMTdhYTllOWNkOGNlN2U5ZmM2NDk5NzkyZjU0OGIzNzAxZjQwODMzYjU0MmQ2YWY5MzE4ZDYyZWM3ODhkZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiMjYxY2UxMjE4MmM2YzIwYTVmNjlkMTczZTZmMDMwYTE3NjZmODNkYWU0ODE4NDZiZDQ0ZTM2NjgyNTZlZWIifQ"
+        },
+        {
+          "resource": "repo://lib/domain/use_cases/recurring_generation_use_case.dart#L108-L129",
+          "version": "repo-lines-v1:sha256:a66c67a790f01cb2b88b33e9c77788f1a82bac3ad5dc3e2e95fec62c17c6fcbc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2ZGMzMDRlMTJjODU2MTk5NjZmYzc4NmVjNzYwMTYzODI2MTc0YTdhNjIyYjI3NzJkNTc2NjhlMzRhY2MyNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmYmNmNTAyMmI2YzhiNDA1NmMwY2MzYmRkYTUwZmFlMDkwMDJmNzFkZjVjYmQ0NGJkOTJmMjdiMDkzMjg2ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4N2FjZjA0ZDI0YjhiYTI1ZGUzNTBlZjY0MWE0ZTIzYjZlMjI0NWMxNTc1Y2QwYWJmZmM5MjVlZTkwZWMxMGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_537a3b493dfb428f9220c3dc78ba6744",
+      "statement": "RecurringGenerationUseCase offers two entrypoints: execute() scans every active, non-archived rule due today via findDue and returns an empty result without opening a transaction when nothing is due, while executeForRule(ruleId) targets one rule, returns a skipped outcome for missing/paused/archived rules, and clears any stale failure when the rule is future-dated.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/database/daos/recurring_rule_dao.dart",
+          "version": "repo-file-v1:sha256:4d16bcb7c8d20c3f01013c2bcbddd2682ecfa334693ab0b8d3faf45ba3fdce9d"
+        },
+        {
+          "resource": "repo://lib/domain/use_cases/recurring_generation_use_case.dart#L32-L70",
+          "version": "repo-lines-v1:sha256:dffa0e919e6168dcd945127ab6d4215b48a23188937deb87835d906145bd36ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiNDIzMDAyMzRlYTNjMzQ4YTkwMDAzYzM5ODBiYThjNmI5NTBjYzE5ZjVkYTdjODA2OWRjMDU3NjZiZjUyMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkODIwZjc2YzcyMTdlOWQ0MzUyMmU5NWFlOGIwYzZlNzUxMzhlNTUxM2RhMTNjMDFjYjkyNTczOTgyZjM3YzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViNzcwNTU1ZTI5ZDFlM2Y0NjNkOGQzYmE1ZmUxNDU2MTYwOWU4MzI2ZmQ2MDVkY2EzMzVjOWI5YWZmM2E4N2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_93e482be29ff47f9a3f30bcad28ab402",
+      "statement": "Generation is bounded by catchUpCap = 12 occurrences per rule per pass; when more occurrences remain due after hitting the cap, the engine fast-forwards to the most recent occurrence on or before today, steps one interval past it, and flags the outcome as capped, so next_due_date lands after today.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/recurring_rules_repository.dart#L261-L280",
+          "version": "repo-lines-v1:sha256:0adbe584639e648a117689d4ef8dbabd0ec0270e665de7d7c1314ac1f33c1267:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjY2Y0MTQzY2Q1OTY0MDhjZmViYTI0ZmI2ZDZjMzgyOTgwM2IyMmEyYzk2MjZiNzRhMTg0NWEyNzQyZTRiNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4YTYyMGQ3NzA0NWVhNWEzYjNhOWE1YzM3M2RhNDUxZTgyMjRjYjk4ZDk0M2I4MTk1MDgyOWMyMjJlYTlhMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwMTdhYTllOWNkOGNlN2U5ZmM2NDk5NzkyZjU0OGIzNzAxZjQwODMzYjU0MmQ2YWY5MzE4ZDYyZWM3ODhkZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhMzlhMzgzZThkZTRmMjZjMzFlYTk2YzQ1NjllNGI2YzJlN2I4ZGQ3YTc4MjMyMjI1YmVmNWMxYjU3YzNiYjIifQ"
+        },
+        {
+          "resource": "repo://lib/domain/use_cases/recurring_generation_use_case.dart#L24-L24",
+          "version": "repo-lines-v1:sha256:4b9c0fd92655a249ca8a0a1e0e88447d8abe906bd50e974b5da5de1858588dd0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGI5YzBmZDkyNjU1YTI0OWNhOGEwYTFlMGU4ODQ0N2Q4YWJlOTA2YmQ1MGU5NzRiNWRhNWRlMTg1ODU4OGRkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGI5YzBmZDkyNjU1YTI0OWNhOGEwYTFlMGU4ODQ0N2Q4YWJlOTA2YmQ1MGU5NzRiNWRhNWRlMTg1ODU4OGRkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2NmYTcwYzFiNGU0YzZkYWZiNDRlYzQ0OWU5NTUxZWFkMGNlZWFhYzAzNGE5ZTJkODlkYzAzZjc5ZTI4NzE5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWMzOTgyN2M4MjA2YzFmNTE5Y2IxNmNmMTY4NDFkODYyYmUyYjI0YzdjNzY3MDExM2Y0MjBiNzIyMDQ0ZmZhYyJ9"
+        },
+        {
+          "resource": "repo://lib/domain/use_cases/recurring_generation_use_case.dart#L99-L149",
+          "version": "repo-lines-v1:sha256:fdd287c4fa0ba3a4e11e78cb3a30c66693e5dd07b00df1fd01e25e1aeab5fd61:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NzcwYTU1MGU1OTQwODc0YWI2YTEwYzUwOGQzYjkwMjNmZTU2N2FlNTdmZDljZmVmYzgxNTc3ODkzODc3ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxMjc4OWM0NmIzZjk3NjViZjlhYjJiM2JiMGIxMTJkOTgyZGVlYjZmYjYzODY5NzhkOWRmNTA3NmZjOTczMjAifQ"
+        },
+        {
+          "resource": "repo://test/integration/recurring_transaction_test.dart#L369-L413",
+          "version": "repo-lines-v1:sha256:ea8db1b6f47aee501c75934e9c0da9f26ef39398d61cd84c9ed6f3d0759c082d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2NjdmOGZmMjM5ODU5MWZiYTYwODk0NzlhODJmZTU0M2Y2ODIwYWVkYTllN2Q3OTBkMzI3MTZkNWQ5ZjA1OGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhM2Q0YTM3ODdlNmY0YmI2NGNlMWZjMjdhZTQ1YzFmM2ZmMmQ2ZTE3MTQ3MTA0NjljMTI4ZDZhMjNiZDBkYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4OWM5NmYwZDRiZjU4ZGFkZTBjMGZjYmNhMTVhMzIyZWE0ZTM3ODFiNjE2YWM1ODQ3OTFlN2IwMWI5ZGI2MTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0305da340bf4da181293fed25dd9acf",
+      "statement": "Duplicate staged rows for the same occurrence are prevented by two layers: an existsForRuleAndDate pre-check (source 'recurring' + recurring_rule_id + date) that skips the insert, and the partial unique index idx_pending_recurring_unique_partial, created imperatively in onCreate and the v3-to-v4 upgrade because Drift cannot express a partial WHERE clause declaratively.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/database/app_database.dart#L186-L192",
+          "version": "repo-lines-v1:sha256:ed5aaeaa53ce030b5b2ee7e33655ad8d4365233feafd209a6b4511098f558d7f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTIyYTc1ODk2MzQxYmE3YzM1NWFjNzgxYTQwM2ExMmI5ZWNmZmEyZGEyOWNiYTI0NjhmMGFiNTNhZGU2NTIzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDMzMDdjZTUzYzFiNDEwMDgzMDFiNWQ1Y2Q5YThjMTlhZGI1NDY0NzdhMGExMDQ4NWJiMmI3MGUyNWM1MmJlNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://lib/data/database/daos/pending_transaction_dao.dart",
+          "version": "repo-file-v1:sha256:8a6fa4438925be3828e6902029024d16547edbc9bd431650d62385b179cd3a7b"
+        },
+        {
+          "resource": "repo://lib/domain/use_cases/recurring_generation_use_case.dart#L108-L129",
+          "version": "repo-lines-v1:sha256:a66c67a790f01cb2b88b33e9c77788f1a82bac3ad5dc3e2e95fec62c17c6fcbc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2ZGMzMDRlMTJjODU2MTk5NjZmYzc4NmVjNzYwMTYzODI2MTc0YTdhNjIyYjI3NzJkNTc2NjhlMzRhY2MyNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmYmNmNTAyMmI2YzhiNDA1NmMwY2MzYmRkYTUwZmFlMDkwMDJmNzFkZjVjYmQ0NGJkOTJmMjdiMDkzMjg2ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4N2FjZjA0ZDI0YjhiYTI1ZGUzNTBlZjY0MWE0ZTIzYjZlMjI0NWMxNTc1Y2QwYWJmZmM5MjVlZTkwZWMxMGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_100eda0da0844fcaac29c4dbd3bb97f4",
+      "statement": "Each generation pass runs inside one outer Drift transaction with a nested per-rule transaction that Drift translates to a SAVEPOINT, so a failing rule rolls back only its own work; the failure is recorded with recordFailure inside a nested try/catch that swallows errors so a failing failure-write cannot roll back the outer transaction, and the rule yields a failed outcome while sibling rules keep their pending rows.",
+      "evidence": [
+        {
+          "resource": "repo://lib/domain/use_cases/recurring_generation_use_case.dart#L42-L49",
+          "version": "repo-lines-v1:sha256:5649aefc9e63ba943dac84569f95dc969c0c78ff33a47cd2770d11a3cb3d4028:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRmMWM0Zjk4N2VmZWViZjNmNTk1Yzc2OTU0NGYyNTM0MWNkMmE3MGE0MjBiZTY4YjBiMjk1ZDdmZjliMTk3OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGIwODI0NTdmMTNhMzk3Y2M3ODc2ZmRmMTE5YTViZWNmMTk1MTVhNjVmNzEyZjVjODZiYmE1ZmEzOGQzMTczOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2QyOGZmYzkyMTQxMGM4YTcwYTMxOGI0YTZhOWFjY2YyNGRkNzM5N2Q3OWFkNTNlMWJmMGNiMWY5ZjJkMDgzZSJ9"
+        },
+        {
+          "resource": "repo://lib/domain/use_cases/recurring_generation_use_case.dart#L72-L97",
+          "version": "repo-lines-v1:sha256:ed9d7b3d155b53d7a57e61b2c1aaaf096d8d59fe869bf60a290bd57712453831:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MDg5ZjExZGZjNzg4NDQ0M2QwY2FjYzA0M2ExMWJhYTdlMTkzNjI5ODIxYTFiNTRlYTI5ZWFhNGQ3MGNkNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5NWE2ZDhiOTk5NGJjMmFiMWEyNzYzMDkxOThlNmUzYWMwZTRlZGNmMmQ2ZTAxZTEyZDg1MzA4MzM5ZTVlOTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyZGJiMGM4YjA2NGJmNGMyNDUzMWFlNGE3OWU2ZTYyNmVkYWMxZjdjOGRhMTc5NTg0YTVhOWQ1ZWM2OWNlMTMifQ"
+        },
+        {
+          "resource": "repo://test/unit/use_cases/recurring_generation_use_case_test.dart",
+          "version": "repo-file-v1:sha256:6d95e424bc2e94ad43ebe13187f41745a758d7d93146abc5788a70d0c94d4f13"
+        }
+      ]
+    },
+    {
+      "id": "claim_0fa9f8a1b93c485fa2c39a81814db8c7",
+      "statement": "RecurringRulesRepository owns all rule scheduling: it validates per-frequency anchor fields and active category/account/registered currency, computes the initial next_due_date, steps dates with day clamping for shorter months and leap years, resumes by recomputing next_due_date from today (so missed periods are never back-generated), and recomputes next_due_date on edit only when the schedule fields changed.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/recurring_rules_repository.dart#L119-L119",
+          "version": "repo-lines-v1:sha256:451e8929f2648fd9a7e1c471672b9376765fec364ef1308a924a2eaace43a443:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDUxZTg5MjlmMjY0OGZkOWE3ZTFjNDcxNjcyYjkzNzY3NjVmZWMzNjRlZjEzMDhhOTI0YTJlYWFjZTQzYTQ0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDUxZTg5MjlmMjY0OGZkOWE3ZTFjNDcxNjcyYjkzNzY3NjVmZWMzNjRlZjEzMDhhOTI0YTJlYWFjZTQzYTQ0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTQ3NTNkYjJiNWIzOTVlYjhhODNhMmU2YmY5N2JiZTQzMjkyNTk2MGM2MDFkNDdlMmMxZmQwM2U5Y2IwMTdmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDJiMzkxNzM1YjMzYmQwOGVlNThlYjAzZWUzNzUwMWNlMDg4MDBkMGZmZDY2YjNhOTcwZTc3ZjlhODg0YzZkZSJ9"
+        },
+        {
+          "resource": "repo://lib/data/repositories/recurring_rules_repository.dart#L158-L165",
+          "version": "repo-lines-v1:sha256:57d760622abc1a5672e35087f2e129e71af967bbb05e04dafbd713f249697ffa:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU1N2Y1YTgxZTUyMDYyMzNkMWM1MTY5ZWE4YTk0NDgwZjUwZWIzNTE3OTJlYjk5MGVmOWY4ZmM1MzcwNjQzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODI2MjhiYjU4ZWI4MzA4OWM0NzJkNmYwYjNjMjg4ODFiMWJlZGNlNTBhZmYyYTlmNWY1YzU3NjgyNDA4OGIzYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjhmZjUzZDJhZmNlM2VkNjIzZTEyMWU2MzllMzE2ZDM0YmM0NzUzMTJlMWIyZjYzNmQ0NDFiY2Q5NGZiZmM3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTg1ZWI1MjQ0MjYzMWI2NTgwNzBmM2VkZDFkYzAwNDBiMzQzMWUyNGEyMGI5ZGQzMGY1OWVmMzJkNTZkNzVlZCJ9"
+        },
+        {
+          "resource": "repo://lib/data/repositories/recurring_rules_repository.dart#L190-L215",
+          "version": "repo-lines-v1:sha256:ad804c7b80b112177629993619eab559a4a0dfe3d0ab654b8145363d8722ca27:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2YTA2YjA2ZTZhNzU1NzVhMDY0ZjE3MWQyMTU0OGQ4OTU0ODEzYzdhZmRkYmI0OTc0NjdlMDdjNDA3YTU1OWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNDVkNTcwMzMxZjYxOWU0Yjc0MjY0ZjVjZWYxNzAzYTE2ZTcyNmU4Y2JjOWM2YWY2NWYyNzgxZDI3MTgyNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzOWUyYTM2ZDQ3NzQ2MTg1NTU5ZDY1MDAwNzNiMzU5MWUzZmM5NjNmZTBlYmU4NDdlNmVjOGE1ZWExNjgwM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2YzA5YWEyYWRiMTBkOTlhOGQ3ODU2NjczMzc1YjUyNGU1ZDFkNzZhZDVjZWM0NjNmOGI3YjczOGRlYTlkMjYifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/recurring_rules_repository.dart#L242-L280",
+          "version": "repo-lines-v1:sha256:c1c5e3e614abea13bab5f114ed43a4d9c92435fe3785c97db9521db6e31cd1cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyOTAzNjMxNDg1OTA0Y2QwMGExMTJjOTE5ODcwMjk1MWU5MTZmMTM3MjYzYmFmYWUwMjUzZjk0YmMwYWRlYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4YTYyMGQ3NzA0NWVhNWEzYjNhOWE1YzM3M2RhNDUxZTgyMjRjYjk4ZDk0M2I4MTk1MDgyOWMyMjJlYTlhMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0MDE2MDQ4YzVjZjNiY2MxY2UwNDg3MTQwYTA3NWY3MzJkZDZiMDlmZGYwZTQ5ZTcxYWMzNGQzMjkxMDRkYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhMzlhMzgzZThkZTRmMjZjMzFlYTk2YzQ1NjllNGI2YzJlN2I4ZGQ3YTc4MjMyMjI1YmVmNWMxYjU3YzNiYjIifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/recurring_rules_repository.dart#L339-L400",
+          "version": "repo-lines-v1:sha256:7af2c9c60f9dbddc4b2ea8f9d8e24c461011312c82f20e6a1a26c4bbf3c2b576:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMjJjOWFiNGMxNmRiYzQwNWE4NWVmYTJkZjJhMWNlZmYwZDlmYWE3NTFjMjNkMWVjNGI0OTI3NzQ2ZTU0ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhYTNjZWIxODlmY2M3ZGRmNjczNDg1MDI1MDM0MzFhNTcxMTBlZWNkOWFiZDY1NDljMmY4N2UwODlkZjk5NzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5ZjJiZWU5MDJmNjRkZDdiOTJjYzA5M2YzN2RhMjc4YzhlOWQxYWI2NGEwNzI3NjFmMTFjNzhiNTM1NjUxMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmZGVlYmVmMjk2NmMzYjkzZTIyZDdlNWY5YjZhNWNlNTA2Njk1NWYzY2Y2OTRmZjExOTI0Y2MxZmM5ZWUxYjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c3f5c4c00eb45d6bcdedd79e1385557",
+      "statement": "Cold-start generation is scheduled from the App's onFirstFrame callback as an unawaited, error-swallowing call to the generation function, so startup is never blocked by due-rule processing and a generation failure cannot crash boot; the default builder constructs the two repositories and the use case manually with the opened AppDatabase.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L190-L200",
+          "version": "repo-lines-v1:sha256:1aae119101419cbad3571ae9d3902bebbebf96c3517a1fb4fd44eae629451921:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmY2ViZmEwYzc5YjI0YzZkM2M4NjJlMGExNzk1MGMxZjM5ZGNhOTNjODg2MWRmODM2MTYyYWU0MGJmZDgzZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwOTNkY2UwMmZhM2U1YzBiOGMxYzg2YWM2N2U4NzYzZTNhMjQ5YWFhZDAxZjlhOGVkZTJkNjcyNzE1MGJkNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3OTU3OTZmYzg2Yjc1ODA4ZWExZmU1NDZiMjg5NDVlMTVlNDFkYTQ4ZWQ3NWY5NWZkZDU5Yjg4ZjhiODIxYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyY2I1ODBkZTVjNGM5M2JjZTFmN2QwNzRmOTkxNjhkZDg4NjgyMjQwMzAzZjNkM2ZkYzM4YTdhNGU2NjFiNjMifQ"
+        },
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L70-L80",
+          "version": "repo-lines-v1:sha256:d3bd5b6aaaa84a0b8e1c4b824a3252351f881290c803c9b65cbdd28a8bac1ed9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkOTE5ZTBiZmQ0ZWM4NjdlMWZjMzJkY2QzNzE3ZjI2NjE1ZWZlZTQ1YTM2MjU5MWU2YTEwOTdlMjk4MDU5ZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzYjMzYTM4YzQ2NzM4NDZhNGNhMmE1OGUzZjJkZWMyZThiMThiNTVlNDMxYWExMGZkNjQyNjBjNDUyY2E4NTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3ZGRkOTc4M2RlZmNmYTNiNDg5NWE0OGEzMjM1YTg0ZDczYThkMzliZjc3NzQxMzY1NjkzMjVlMDU2YjI1NDQifQ"
+        },
+        {
+          "resource": "repo://test/unit/app/bootstrap_order_test.dart",
+          "version": "repo-file-v1:sha256:d8497d90367fe4652f27252b8c0c3bd5b4c14caa1bad45607b30343058652d59"
+        }
+      ]
+    },
+    {
+      "id": "claim_6f1948d0588a4ec4ae299d2b664d8501",
+      "statement": "RecurringRuleFormController.save() reads the repository and use case before its first await, persists the rule, then runs executeForRule so today's pending row appears without a cold start; a failed or throwing generation is reported as saved with generationFailed rather than as a save failure, preventing a retry from inserting the rule twice, and the form screen shows a saved-but-generation-failed snackbar.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/recurring/view_models/recurring_rule_form_controller.dart#L196-L250",
+          "version": "repo-lines-v1:sha256:14dfe0bb4fe743cfd2de1ce77a56f3668fc0c510e9541f3dd58225f5a012fa2a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMTY5ZjM2NmQ4NjVhMzJhMTQzYTZiNjA4MjFhOWU0NjUyMzJjMmZkYzE3MzExNmRkYjkxMjcwZWZjOWJiZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyNDM5MGVmYTJiZWJiMGViMjkzZjc4MTc4Yjk1YTgyYjg0MGUyOTAxNGQxNWU5ZDM5MWQwN2QyYTNmMjY0NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkMGI4YjFiODM4YjFjZGNkNjFlZmY4M2MxMzY3OTVjZjRlYThjZTkyZDQyNGI3N2QxNjY0YTgwZGNmMTAzOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiNDFkNTBjMWI2ODFmMjJmZGEyMmRhNzljMWMwNGQxZGZkNzQyYTdmNWM0NTNmZDZmOWQ0OWFkMzQ4MjRhZTAifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/recurring/views/recurring_rule_form_screen.dart#L251-L262",
+          "version": "repo-lines-v1:sha256:1593f1468e98b6856a2507267473207fc421cdc86d0c80ed7aea5f5d2efff202:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhNDFhNTJkOTY2NmI3NjI5ZjFmY2ZkYmQ0ZDdhYWI0YzFkMmIyZWVhODNkNjJhMmU5MTE3MDVkZDJiNzU0NjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkMzRhOWRmNzc5Yjk1NjZiMDRhZDJiOWU2Y2RkZTNiMWQ1ZTZjMWE4YzhiOTdhYjdjMjhhN2IxM2EzM2JkNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhNWI3NTcyY2JjZTdmNjNlNjVmMTliZDMwNjUzN2ZkNDg5ODAyNDAwYTIyMzBiYjhhYWViZDRhYjI5NTQxODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5Yjc5YzUwZDBkM2E0MmU2MWRlNjE3MzQ2MWM1OGVkNTFhNWVlOWQ2NjA5MWEyM2I4ZTE5NjcxMDQ1ZmEyMzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f55fdbb12f1f4301abb8c3373f8e2227",
+      "statement": "Approving a pending row is atomic and validated: PendingTransactionRepository.approve rejects missing rows, rows without a category, archived or missing account/category, and unregistered currency with PendingTransactionRepositoryException, then saves the Transaction and deletes the pending row in one db.transaction; the saved transaction carries the pending row's date and sibling pending rows are untouched.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/pending_transaction_repository.dart#L111-L165",
+          "version": "repo-lines-v1:sha256:b00b82a6d0f43f04b91848eb4bc8ebcb83dd78f5c54911db7327e2f77cc66a03:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkNjExNmQxYjE1ZDVjOTZhNWQ3ZTYzMTczY2U5ZTRjNTQ5OTRjZDEyNDk4NTAzZTdjNzI1YzdlNjZlOTYyOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwMTdhYTllOWNkOGNlN2U5ZmM2NDk5NzkyZjU0OGIzNzAxZjQwODMzYjU0MmQ2YWY5MzE4ZDYyZWM3ODhkZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiMjYxY2UxMjE4MmM2YzIwYTVmNjlkMTczZTZmMDMwYTE3NjZmODNkYWU0ODE4NDZiZDQ0ZTM2NjgyNTZlZWIifQ"
+        },
+        {
+          "resource": "repo://test/integration/recurring_transaction_test.dart#L257-L345",
+          "version": "repo-lines-v1:sha256:4013455964189bc7ea842c9c8a3da9e3fb46a18ed8bafc64a271648bb9b0aa6e:eyJzZWxlY3RlZExpbmVDb3VudCI6ODksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNDNlNTA0YmU0MTlhMTYxZjI0YWEyMDk0MTYyMDI5YTYxZDM4Mzk0ZWY4NDBmMTU1ZmU4NDRkMDA1NmFmM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5YmRhZGY2ODM4ZGI0YzE5YWMxOWY4YjFhMjJiZDQzOWI4ODRlMzRlNGM2MzZlZDFhMThmZDcwZWY2ZjMyMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyODc5Mzg0NmRlOWU4OTZjM2ViZDVjZmRjZjgzMzUzMTYzZDJlNWJlNDM0OGI4MGFkZTIzN2RkMjE0MzlmNDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e382bd1a29dc467caa7cb55463d34aa9",
+      "statement": "Skipping is a single-occurrence rejection with a kUndoWindow undo window: PendingController.skip only hides the row in memory via skippingId and starts a timer, undoSkip cancels without any repository write, timer expiry calls repository.reject which deletes only that pending row, a second skip commits the prior row first, and the parent rule is untouched because next_due_date was already advanced at generation time.",
+      "evidence": [
+        {
+          "resource": "repo://lib/core/constants.dart",
+          "version": "repo-file-v1:sha256:b792dd9fbeb32a3f9b89ba6bf1ae13083093cecc320ba9bb64058d99a10ee659"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/view_models/pending_controller.dart#L81-L127",
+          "version": "repo-lines-v1:sha256:fdce692fd4e8f1c6842a1d438883894e54b662941d507130d2bdd044400c56dc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyYjliMjY4MTY3Mjg4ODc0NDFiMjkyMWRhY2IxN2U5ZmNhN2Q1OGM4YTUzMGM1OGEzMGMwNDM3NGY1OGQyNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjYmU0YjZhN2Q4NjJiY2M2MDE1NGYxYjM2ZTcwMjkxOWJlMjYzMGU0OTBjY2IwYTk0MDkwZDljMjZhYjY4MGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExZGY2MjMxODkwNDA1YmVjZDU5ZjBmZmEzZGFhODQ3NWI2MzBjMmZlMTdhNzZiNmRjMThmZWFjOGYzNDE5MjIifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/view_models/pending_state.dart",
+          "version": "repo-file-v1:sha256:01a12052296ebd81460ddf73b1ad9e6199888aa22953b113c33d92a8cb50630b"
+        },
+        {
+          "resource": "repo://test/unit/controllers/pending_controller_test.dart",
+          "version": "repo-file-v1:sha256:2ea72f5f6087281204ddd8c0d0f5449140351659cb37acb14f454f50ac4ce4b2"
+        }
+      ]
+    },
+    {
+      "id": "claim_12e9cd6cacaf494695e2c2152202084d",
+      "statement": "The pending stream is filtered to source 'recurring' and ordered by date DESC then id DESC, and the repository mapping drops rows whose currency is unregistered or whose account/category is missing or archived, so the user's recovery path is to un-archive the reference and have the row reappear on the next emission.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/database/daos/pending_transaction_dao.dart",
+          "version": "repo-file-v1:sha256:8a6fa4438925be3828e6902029024d16547edbc9bd431650d62385b179cd3a7b"
+        },
+        {
+          "resource": "repo://lib/data/repositories/pending_transaction_repository.dart",
+          "version": "repo-file-v1:sha256:81f822bf0903e322c91b56daa73ac61cc62c80b0fc9b5feaed26fb389e4f4c0c"
+        }
+      ]
+    },
+    {
+      "id": "claim_bfd17aa60714454c8a8354bad78c7e61",
+      "statement": "Home's PendingSection is day-scoped to Home's selectedDay, auto-hides when no rows are visible, and collapses past 5 tiles behind a Show N more expander, whereas /settings/pending lists every pending row from every day with the same tile and controller; a single PendingSnackBars host above the shell owns the controller's effect listener and the undo snackbar follows the skip window.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/router.dart#L312-L315",
+          "version": "repo-lines-v1:sha256:462a566f1d6cf8f06dc9fc425cd19710c7c532ce1fcde9f7fc185deb8a1569e1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM5NzBkZjYxNDUyMDBiZGZiM2JjZjkzYzk3ZGU1MjQ5MzYwOTg1ZTNmYzY3NTg2MTNjZjVkNjdmYmU4MzhlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzlmYTNjYzdiZDZlZTExM2RiYTVkMjZkMTExYjI4ZTRhYTVhMzk1OWJiNzQwNGRiMGMyM2MwZGEyZmE1ZjJkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTZjMjg3ZWMzZWI5OGZlZTU5YmFmNmQ4OTJlYTYwODNjYWFiOTY5YTkzYmRlOTMwOTlhYTIyZmQ5ZjAyNzQxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjliMmUxYzg1NjQ0MDg0YmMxYjkwMDNhNGQ2YTg2OTMzNzgxMTc5OTA0OGRmMDNmZTM3ZDE1MWM3YTY1MjVjYiJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/views/pending_section.dart",
+          "version": "repo-file-v1:sha256:61a7a43ef9caa3272252c1aafc29b5aaf554d176cbf6c240358dc8b385076a32"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/views/pending_snack_bars.dart",
+          "version": "repo-file-v1:sha256:8c93c468471c1a5ed5aceea5f4016e518adf0f70b036227cf99d6dce5ecd7e31"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/views/pending_transactions_screen.dart",
+          "version": "repo-file-v1:sha256:db12874fdff444aa638fc4116e62752ef88c13622edbd6a48c1ef729f066769f"
+        },
+        {
+          "resource": "repo://test/integration/pending_approval_flow_test.dart",
+          "version": "repo-file-v1:sha256:82d4a23a739cf7e3d71148bccd3eca73e9e62de4e48ad5a0b72cffc0debc4011"
+        }
+      ]
+    },
+    {
+      "id": "claim_9d97b35ca7704597a2edb714c9ac2ce2",
+      "statement": "A generation failure is persisted on the rule as last_error/last_error_at, surfaced as an error icon with tooltip on the recurring rules list tile, and cleared by the next successful pass or by a future-dated executeForRule call; failed approve and failed skip commits fire effects rendered as the generic error snackbar, and a failed skip makes the row visible again.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/database/daos/recurring_rule_dao.dart",
+          "version": "repo-file-v1:sha256:4d16bcb7c8d20c3f01013c2bcbddd2682ecfa334693ab0b8d3faf45ba3fdce9d"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/view_models/pending_controller.dart",
+          "version": "repo-file-v1:sha256:7a0c6673d42b1e22f1bc56912443902838f3f1c6add12e5514911b576150e092"
+        },
+        {
+          "resource": "repo://lib/ui/features/recurring/views/recurring_rules_screen.dart#L223-L235",
+          "version": "repo-lines-v1:sha256:02b9ea66e3ceaf39468ed3cacfdf7bf9bd3cd0961c6f339b5b177b52269599ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyOWQ3OWE3NTMzMDZhNzU5NjJiMmVlYzY0ODYxODZiOGJkZTY2MDExZTk2ZGZjNDc4ZWM0MzUzYWI5MWYxZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4OTg0MTJiMzk4NjBkMDZmYzY2ZmY0ZDA0ZWM4YmUwOWMwNzNhZDk0NTcwZTQ4YzFhOWE2NjNkOGE3MWQ4OWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhY2FlMmFiZTgzODdjOTgxYWNkNTkwNjg2NjU3ZjU2YmE1YjBmNzBkOTdkMmJkNTYxNTM4MGY2ZTYzYzhjYzYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.0",
+    "at": "2026-12-17T07:34:21.773Z"
+  }
+}

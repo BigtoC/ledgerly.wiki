@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9ca87d172a9bfebe20c0936eaaf9a769de4db626b9439d37d0a5b1f80d21140c",
+  "claims": [
+    {
+      "id": "claim_9b7ae2c08fee45eb8e906a9e3c63a444",
+      "statement": "The update check runs once per launch from App's first-frame callback, gated on ExchangeRateRepository.startupRefresh: checkAfter no-ops on repeat calls, waits for the FX refresh capped at 30 seconds, sets the keep-alive update state, and returns before waiting (no timer) when the device's ABI cannot install APKs.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/app.dart#L58-L72",
+          "version": "repo-lines-v1:sha256:251ee5cfeee20a09afe9c033f79249a50c9ce950ec4a262585f1d1410c4a68ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMjM4NjU5YmZkMzAwMGMxYzIyNGM4Y2RiZjBkNGRmN2U4NGExMDVmMDhlOWEwZGRjNTdjNjQ2MWFmOWUyYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhYTk1ZDg2MWU4NjZlNDVjNTA1MDVmMTg4NmZiN2RkZDU0NTFkNGJlNzdmMmM3ZmI5ZjYzZWYzNzE4YWQ5N2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0OWY2ZTkwOWExOTE0MmY4NGRhOWI0YjVjNjIwYmU0MWQ5NjJmMjVhMDViYTRiODQ0YWMxNDFjNzVhNDA0MTUifQ"
+        },
+        {
+          "resource": "repo://lib/app/providers/app_update_provider.dart#L8-L33",
+          "version": "repo-lines-v1:sha256:688ee16e55442bdd0e664190d4d71bb3b2ab27478d09071f97e0807dcae69c3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhNTUxYmZkMDE0ZjdkZGI5ZTZjNjExMzlkY2NhMWNkMzhiMDQzMDBhZWVmYTI4MzJiZWJlN2E0NDNlNjg2MmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2N2VhYjA2OGUwZGI0ODQ2ODNiZTdjYjhhYjU0YWEyY2Y5ZDYwNTFiNDUyY2RlOGI1OGNlMjgxYTRlMDU3ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1N2MyMWI3NGNiMzViNTY5MmRmNDhjNzZjNTRiYTk5YzYwYjlmOWZjNWViNmMyNDAyZjRjMzEzM2I2MDFlZDIifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/app_update_repository.dart#L49-L60",
+          "version": "repo-lines-v1:sha256:3f1b1f385aae1034d99cc49b55b179c5e3b6567e063b30f5cf7d665e9dc99d81:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0NDkwNTMyNTQ4ODIwYzFiYWY5MDg5YmJhOTkzNDg1Mjg4ODhiYmE4OTYwMDY1NzNiYTY1ZDRlMjRiOWY2NjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiYTQzOTkxMjFkZDc5ZjMwYzVhOWJkNTUyZjMwYmE3MmE5NDhjMzAzMTc0Mzc1NTlkNzk3NDdjM2JhOTgwMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzMzExZDVkMmJkMGMwNWE2YzNlNmQ3NjNjYmYwY2YxNmRiMWM5MGI5YjgxNThmNjI0M2NmNGE2OTYxYzMxMjIifQ"
+        },
+        {
+          "resource": "repo://test/unit/providers/available_app_update_provider_test.dart#L50-L147",
+          "version": "repo-lines-v1:sha256:653a5b0778e082ed203178780804d862a1d454b54c967dd8f1654ba7b685dc99:eyJzZWxlY3RlZExpbmVDb3VudCI6OTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwNDFjNGI4YjdkNDk2MzhhYmU3ZTc3MGZlNzg5YzM2NDYzYTc5ZTMxMDc5NzQ1MmZkZDViOWI3YzBjYTE1MDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjNTExNjQ1MjZlMDlkZmI4Mzc0MDNlOGJkOTU0OTQ3YTk5OGExNzFlZjJkNDJmZWU1ZDc0Y2RhMzllMmFhYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/widget/app/app_update_check_test.dart#L45-L100",
+          "version": "repo-lines-v1:sha256:000b1dc1ed3b267c79b2a4a4e0635b7f0a1614ce46e6ced57f01aeb087381d24:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyOWE3YzI4NmNmYjYwZGMzYTEyZDg0MWM2ODM2YWQ3NTg5ZWVlODRmNjgxOTA4Y2YyMjRkNjdmNDIyMGUwZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1YzAyODgwNzY5MmEwOTJlY2YwMmJiYWVkMDQxMjVhNTgyNjJiNzZmYmJhM2Q2YzQ1NDc0YmYzN2FkOGY2ODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4NzE3ZjEzY2Q2NTk3NWI4ZTkyZTY5MzMyYjE0YzRlNTBkNDBhNTZkNDc2MDQwNzhiM2VjNWM3ZWZhODJlODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjNDUzN2FlN2RkMzI1ZTRlZmZlOWQ1YWVlNTVmYWNiOGQ5ZjkxMTRhZTlmYWNlZDEwZDZlYjZjNTA1YmFjYzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac3cea4426984bfbb2e35383650c4f5d",
+      "statement": "A failed restore restart produces a second update check without dedicated wiring: bootstrapFor's appRestart override launches a fresh ProviderScope and App, so the keep-alive AvailableAppUpdate is rebuilt and the first-frame callback fires again.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L180-L200",
+          "version": "repo-lines-v1:sha256:32b4195901aa91e31dbe4e31b97561793623ea672c80f461202f71bc8c01a74c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkMzRhOWRmNzc5Yjk1NjZiMDRhZDJiOWU2Y2RkZTNiMWQ1ZTZjMWE4YzhiOTdhYjdjMjhhN2IxM2EzM2JkNmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwOTNkY2UwMmZhM2U1YzBiOGMxYzg2YWM2N2U4NzYzZTNhMjQ5YWFhZDAxZjlhOGVkZTJkNjcyNzE1MGJkNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjMGE3MDI0ODUxZTY4OTM3NWI2NmVmNWZmYjUzZDUyOWQ2MjBlMzUxMmEwMDk0NTNmOWVmZGM2ZjdkM2NkYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyY2I1ODBkZTVjNGM5M2JjZTFmN2QwNzRmOTkxNjhkZDg4NjgyMjQwMzAzZjNkM2ZkYzM4YTdhNGU2NjFiNjMifQ"
+        },
+        {
+          "resource": "repo://lib/app/providers/app_restart_provider.dart",
+          "version": "repo-file-v1:sha256:b59edca648bcb1c511f7a955cd60cac4a4f74f04bf74825e7fa3992d7e1ee139"
+        },
+        {
+          "resource": "repo://lib/app/providers/app_update_provider.dart#L12-L26",
+          "version": "repo-lines-v1:sha256:20a665c48e4cffb8ca30ff6d404afc2ecb554f965a4bc81dbe9ee96b645a6bf4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkY2EwMDcxMWEwN2Y5MjJhODQ2ZmZjNzQ0ZTNlN2NjM2FlZjBlMjEzOGEyNDc1YzQ5ODczNmJkOGYyMWYxOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1MDJjODNlNTY3ZGNhMGU4Y2NiMTNjN2E4NjQ4ZDEyNGUxOTE4ZWUwY2NiZDMyYjIxOWQzYzRlMWE4ZjJmZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5Y2VkNmE4NjI2NTQyYzA5NDkxNGRlZDkyNjdlMDc4NmYxY2U5ZjFmZDE2ZjlkNzM4ZjM1ODkwMzViZjBkNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyMWI1ZTZlOTJlODU3Yzg4MTkwNDA5N2EyODJhZjNkOWJmOWFkNWFkNDI3NTQyODYyMjMwMjEwZDIyMDE5ZjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b0cbf64a573e4ccf9171bc3321130026",
+      "statement": "The cache-prune rule is asymmetric: a check that returns normally calls cleanUp(keep: foundUpdate), deleting every other file in the updates directory, while a check that throws logs only the exception type and skips cleanUp so a previously verified APK survives an offline launch; no failure (including Errors) escapes to the unawaited caller.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/providers/app_update_provider.dart#L33-L43",
+          "version": "repo-lines-v1:sha256:74acb0acd019e4ec0aa699f835df65fb9cdd2702ef0077a9b988c56dd7708904:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhNTUxYmZkMDE0ZjdkZGI5ZTZjNjExMzlkY2NhMWNkMzhiMDQzMDBhZWVmYTI4MzJiZWJlN2E0NDNlNjg2MmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0YmU2YWFmMzU1MGRhM2M0N2VlNTc4NmFlODY0MTYzNWRhMWFmNGZjMDQ2ZTI2NzlkMjI5OGRmZjRiY2UwMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/app_update_repository.dart#L166-L183",
+          "version": "repo-lines-v1:sha256:27499ba136aea6e540aeedafd708cda2cfd65561ffa841ef41d89c90381d705f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhOWQzYjc2YzgzNDJmZTM1MDYxYzYyYjZhZGIxNzE2YjIwOGJjZDVhZjI1N2M3ZDY2ZGY3OTI1NjM4NDk3YTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3ZWI3YmJhNzZlM2M5NjkyZTc0YWJmM2Q1YTM4MDcwZWUwMmUxZGVkYzVhNGViZjZjOGQ1M2JhYTE1YmMzNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1YzRmZjQyNDVkNTFiY2EwNGE5NjA1ZmRhZGJkZTIxNDUyYWY1ZjRkYTA4OGFjOTA3Y2NlYzQ4ZjIyMTE3MDIifQ"
+        },
+        {
+          "resource": "repo://test/unit/providers/available_app_update_provider_test.dart#L89-L117",
+          "version": "repo-lines-v1:sha256:e957629c793ab6821367b78915b3ccd8667053f8c615e716cf287c251909cb22:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhYTA1YWIzMDRhOTkzZGMzODdkMDFjNGNhZDkwYzM2Yzk2ODg3NjFjZTJkMzgwN2ZlNTBlMmM0N2U4NmRlZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5ZTI0MTlmMjk4ZmVkNjZlZjEzZDIyN2JhMTJkOWQzOGJhZjYxOTNhZDAxZjg4M2JmODI2ODQ2OTI3MzNmZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkNWRmYzBmNzZlM2U0ZDQwZjNlZTE4ZTVlODhkY2Q2NWZjMGVmZTU0MjRmYzk5MGQ0N2EzNzQ4NGU3MmUzYWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c903633bfbdc486fb1708a0a0a91b49e",
+      "statement": "The release lookup is a fixed unauthenticated GET of the GitHub releases/latest API on the shared Dio client, parsed into records rather than models because services may not import domain models; the matching asset is named ledgerly-<tag>-<abi-suffix>.apk, matching android-release.yml's split-per-ABI rename, and must be an https URL from a strictly newer x.y.z tag (a non-parsing tag such as a pre-release counts as not newer).",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/android-release.yml#L64-L90",
+          "version": "repo-lines-v1:sha256:dbd368f6d8222860b32e1414060f852856179c50e7713913616647d775865b41:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlN2E2ZTU3NGI1NDA2ZTUwNzNkNGYyZjgzYzg5ZjQ3YjVjY2Y1OWY5M2EzZDIyYTBmZDExZjBmOGY3MTdiZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1YjRmMTRkY2Y4OWYxNDcwYzUyYTI0YzQxZDAwZTc4MzRkZjBmMTg1ZjZiODI2ZjUyYmU0ZDg0NmJiNWU3ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5N2JhNTJjYmFjZTgzNTZlYWVkZjk1YTE5ZGY3MjlhYzFhNzQzMzVmNTg2MzY5ODY5Zjc2M2I0MWJhZDhmZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkOWUwOWNiMzI5ZWVkYzg2NDJkZjhhYTc5MTljMzg3ZDdmNzE1ZDJjM2RmYjNmMzJhMTAzYjkzNDU3OTMyZDUifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/app_update_repository.dart#L186-L198",
+          "version": "repo-lines-v1:sha256:96174947f11619e05cb54db4103a61f10b95d20b276972e783ff1ef5291d065a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjMmMzODBjNTdjYzgxNzQ1YjAzMDFiMzBiODQ0YWUwMTQzNTQ4MDQxODY0NWVkMDM0ZTcwNzFhMjlmZmI4MzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3ZTA3MzlmNmFmM2MyNDBhZTM0YTYwMWI0NTQ5YjVkZWM5MDQ5Nzk5Y2NkZTgwNTg3YzlmZTA5YWMwYzU0MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/app_update_repository.dart#L67-L96",
+          "version": "repo-lines-v1:sha256:1504ac9b7ee9712bba9daec317ef7f97af66c56abac17c2fd326e587cb0fe61a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZWFiODQ4YzAyNzlkMzAxNGZjMTk2MmU0ZTEyOTIyY2E3NTY3MjIwYzFhM2ExYTZmYmNmZDNjMTU5MWJmNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5MDMzMzQyYzRmNTJiNmMwYmY1ZmU1NTNhZmVjMjVhZmUyZGRmZWJjMTE0OTA0YmIxZGEyMWI3MGEwZGJkNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzZGIyOTFkM2Y5Y2IwYzYwZjk3ZDA3Y2UyYzgxMzI1NzYyYjUzNzVjMTljOGUzMTM2ODkyZDY4MWM2OWE5OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxZWJmZTk0MjU3YjliYmE2NzkwOWU0NGY4NzhmZGNkNzc5Nzk4NTdhYTA5YTYyZWM1MTc2NTAyYzBkNTliOTgifQ"
+        },
+        {
+          "resource": "repo://lib/data/services/app_release_service.dart#L28-L70",
+          "version": "repo-lines-v1:sha256:fa38a81b79d55c801e16d4f9711b7986b595d0a3e4e3d5deb33567b9aa7fc959:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwOTBhMzQ0NjMzNDNiZjU1ODE1N2M2ODUzZWMyZWUwZGMyNDg2MzM0NmY3MWZlYjllYmQ4MGE3Njk3MDI4NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkNzM1ZjUwNDI0NjQ0YTVmMTNiOWMyMDc4MTMwZDBkOTFlOGM5MzNhYjhiNmI5ZWEyYTA4NGQyY2VjNmUwMWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4MTc3MDVjNTIwOTg5NTRmMDUzNDA1ZmY5ZDlkMjVkNTFjNjcyM2E1YzQ3YjUwOThmNDAzMGM0YjczNGFiZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmMTNiMTNiNzg1ZDlhMjNkZTAxZTg4NDEwZWJkZjU2MDEzZDQ2NmNlMDU5YWI4NTNkN2ZjODhjYzRhYzA4N2MifQ"
+        },
+        {
+          "resource": "repo://test/unit/repositories/app_update_repository_test.dart#L110-L215",
+          "version": "repo-lines-v1:sha256:f5f2328c0108781ba64da15a218b74058631cc0d95173ca6a3f1d971f649cb94:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmYjc4YmFjMjQ4ODMyOTdhZGUxMDBmZjIzOGE4MzliMmM3YTQ1MjNiYTAwYTZiZDhhOThmMmE1NjQwNzMzZTZmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmZWY2OTAwN2E3ZTc1Y2NkYjJjMTllZmE5ZDk1YzQzYmY3ODdmMzNhMmI5YzgyNjVjNGE1Y2U2NDJmZTZkYmVhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlOTc5ODJmYzg4YTEwMTkwOTkwNmIyNThmOGFmNTY2NmUxYzNiMDIxZWQ2MDI4MGMzODc2NGZlMDFmYjQxODkxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxM2MyMDFlZDdmMWUxYWU3OWI2NDAwM2U3N2MzZmMzNjE5MTZmODMzYzY2OTFlYjgwODEwZGRkMWRmNGRjMjVlIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_68d2949ccd6d47bf8a2c0f2312e50fd5",
+      "statement": "An update only carries a usable digest and size when GitHub publishes both a well-formed sha256:<64 hex> digest and a size for that asset; otherwise both fields are null and the pill fails closed to the system browser instead of downloading an unverifiable APK.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/app_update_repository.dart#L88-L96",
+          "version": "repo-lines-v1:sha256:43e04da847e522ae70f7269e838ca9ae74a4ef4fd313f8c2c7bdccebab45945a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDlkNWIwYTMxNWU5YWU1NjkyOTI4YTIxYWFlMTIyMmFjMjczYjRiYTE1MGM0NjJmZGI5ZjMwODY4ZjExN2NiOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzkwMzMzNDJjNGY1MmI2YzBiZjVmZTU1M2FmZWMyNWFmZTJkZGZlYmMxMTQ5MDRiYjFkYTIxYjcwYTBkYmQ0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDdmYWE3ZTM1MGVhMDlmNTAwMzM0MzcwOGIyZjcyNDZiN2NhMDYzYWZkNGFjYmE0OWZiOGUwMjU1MGZlMGQ1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDFlYmZlOTQyNTdiOWJiYTY3OTA5ZTQ0Zjg3OGZkY2Q3Nzk3OTg1N2FhMDlhNjJlYzUxNzY1MDJjMGQ1OWI5OCJ9"
+        },
+        {
+          "resource": "repo://lib/domain/models/app_update.dart#L18-L24",
+          "version": "repo-lines-v1:sha256:db9b2d1834347f794a4c3a15bbdce7bff9d1fb2c63f24864716fe6c2771f6aac:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzVmNGFmNzgzMDExYTBlNzEzZTczNTMxZDJiZmI4ZGJmZDdkNjUwNjFhMmRlMzY2ZTc5YTNlOTc5ZTI4YjE5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjE3ZjkzMWUxYTgzZWJkYzZhZWU3NDg1NGUxOWFiNmJhYmZhMzFiNTJhMTMwZWZlNTllYzYzYTdjZDI2MDZiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzRlOTY0YTlmZDMxNDE0MWE2OWMyMDgwZDU1ZmNkYWYzYmNhMWM5MmEzNDgwM2U5ZWUwMDg5OGUzMWMzNmNkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGUxZTM5MTY0OGM1NWYxOGIwMGFmZGEzZmZmNzhkOGViMGM0OWYwNGI4ZTQxNTliYzlkZDk1ZTlhYjFiMTRkYyJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/views/new_version_badge.dart#L36-L46",
+          "version": "repo-lines-v1:sha256:f3fd4b53b0f3a4166a29700621843de3bc14bd8ed7c2f7c44c53ba5984200910:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhOGJiZjcwZWZiZjJlNDVjYmU2NTg0NTBkYjYyMDIxNzc3NzUxNDdlMmY2NzRjZDNlZjUzMDdmMjAwMzk4OGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjN2JkNzQ0NjM1NmI2YjQyNGYzZjQ3OWY4NWZhZjY5OGZlN2ZkNjQ3ODRhZjE4YWJlODI4YTQ2ZWE4NGU3N2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjZDMwMmRhMTQ1NTY1MDE3MmM3YWRjODIwZjFlMjNkMzFmYmIwNTIwZTg3YjNmMjc0Njc1YjNkMDM5NzBhMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlOTUzMzRiOTYzZDY3YjFiZjc3ZWI5ZGJhOTQ4OTgzNDg4NTQwMTNiMDczZjA0MTY0NDI4ZjQ3NzYxZGVlMGYifQ"
+        },
+        {
+          "resource": "repo://test/unit/repositories/app_update_repository_test.dart#L150-L172",
+          "version": "repo-lines-v1:sha256:4f2f4d5eff7115cf3fb2767cfa02ea59d2e2103087ff5bfbee53732058d227fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMWYxZjU3MWZhMGU0MjI5NDdmODM2YzliNjI0MWNlMjQ5Y2YxOTljY2QxNWU4Yjk1M2YwYmZmMjkzYmIyNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhOTM0MTM1OWI2NjdhOTk1YTlkYWI2ZGQwYmFjYWYzMjRlZmQ3YWJjNzdhYTc0OGMwZTZiOTdlODkyMjE0N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhZWZmZjBkYjQzZGFmYmEzYTAxZDgzOTYwNjk0ZTk5NmY5YTg3ZTQ1MjJmNGZmNWFlNzE1YTM0ZDU5ZmE0NjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a154cf0bc01a4efeb13dae476d652e9c",
+      "statement": "findUpdate rethrows a failed lookup instead of returning null so callers cannot mistake a network or platform failure for \"up to date\", which would trigger a cache prune that deletes a verified APK.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/app_update_repository.dart#L67-L96",
+          "version": "repo-lines-v1:sha256:1504ac9b7ee9712bba9daec317ef7f97af66c56abac17c2fd326e587cb0fe61a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZWFiODQ4YzAyNzlkMzAxNGZjMTk2MmU0ZTEyOTIyY2E3NTY3MjIwYzFhM2ExYTZmYmNmZDNjMTU5MWJmNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5MDMzMzQyYzRmNTJiNmMwYmY1ZmU1NTNhZmVjMjVhZmUyZGRmZWJjMTE0OTA0YmIxZGEyMWI3MGEwZGJkNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzZGIyOTFkM2Y5Y2IwYzYwZjk3ZDA3Y2UyYzgxMzI1NzYyYjUzNzVjMTljOGUzMTM2ODkyZDY4MWM2OWE5OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxZWJmZTk0MjU3YjliYmE2NzkwOWU0NGY4NzhmZGNkNzc5Nzk4NTdhYTA5YTYyZWM1MTc2NTAyYzBkNTliOTgifQ"
+        },
+        {
+          "resource": "repo://test/unit/repositories/app_update_repository_test.dart#L207-L225",
+          "version": "repo-lines-v1:sha256:a2cf4c36e7fd95e5facd157a245a086a3501b4cb9ee4d8ba8139ba6232977504:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwY2FlM2RjMjc4ZjY0OWFhYWViMTlkN2ExMGM4NjM2NDI1MjNmOGVmMDBjOTE4NTM2MTM0ZGIwYzQzOTg0NTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiZWVmMDhhYmQzMzE3YjUzNjRkNGRiMThiYWUzNDI2NmY3MjQ4Yjk3NWM1MDMxMTllY2JjY2E5Nzg1YWVjZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2OGM2NzNjNzhiODFmZWM0MDU0MDhjN2VkODYxNGU4Y2I5ZjgyZGZlMTg0Nzc4NTQ1M2ZlMmE5N2FiYzQ2NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlMDZhM2M0NTBiMzZiNDZkNDRlNTY4MWU5NGUyZGQ0YWYxNGM2ZmI0NWY1ODI0ZjhkMGQ5NjYzZDRjN2Y3ZTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ad44bca97b5406b9ad4b9edf00b4980",
+      "statement": "download requires a digest, reuses an already verified APK in the updates directory without a network call, otherwise streams to a .part file, rejects and deletes it on SHA-256 mismatch with UpdateChecksumException, and only renames into place after the digest matches; a FileSystemException — including one wrapped in a DioException — maps to UpdateStorageException, other transport failures to UpdateDownloadException.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/app_update_repository.dart#L100-L148",
+          "version": "repo-lines-v1:sha256:832562b73bdba065f0999725fe3536106bf89aceabccd7948944909c46d574e7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMzVhZGVkZmU0ZDg1MGQ3NzhjZTQ5YzJmM2VhNjdkOGZiNjdiM2RiNjA0YzRkYzY5ZThkNmNiMTNmYjhlMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxZWJmZTk0MjU3YjliYmE2NzkwOWU0NGY4NzhmZGNkNzc5Nzk4NTdhYTA5YTYyZWM1MTc2NTAyYzBkNTliOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjZmMzZGM2MGIzMjRhMThjOTFlNjQ2NzFhMzNmZmZhZTcwMDE1MDlmNzA2YzI4MmI0N2E4MDkxNGRkODliODQifQ"
+        },
+        {
+          "resource": "repo://lib/data/services/app_release_service.dart#L72-L84",
+          "version": "repo-lines-v1:sha256:2adf6be26f7ebc2ec128af969fd9330035ff860b623103d266f83262dfeaf084:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZjY5MDA3YTdlNzVjY2RiMmMxOWVmYTlkOTVjNDNiZjc4N2YzM2EyYjljODI2NWM0YTVjZTY0MmZlNmRiZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyNmVlNTFiNjZlMmI0OTM4ZjExOTA0YTFlY2VkZTVlYmE3OWY1YTEzNDcyN2UxODE4ZGFiYTgwNDE5ZDYzNjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwNjczYTk0ZWJlOWJiY2JjYjRiYWNkZjJiYThlYmYzNDAzOTcyODdjMmFiNmY5ZTEyY2FkODgxOTUzYzA3N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzNjJjMzYyZjVlYjAzNTRjNmUzMzQwMzQ0YjNiNGM3OWQyMWIxYjI4NzE4YTYyOGI4ZjY4ZTIzNGNjZjI4Y2MifQ"
+        },
+        {
+          "resource": "repo://test/unit/repositories/app_update_repository_test.dart#L240-L368",
+          "version": "repo-lines-v1:sha256:e679b5c01d83d2fcfea982a61181e3be5a5e5fbd20639e9d7bbb079c4044d6c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkMjA2NDRhMDc5YjNiODFhNGYwMmViMDU2YTkzZmQxMjM0ZGZhYzE0Njc3NDRmYzFlZjcxZmQ1ZjU2NjBjMTI0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjYzQ4YWRmNDg0ZTY3MmQyMGE3YTIzOTcyMjY5OTk4NDY3ZmUyOWRiMmZkZWM3NDMyYjU3NWQxYzc2YjcyZmRhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmMjVhYjkzNjViNTg1ZGRiZjJmNDJjZDc0YzkzMTY3MzYwYmMxOTg4NTQ4OGFmYzgyOTMxNWNhMzlkMmMzNTJkIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwODA0M2JkYzgxYmE3NWFlYzgxZjNlNzBjN2M4OWNkZjc2NjYzZDdhODAxYzNmMjBmNjNkZWVlZWI0MGRhZmRiIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_d70d5b0e6ebb43f3aa4fa20cde20bfde",
+      "statement": "Install outcomes are mapped from Android's PackageInstaller status codes in the repository (0 success, 3 cancelled, 5 signatureConflict, 6 storage, anything else or a PlatformException failed), and a successful install normally never completes the Dart future because Android replaces the app process.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/app_update_repository.dart#L12-L14",
+          "version": "repo-lines-v1:sha256:f384bbe826b54460ee2eefb242cd25b0ee08ded80daf338a3de7d52c5d304100:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTRiNzljNDQ2ZDg0ZmY1Y2RhMzRiNjZjNmZiMWE5YTFhNzU0NzYwYTFlODcyZTc0MjY3YjVlNDYzYTdiMWM2ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRjZTllMmMwZTUwMjJmMTQ5ZWZmNTkwOTFlMDQ2ZDJiMTRiZDk1YjgyOGFhMjVhMWY2MDg5NmMzNzBjZDgwZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzBjMjQwOTcxZGM4Nzc1ZTY5MjdhOTU1MjRlYTRiYTFhMjFiMDEyZmVlN2NlMmEyNzZiMTA1MDhmNmFiYTFmNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTM4NGM3NWRkNmZjODVhYTE4MWNhODdmY2E5OGI3NjNhNDhjOWFkOTlhZGFiYmFjMmMxYjA0ZGJiNzA3Yjg4NyJ9"
+        },
+        {
+          "resource": "repo://lib/data/repositories/app_update_repository.dart#L151-L165",
+          "version": "repo-lines-v1:sha256:15577c6d6c23df68c6e705201e99c0938258107106bd8c52700877627fe2c485:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZDExMzgwYzZkOTdiOTRiYWMxNzgwMjNhZjYwMTcyZTk4ZjFlZjY3YTJhMDIzOWQzNDBmZmJiZGI0MGFjNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1NTM4ZGIxMmQ3NWM2MDcyY2NmMWI0MTgzNWEyYmZhMDYzOWQ5NTlkMTBlOGQzYmJkOGRkMTZmNWI1MjUwNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0ZDlmYWQ5YmE2OTIyNzhjZDUxMjQzNThmOTk3ZTE0ZTBjMWFiMmY1Y2IzYzAwNjNiOTA4NjBkNDRkNDM0ZDgifQ"
+        },
+        {
+          "resource": "repo://test/unit/repositories/app_update_repository_test.dart#L370-L406",
+          "version": "repo-lines-v1:sha256:9673274194e01299601639c0ec62c225c877aa86ecd0390a903f30b7d560e619:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkZDEzMGE4NTllODljOWRhM2Y0MTNmMDI5ZGY1YjNlZmQ1ZWQ5NGQ2MmUxNWY0ZWY2ZDU5OTgzMzY0OGM4YzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjNWE5ODc4ODM5MzVlNzEwMWFjOTQ1MDdhM2YzYTE0MzlkYzYyYjc2ZmU2NjU2ZDI4NWU2ZmUxMTY0MzVlZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiMWU2Y2U4YmY1NjhhMDM5MTgyMGY5YWE1OGE2OGU1MTc5ZTlkZTZmZGUzNGExMThkZTcwMjRlODU5ZGRmMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4NDM2OTRlZWM0OGY3ZDU0NTA2YzQyMDE4N2NlNWUwNDlkZGJlYTE1OTQzNWVmZmNmZmFmNWM4YjYyYWZkOTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d1dec40f08d4b55b14c927ce6b9e05a",
+      "statement": "The Kotlin side registers the ledgerly/apk_installer channel with canRequestInstalls, openInstallSettings and install: it streams the APK into a PackageInstaller session on a background thread and commits on the main thread, requests USER_ACTION_NOT_REQUIRED on API 31+, relays a pending confirm activity, and both sides drop superseded attempts (an abandoned previous session plus an EXTRA_SESSION_ID check in InstallStatusReceiver).",
+      "evidence": [
+        {
+          "resource": "repo://android/app/src/main/kotlin/com/example/ledgerly/InstallStatusReceiver.kt#L10-L52",
+          "version": "repo-lines-v1:sha256:f9d9ed1f9190fb2299d44053c938edf2997b0fdd4e0b344534a2baaf17887cbf:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxY2U5ODI5Y2MzNDhlODIwYTExNDkxYTMwNzc2M2Y5MTBjMWU0MTBkN2UyZjBkNDVmNTEwZDY4ZDY4ODk2MGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4MTZmYzc5Y2U5OWNkNDVjODU0NjdkNjk1ZDkzM2Y2NzgwY2MwOWQ3N2QzNzQ1YmE4ZmUwZDkwNmZkODI3NzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://android/app/src/main/kotlin/com/example/ledgerly/MainActivity.kt#L16-L129",
+          "version": "repo-lines-v1:sha256:596b36c077298552da18bf97a88ad4a130b8d04cd46fe11ab20dfb48b8f80147:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhYjQxNWQwMjExZDlkYWU3OTRlM2NlNjYyOWI0OTU0MTRhMGQ3ZjViMmVhZDU5NjM0NjU5NzBiMDIzYjhhYmI3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3NjI5NmEwZDU4NWQ2NjljMDIwY2ZmMmY1Mzc3MTdmMWQ3YjhiYjU4YjdjYTZiZGVlOGJkZDQxYWE4YTQzMzYzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://lib/data/services/apk_installer_service.dart#L1-L25",
+          "version": "repo-lines-v1:sha256:5c8bd176afc6f90f2422ab56adb44eb1fa0c6fde323f80fa2c33e2f28b66d6cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlODcxMDliMTNjNzRmYWI5ZWI2OGIyMjE1MjVkOWJhNDMwYTEyMzJiZTJkNDJkYmRkMjgyM2U0ZDQwYTdjYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjMDgzZmNhY2M1MWRjZmYyYjc0OWU0YmQ0YjAwNmFlNzk4ZDNmODUzM2NhZTZkZTI2MjcwZTBiZDVkODMzYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_25bba5e151be48cd9b598e5928a0559a",
+      "statement": "AppUpdateController is keepAlive so a foreground, tap-only download survives leaving Settings: taps are ignored while downloading, a tap while ready or installing re-installs the cached path without re-downloading, and an attempt counter makes superseded install results leave the state untouched; throwing canInstall or openInstallSettings calls fail to failed(generic) rather than stranding the state machine.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/settings/view_models/app_update_controller.dart#L16-L100",
+          "version": "repo-lines-v1:sha256:947f5527668f3d17fedfa15bb74a30df2d19dba6706886f60e65aa7c6c33c3b7:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzNDdmN2Q1NjZkYjU0MDVlY2FjZDU4ZjJhYTNhNGIwMTA3MTI5M2RlZWYyZGRmNDRjZGQ0MmMyMTBhN2Q5YTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0YTZjZjVjMjA3NzRlMDk3NWMwMjdlOGI0YWFkMzQwNTgzMGY5ZjQ2YzJkZGIzZWE5ZGU3YmNjNmE1YzRmZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhYjM3OGQ0NzQ3ZjUwOThkZWIxYzI5NTk2NTgyYzhiMWU5OGJmNjRjNmMwZDIwMTkzNThiZTFlZDlmZmE1NGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzM5YTA2YzFjYmIxMjQ0ZTMzNjNkMzhiY2Y5ZmE1MGNlODRmZWQzOTljMjE5M2EzYzdmMDhkNTk5MThiMmEifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/view_models/app_update_state.dart#L8-L30",
+          "version": "repo-lines-v1:sha256:f1ec5c61f7cce69adefd386a15c556d4e6e5762609907d87ec631ffbace8b6f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyODJkZTZkMGFiNjgyYmRjNmZkOGJlNDJkMDA0ODM2ZTRiMDA4NmYxMDg1ZGI4MDhhMzJhYjgyNmZmZDIwMGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1ODg5YmZmYjI1MTJmOGFiOWZlNDRlZGQyZDJjNmU5ODI3YzY5OTg1ZGFmNTZlNzM5M2UzYThlYjNlYTdiMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/unit/controllers/app_update_controller_test.dart#L120-L210",
+          "version": "repo-lines-v1:sha256:647929573b50ae9707c2aa1ba8d5df4b6e9b5c0534fe29be88ea7b93b6c1ca7c:eyJzZWxlY3RlZExpbmVDb3VudCI6OTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkMTEwMzhiOGJiMzkzNjEwNzgwYjMyNDVlOWZiYzA1MTMwMDUxYWRhMDBjOWVlOGM2Yjk2MDY3ODE3NTM2OGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwOGRiNmI1MTRkYjc2OTc1ZWQ2ZThkNmYyYTgxYjI2ZDQxMDY3ZmIxYWNjZTkzZDkzNTc5ZTVjNmRkZmU5NzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1YjU5OWRlZDFmYTA1Y2JjOGQzNTA2OTc0ZWVlZTljMzhjODkxNjAwMzZlMWFlNDNmYjAxM2VlZGZiMzZmYWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_deaa6186d76a4af48e480c75c0535beb",
+      "statement": "Every in-app failure falls back to the browser: each failure SnackBar carries an \"Open in browser\" action, and the fallback opens the APK URL with LaunchMode.externalApplication through openInSystemBrowser, which treats url_launcher's PlatformException as a launch failure and shows a localized SnackBar.",
+      "evidence": [
+        {
+          "resource": "repo://lib/core/utils/system_browser.dart#L1-L22",
+          "version": "repo-lines-v1:sha256:20d79d96986262f3fdabfdb0452243e9e2775477d708890cffc1d3debb43752c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlODcxMDliMTNjNzRmYWI5ZWI2OGIyMjE1MjVkOWJhNDMwYTEyMzJiZTJkNDJkYmRkMjgyM2U0ZDQwYTdjYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/views/new_version_badge.dart#L26-L96",
+          "version": "repo-lines-v1:sha256:f6588c5d7eb9c68f5767a332934e020965d55820b42c5ea74f9e4e8162183aab:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0YTJlMTFhMzdiMDU0MDM5MzFmMGVjZjJhZDk1Mzk4NDZlNmU1MGY4ZGVjNmNiZTdlMjY5ZDU3Njg4YzEzOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhZDk1ZjkwZTZlOGY1NjljOWE5YzgxZmUzMzU4ZDhjY2RmMTViN2EzOGZkYTE2MmMyMTkyZjhkZWQ3YjY2NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmNTdjMzllMjRhYWYzNzMyOGVlMmJlZWE4YTU2ZjI1NmQ2MTVlZTdiM2E2Y2UyOWI5OTMyOTFmOGM2MTY1NzcifQ"
+        },
+        {
+          "resource": "repo://test/widget/features/settings/new_version_badge_test.dart#L81-L143",
+          "version": "repo-lines-v1:sha256:a544f31eb4df72adeb160c8d5d25c68daa34aeec77b7920cd7af3f841e04f25e:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyM2VlNjViZDgyNGY5N2U4MjdiOWNkYTFlNmJmMmEzZDVhYTBiZTdiNWY0ODYxMjBjYjc0YzJmODBkNjM1ZGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5MWFlYWUxNmY5MTVhNjIxZTgwMDg0ZjUwNzY4ZjAzNmU2OGRkMTQwOGE4OGZiOGFjYzhkZjgyMjJhM2EyZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwNTljNWVjNGYwNDNlNDYwOTcxMDkyY2M2MTBjZWZjZTcyNThjMDQ0ZWVmMWRkYTVkMWRkOTM5ZjI2NzlhZjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_69fad1623a0c4b9eb683adaba8a024ab",
+      "statement": "The app declares REQUEST_INSTALL_PACKAGES and UPDATE_PACKAGES_WITHOUT_USER_ACTION plus a non-exported InstallStatusReceiver, and this is guarded only by a textual unit test that reads the manifest and MainActivity.kt; the Kotlin install behaviour is verified by hand on a device against the plan's manual checklist rather than by tests.",
+      "evidence": [
+        {
+          "resource": "repo://android/app/src/main/AndroidManifest.xml#L3-L36",
+          "version": "repo-lines-v1:sha256:9a443d40c9e5815c0a33f1b167cd88a270b4f2d2ab3ac3a938456aa277545b18:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0OTMwN2IzNTgyNzlkNzI2NjMwOGNiZDA0ODkxMjU3MDQ2ODUyYmNhYzc5OTI5ZGVhNWRjNTMxODViNWNjOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzNTZjMTU4ZTE0ZjQ4ODc0YWExZDA1NGMzMDc0N2ZhMDlmZGY3NmYyYzUyOWE2NWVhMGU0MWQ4YmVkZGVjYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiNDIyZThjYjM5MzcwNDFjZDRmYTA3YmFhM2JjMmZjZDdhNTZjOTExZmRkMTdhNDg1ZjE4NjM2YjJkZTBlMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhYzYwOWY4MmQ4YjU3M2U0MDdhY2E2ZDViNDg3MTdhMDM5OWZlODYzMDhkYTQwNDk3YmJlM2MwZDc2Y2NhYjMifQ"
+        },
+        {
+          "resource": "repo://docs/superpowers/plans/2026-10-30-in-app-apk-update.md#L1783-L1800",
+          "version": "repo-lines-v1:sha256:78f463eea7cdc5443419335f8d8423c45cbab3eb212015e390e6f84fedd99470:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllY2JmN2U0ODI0NTc2NzAxOTZkZTkxZmJmZmZjZDM0MjQ0OWRhZTlmYjc4NjA4ODgxMmE3NDAzYjk2Y2E4ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlNGZmYzQyMjFmY2Q0YWMwNDlmM2QzZWM0ZDBiM2JmYjJjNGFiZDAwNmE3NWJlYjJjY2RhNmUyM2ZjZTYwMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0Yjk1ZmU1ODNhNzYzNDU2ZDIyZjA3YzllNTY5ZmQ3NjlkMjFjZmZhOTg1MjhmZDNiZWE4YTVhZDBkMmE1ZGQifQ"
+        },
+        {
+          "resource": "repo://test/unit/app/android_in_app_update_manifest_test.dart#L16-L39",
+          "version": "repo-lines-v1:sha256:6028fe321a11f4a2b862c65e89dd8d60bcf175ae048be5a9743712f43a2fe13c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmZGRkMWZhZmM2ODU0MDQ5NTM1MjkxMTJhZjgwYWEzNDczZjcxMWI3YjVmOWZjZDY5MTY5ZDdkZTY0ZmM3MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkNWVkMDQ4YTgwOWJmNjg4YjYzMjEyYWYxZDNiNjVlZTJkZmY2NzY3YThhMWY5NzYzZjBjNjg5M2VkNGY3ZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_05dee153a24f4ef68544acf6a786b957",
+      "statement": "appUpdateRepositoryProvider lives in repository_providers.dart rather than beside availableAppUpdateProvider so widgets importing the update provider for the value cannot reach the repository, which the import rules forbid under lib/ui/; the repository's installer, updates directory, installed-version reader and ABI are all injected, which keeps the whole path testable without platform channels.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/providers/app_update_provider.dart#L10-L14",
+          "version": "repo-lines-v1:sha256:3b54ea454600591d62e7b36e4c7e8ba23a564e2afa2899a9214899cf264bdcd0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRjNDkxNGJhNWIyN2JmYjIyNzkyOWY4MjRjZmIzYTI0NjI5Y2RlYzU3Njc3NTc5M2M1N2NiNTUzMDJkYjdkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzFiNmViMmM0ZTNmMjU0ODY1NzlmMTI5ZDc3OWEwMTRkMGIyYzgxYzJlMDRmNzA2NTNiMDMyYWE5N2U4YWU2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjYxYWIyMTMzYzg0ZGIyMjdhMzk3NTY1NzIzM2JjNzZiYmRmMWUzMGZkOWZmZmEzZTVjZjUwMTczYTllYmZlMCJ9"
+        },
+        {
+          "resource": "repo://lib/app/providers/app_version_provider.dart#L6-L14",
+          "version": "repo-lines-v1:sha256:23ecb0a3138aeb84a4b1072bcefe2b4f5da47c5a894fd62100d33ecc507e82bd:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDZlMmUyNjg2MTE2NzZjMzEyZTMwNTA1NWYwMmI1NDkyM2NjOWU2MzUwMzk5YmVmZjFhYjE3MTg5NTQ0Y2QxZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTIzNzhjYzRhZGFlOTU4YjI3MGYzNzdlNWE3MDg4MDhmMzAyOThkNTg0YTcxMjczMGE5MGZjNDFjNDA4ZmEyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://lib/app/providers/repository_providers.dart#L170-L190",
+          "version": "repo-lines-v1:sha256:067bd8baa5375bf44e999a1437f7ba2894bee03eed07781350241bdbedf5130c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NGU3MmI2MGZhNDFkM2UzMDJiOGVkN2QxZmY1ZGQxNmM4ZTc5NzJmNWJjOGYwMTAyNDAyOTc0MjdhNjU2OTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0MWQwMjE1ODIzZTNkNjEzYzIxZmFmYWQ0ZDc3NzIzMmZhNTEyNjY5ZDFlOGI4NDZlZTE4YmMzNTJkMjVjNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiODdkYTJlNGY3MDE3ZDZjODczNmIxN2Y3MTVkOWUwZDljYmJkODJjNmM1NjMyNGNiMDkzMmZmZjdlMjQ5ZTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d0489dfd56414f11aed9ce93687211b7",
+      "statement": "Logging for the update path carries only the exception runtime type and never its message, in checkAfter, download, install, cleanUp and the platform failures.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/providers/app_update_provider.dart#L36-L40",
+          "version": "repo-lines-v1:sha256:a6223529ab59eded7a92e6a952accf7a22de509bf21fcc5eefd472c9924cf430:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTAzNDg0YTA2OWMxMzdjMjQxYzFjNGFiYmZlNTI4YjA5ZjhmMDhjZTJmODQ5M2M2NmFiYWU0MTc1NTNlNWM2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTZkNWVkMDJiN2ViM2I1ZWI4NjMwMGUyMDM3MDZkN2I5Y2RjZWQ1MDFiZDdmYzVhYjY0ZmE3ZWQzZjBkMmEyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDZhNTZmMmQ5MzI5YWQwYmE5NzM2OGVlZTA3MDI0MWZjYjQ1NDc4NjBmMTk4MmM1NjVmNWM4ODgzNWRlNTNjNiJ9"
+        },
+        {
+          "resource": "repo://lib/data/repositories/app_update_repository.dart#L129-L145",
+          "version": "repo-lines-v1:sha256:c5ca5f024a2620b36fa0021dc51982eae7ab30ed5eb168e8a445bd02a5019d2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzOTBlZjc2ZjA5YTEzMzY2MjE2MWU0NmZkMWU0MmIwN2ZjN2IxYzFhZmIxOTg3OGJjZjFjNzExMmVkZGFjMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4MzRiY2EyZjg0NmU0N2I4YzgwYWVjNzUwMTI0OTQ0YzRmZWE4YjdkNTIxOTJmYTgyNGM4MzNmYTE1OTIxMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5MDcyOWJlZTUxMDI1NzFmOTcwMjkxNzVmYzk4NGU5OGE3NmFjOWFlYjVlNDUzN2M0YzQ1MTE4NmMwZGI3ZTQifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/app_update_repository.dart#L157-L181",
+          "version": "repo-lines-v1:sha256:b272ec1a633fcdce118f77f2f68458b7030b9649c064f219079be42909af084b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4MDliZWNkMGZjNTVlNWU1OTYyMzllOTEzZjJhODVkNTY4MjkxYmUyODIzYThkNWM0ZTIwNWI3MTExYTNlMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3ZWQ5M2YwYjZhOWNmYjQ1YjQzZGVlNWZiYTE3ZGNlODgxNjk3ZWVjMmViNjg0NTkyZTI4NmRhZjZhMjJmZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3YTEwZTEyZTRkMmU1MjhjZmQ1NjI1ZTJkY2ZmYjU5ZjhmZjI0NzNjY2JiMDQwMGYwMmJhN2Q3N2ZkNTk4ZWQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.0",
+    "at": "2026-12-17T07:34:21.773Z"
+  }
+}

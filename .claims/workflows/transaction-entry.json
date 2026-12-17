@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:99b6bd1d963ff0932b8fe034d75628a3078f24d0f9d25b9bbb1a80fc3a6b1262",
+  "claims": [
+    {
+      "id": "claim_5f459df3d21a43c0895a81eae3809fd7",
+      "statement": "The transaction form controller dispatches hydration from the sealed TransactionFormMode into four entry points (Add with optional initialDate, Edit by transactionId, AddShoppingListDraft as a blank form, EditShoppingListDraft by shoppingListItemId), and every hydration failure is reported as state (empty with a reason, or error) rather than thrown to the caller.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_controller.dart#L87-L275",
+          "version": "repo-lines-v1:sha256:35b28d450545c63ab4841089967dcd0d70cf2fb5e858d17ec2351e724fc1efa1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTg5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5YjYyZjYwZDg1OTBhNTc5Y2Y0NmY4ZDY3Mzc4YzRjNTcyYjk2MmNlY2NkYjkwYzdhNWY3YjQyYjk2MDc4MmE0IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmZWEwODcyZjkwODlhNGQ5NTQ1OThmMDhiZmZkMjU2YzI5YWU0MDZhN2JhNmM0YTFkNDNlMjI3YTZhYmIyMzk3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5N2Q4NjMyZTU0ZTkyOThhYmI5NTg3MjdlMmQ1MTQwOGFiYWYxMzY2MDM1Mzc5MTAxNDBhYmY2NWIzMGFiNjEzIn0"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_state.dart#L33-L63",
+          "version": "repo-lines-v1:sha256:96315811e1b9d5bd592d34b52ee9990ed742b7851fd8db597bece19f3461796c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YmEyYjU5OTY3MzJlNzEzOTBkM2UwY2M1YjliZmRmZTU4YWUzZDZkMzgzY2VhYTMyNzRiMzc1OTY1NWRlYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YmEyYjU5OTY3MzJlNzEzOTBkM2UwY2M1YjliZmRmZTU4YWUzZDZkMzgzY2VhYTMyNzRiMzc1OTY1NWRlYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwOTYzYjZkZTEyMGFiMTU3YjRhODQ1ODFlNGZkYjhlNzJkYmQ4NjQ2OThmNzJmYWRmNzcxMThhMDdlMjU4NzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5NDczNzRlMmUxNmFhNTM3Njc4NDI4OTJkNWE0NTQ5ZDMxMDVkMzZhNjE1N2FkM2FiMmYxYmZhMDNjNTg1NGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d3d20126ca0d45a4a29a4555070b09fa",
+      "statement": "Hydration and command writes follow a post-dispose no-op rule: each await is followed by a ref.mounted check, so a provider disposed mid-read stops reading and never writes state, while the future still completes normally or returns its outcome.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_controller.dart#L110-L145",
+          "version": "repo-lines-v1:sha256:8d49daf017e6473a0303132b8b27d28f8f357559c966c376bd6466af0ac66c85:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzYjNlODRhNWNiODZmNmU3MzllZTRkZjBhZmM5MWIxN2U5ZTlkMWU0NDE5ZGMyNTQ3Y2QzM2YwNzQzMjUzMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMDQ1MDM3ODU3MzcwODU5NTg3MzViODM1MjUxNTdhMDY2ODc3YjZiNDE4ZDk4Nzk0NWMwMzEyNWIxYTQ5ZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1NTUyOWNjNmU4NDNhYTA5ZmM5ZjJmMzVkMzZhNjJjYTUyMTk3M2MwZDM4NzI3NTg1YmJjZmMwYTA1ZmY3M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhOGE1N2JhMmUyMTI4MDQ0ZDYwYmYzZGUwZGYwMWZiMmE1YmJmYmQ5OGQyYzRjN2EzYzMwNTc2ZTRkYjQxZWQifQ"
+        },
+        {
+          "resource": "repo://test/unit/controllers/transaction_form_controller_test.dart#L365-L430",
+          "version": "repo-lines-v1:sha256:bd8e4432b925f9c047733c42154e30dd5739b9f1e45962bb662e75316f062b45:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZDc4ZGNhNWU1NjJjOGM1NWY0ZDljZDEzNmY3MWI4ZjU1MjdiY2IwN2FiYjY0OWNmMzJjNzVlZDhhNGIzMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NDJhZDcxYzAyMmExOWQ2MjZkYTk2Njk2Yjk5ODQxNGJkMDI2M2UwMWI4MmViMTQ0NGI4ZjUwOWE4YjRlNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3NzZkZWE5MmMzYmRjZThiZDhhODliYTY3YzFlOTAxYjIzMjFlMzkwZjcyNjBlYTU0Y2U5M2FlOWZhN2E0YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwNTUyZDhjYTJkNGNmNDZjYTI5NTY2NmVhNGQwZDdiNWVkZjQ5Zjg5MDZlMWYyYzA4YjU1N2YwOTg0ZTIyMTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f1ac2c715e148eeb1e3c0a2ede48b93",
+      "statement": "isSaving and isDeleting serialize the save and delete commands: each flag is set across the awaited repository call, canSave is false while either is set, keypad and field commands return early, and the screen disables controls and blocks back navigation during the mutation.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_controller.dart#L281-L290",
+          "version": "repo-lines-v1:sha256:b8ea7f5ddec1a4ed791d32a840fce007b19176a2791045f87eea725912b373cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyNTNhYzVkMmM2ZmQyZTc2ODZhZThjZjk3OGE1MjhkZDA5NjUzNWMyZWQ0NDQzZDdlODI5NWY0YTQ4NTA2OTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyYzRmM2NkNzBkNjVmYzNjZTEwYjU1YWYyMmFjMjVkNjc5NzI2YWE0YjZkMzQ2Zjg1MmQ2MWMyMGEwMTEzMzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1NjFhOWY1N2I0NTcxYjAyNjY0NjU3OTc3MDQ1M2NlMTk2OGFiMjNmNThlOGE2ZTI0ZjAyMzk2OWIwNWMwMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5NzA2YTYxMjY0NGM5MjUxOTkzOTgxZmIwZTFhMDczMzc5MThhZWQ5YWU4ZjM2MmYzNTBiNGYwN2YxNmVmOGQifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_state.dart#L284-L300",
+          "version": "repo-lines-v1:sha256:a0a93afae8c42423d6d518c6c480e8a1476fa93d29e65aab278a9bf8f5d4eec1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlMDJkZDhmN2UyM2Y2YzM1OWIwYmVkN2YwZTE5Mjc5M2Y1ZWVlNTdmZWFiM2Q2NGZkYjc5Nzc4OTk4ZTE2MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4MTk5MTA0MDFiNGVlNTQ0ODE1NTAzYWFiMjEyNjBiMzBhNDI5MWYyZjRjN2U4MjBhNjc3MzVhNzU4ZjFkOGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyNmQ2MjhjZjlmYTE5YzYxY2M1NGE0YWZiY2RhZDZkYTczMDMxODQxYzQxYmVmYTVhN2I2NjVhYmU5NTM5NTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzYjJhYjc4Yzg5ZTUzZWVlOGI1OWZhZTc0ZGM5MGU3ZTlmYTc3MjM0MmRkMzExYzM2OGM2NTVjZjYxODkyZTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/views/transaction_form_screen.dart#L418-L436",
+          "version": "repo-lines-v1:sha256:24a4fdc9fd71ad9b0f1ddb903536604305b01ea27df05bba06002a33b9571540:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljNDFhMGYwYjg3M2UyZDhjZmI4YjdlYjk0MjhmOGRkNWM4ZTJiMTYxYzFkYzBlOWZhYzhmYTFhOWY0OGVlMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhMjhmNWJkYzBjMDUxNzViOThmZGZjZDdkNjllYzgwY2U0ZDZjNzc1ZjgzNzAzNGMyMzcxZTcyYTVhZmIyYjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f736ddeb1fa644a1a5496119b189dbfd",
+      "statement": "displayCurrency is user-owned: hydration seeds it from the selected account with currencyTouched false, an account change then re-seeds it, and once the user picks a currency in the picker currencyTouched becomes true so later account changes update only the account.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_controller.dart#L393-L470",
+          "version": "repo-lines-v1:sha256:d116ecdf1c35431827ab8120126e42dff69822869787c05f1e3c48dfe8ee5f9d:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0YmQ2YjRiMzk4NmE0Y2U1YjJlYWFjOGI3MjIyMTRmZDBmYjliMWNkY2I1NDg5OTExNDdkMTQ3YTdlMGY1ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMzMzZTU0ZjRjMThiZDBjYzhmNWNiN2Y4MTA5ZjkxMTAzMDkxYjhhM2U0MmQxM2NlYjc5ZGI1Yzk0MDFkZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkNzgyYjJhZGZkOTAxNThlNGNjZDAxM2YzMGI4YzdhYTUxMzUyZWUwZjllNTBiZmU4NzM0MzQ1ZDBjNzc2YWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyNTcwOWYyOWE5NzQ2NjEyNmVmYjIxNGUwMDAwZTQ1ZjAwZGU2MDIxNzBlOGUyOTk2MmNhZjg1NGMwNzA5MDIifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_state.dart#L230-L240",
+          "version": "repo-lines-v1:sha256:a53a86efa40801ae6286bc6af66b9aa644f77c6aa1a9e43c0c46ec71b57540b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2ZGU4YmY1NjhjNDJiMDAxMDNkZjRlYmQyZWE2ZDdiOTliYmRiMzU0NDY2YThhZTQxNGJjNDlmYWVkNTFhN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1ODhmYTM3NWQ3ZmQxMzI0MzUyNjg3Zjg3Y2I2OGFiN2Y2NTljMTQyYzA0ODBlYWMzOTM4YzI5NjljODdkNTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3NzhmMGNlNWUyMjY0NmUwMTM0ZWM3ZWRjNDQwYzUyZTA3ZmY2NjhlZTIwZTBjZWJhYTcyMDcxZmNjOWM4NjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5OWM1OTlmNjc5Yzc0MzhkOWVkNWIyNDAzYjg0MDhlY2NiZjYwZDY4YzkwOTI0NzliNzMxYTNkZmJjM2YyZjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec43632e9ebb499195737898d5968f56",
+      "statement": "Both selectAccount and selectCurrency refuse to change the currency while the form holds destructive input (a non-zero amount or visible keypad input) unless the caller passes clearAmountOnCurrencyChange / clearAmountOnChange, keeping the widget's confirmation dialog as the only gate before the keypad is cleared.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_controller.dart#L406-L432",
+          "version": "repo-lines-v1:sha256:d3fee193d52fbcc05c9f77afd2fb8219635efa8e79ee9b562bdae62227defa56:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyZWVhZjA3MmQ5NjI1OGNiMjliOTMwZGQwYWQ4ODcwYzJiOTczZmM1Njk4ZThhOWMxYTAyNWIxYWQzY2M5ZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5YmIwNWI0ZGEzZjZiOTYyMjY2YTlhYzVkNzQzZTY1MWRiZGRiOGJiMGM4ODMyN2RlMjNlNWJkY2M2YjkyNDQifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/views/transaction_form_screen.dart#L532-L590",
+          "version": "repo-lines-v1:sha256:62363af4140f6c9b2358cddc13212440c86780f40ca7928d61e9bc161f232858:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiM2I1OTk2ZDBhMTNiNTZlMTdhZTMzNWY3YjA1ZmY2MmM1N2M4NGQ2ZTlkODQ5Y2U5MGJhYzJmZmZjN2Q3NjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3OTJmODQ3YmIyMWNiMjkyZGQwOWY3ZmE2ZTdjYWM0YThjMTRkOTdkMzg5NjMzYjNkMTUyMGVhMTRiNWIxZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1NGNlYjE1MmJmNjM0MjUzYzM1OTBjNjg0YjY3ODhiZmFlMjYzNTU5ZjYwMzQyMGNkM2JlNjU4MTE5ODcwOTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b25f31306dc41aab84cc07352c14352",
+      "statement": "On save the controller sends displayCurrency as the transaction currency, and TransactionRepository.save accepts any currency seeded in the currencies table regardless of the account's currency, pre-checking the FK and throwing a typed CurrencyNotFoundException instead of letting Drift surface a SqliteException.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/transaction_repository.dart#L498-L535",
+          "version": "repo-lines-v1:sha256:cb0334db267f5a472d4715ffc0563c3f8c943ba5917f2997d1a32f76014bf4b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3NzZmNGIzNzc3ODlmYTA2ZGVkYTM1OGY4OTJkNmJmYTkzOTY5YzA0N2YzNzY3MTFiZWI3OTk0ZmVlNTNkNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmN2I1NzQxODdlZTAwNjQwZTVkMTdhMjRhMWE3YTlkNTdiOGUxNGE4YjQzMmUwYmYxNGQ1MDI2ODU3NGU0ZDgifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_controller.dart#L509-L545",
+          "version": "repo-lines-v1:sha256:c03e32ad59467a34187e82b11c2b8093fe8fcb7d6d674ad76d160ad542e2d25a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxNzMwZTg4ZTNmNjMxYzdiZWE4ZmY3MTA0N2ZjZjNkMjg4MjEzOThhNTEwYmNiYjlmNjkzZGJkNzQ1NWZlNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlYzEzMmJiMzk3ZGExOTU4ZmQwNjkzMmZmZDkyZDdjMWUwYTJkZGQ3MmNlNzU2MWQ0NjcyOGQ0ZGUxM2IyNjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhNWU3YjU2ZTY3NjIwYWQ3ZGEzYTI3NTY4OWUxYWI0MmJlMTI1M2UzYjA5YmU1NmE3YTM0NTMyM2IzOWU2MGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1YjFjZGIzODIwYzk2YzM2MTc0YzM5NDlhMzZhMzEzMmE5OTRkM2IzMzlhN2ZiYzdlMGQ4NTJlYjEzZTQ4OTcifQ"
+        },
+        {
+          "resource": "repo://test/unit/repositories/transaction_repository_test.dart#L346-L383",
+          "version": "repo-lines-v1:sha256:bdfb745401071fe672a539d94175d4619800ad5c0a2f3ae9894eb01f54b39f8e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0MTkxYWFlOThhZTUwOTI3YWU1NTQ5MDI0ZTJiYTdmNjZkYjEzZTE0OGZmYTkzNjFkNWQwNTEyMTJjNWJiMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2ZDM5MjQzNjdhMzUxYjU5OGU5NmJiZTZkOGE5NDljYzE2NGZkNmU3NDFiOGI4NDkzZTkzY2EwOWJiZGU5OGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2ZTdmODUxYTc0OWY4MWRjNTk3NGE3YWM3ZWQxN2M4ZmZjNWRhYThlNTU1NWI0MjZjMTFkMWQ4ZDBmZDA3YzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e87abddb1034d0baa05063ad39cf2ac",
+      "statement": "An edit save preserves createdAt end to end: the controller records originalCreatedAt at edit hydration, and the repository re-reads the stored row and writes stored.createdAt with a refreshed updatedAt, while an insert sets createdAt = updatedAt = clock() and overwrites the controller's placeholder timestamps.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/transaction_repository.dart#L509-L534",
+          "version": "repo-lines-v1:sha256:1869abebf85236365c8fdaa43b67c07fee6f8621902a1988678e2645eeda84bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NWJmNjE5YmE5MGUyMDVjYTczOTAxMGM3NTBkMWE0MjY2MDUzYjQxMjFkOTUyMjEyM2QxNzk1ZmJhZmJkNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjOTVkYTYwYmEzNjBkNTA2MTQ5ZjI5N2Q5ZjgyZjYwYmY5NjdiYjZkOTI2YzQ3ZmM2ZjM4MTRlYjIzODE2MmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmN2I1NzQxODdlZTAwNjQwZTVkMTdhMjRhMWE3YTlkNTdiOGUxNGE4YjQzMmUwYmYxNGQ1MDI2ODU3NGU0ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0YjlhMGIxNmI5OTEwYmFhNWQwYTRkY2FmZjhhNjBjNDI5NjMzYmYyYWUzY2JhY2M4MjAyOTA3NTgwZDEwY2EifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_controller.dart#L160-L190",
+          "version": "repo-lines-v1:sha256:355eadbe34d5d648fb781a73346188fab6eeda85ebf1a0aab7c8cbc26fcd4419:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MjQxNTg3YmE1ZTE0NWY1NzM3NzUwZThiODMxMjM0MDUzOTJiZmM5MDYxNTAxY2YwNWNjY2ZiYjdlYWIzNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3Y2JjYjgyN2M3YjI0NzZkNGQ3YWZjZTVkNjYxOTFkYTZlMmZhOTZlY2M2MzliMzg1ZTk1NGFkYWEzMzE0NWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmOTljOTVlM2MyZTQ1MzFhNTA2ZDQ3YzFhNmNkN2JjNzk1NmYzNTIxMTk2ZWM1Y2ZjYzE2OGNmYjkyYzkxYWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3ZjdlNzE5NWExNzBhZWNlNjBiMDU5NTk3YWEzMWU3NWE2ODFkNDdjMGM1OGMyMjdlMmYzZWE2MjU4YmFjNWUifQ"
+        },
+        {
+          "resource": "repo://test/unit/repositories/transaction_repository_test.dart#L385-L425",
+          "version": "repo-lines-v1:sha256:9c938500638252ae4c3b2705cd86177a97769ef7f84d01b46bfdaa0ce7f3e98a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhYzkwNjA5NTdlYzNjMzUwNGY4ZGNkMWI1ZDgyMzgyMTUwODRlODI4NDZlNWJjM2ZlNDI0MjQ1MGNiNGU3YWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyNTNiOGEyMjk4NDQ1NGI4ZWM2NzlkOGIwMzA0NWNjMmIzMTdlZDcwNTI4YzJiYTAzM2RkMmZmMjE0MzcwZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNjQ4YmMyYWEyODlkNmM2YzcwZmQ2ZjIxMmY1OGQwMDU5YmYzMjUzMWU0YTQ1M2RlNzc2NjMyOTZmZDE1MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5MWM0MDVjNWVhMjE0NjhjNTQ5MDNiNDg2NzMzMjIxODIzZTEwZjRhMTQzOTlmMTIzYmM2NWUzMzc2MDAxNjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_46e0c98616c04928a8b4c767baa21b95",
+      "statement": "save() finishes any pending keypad expression before persisting, and because the controller mirrors the value '=' would produce into amountMinorUnits, validation and every submit path already see the finished result while the expression is still being typed.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_controller.dart#L350-L374",
+          "version": "repo-lines-v1:sha256:ed04c7d3d7bb715154d0cd523636b7bb5d2f1e3c429f67f6d77734b91728ceb0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMzU3MjhjN2M5ZjNkMzAzYjZkOTRkNmQ5NWVhYzg5OGI2NGVlOTAyMzE3NTY4NGRkYWZlNjgzNDcxNWFlNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiYzIzMGNiNjBmMWVlNDZmOTE4ODIxMjUxZjgxNzk5ZjEwZTZkOTVmNWFmNDk1ZTY4OTdiMDVkOTg4Zjc1NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwY2RjODVmZTQ3Nzc3ZGZiZGVjYjFlZDEyNzBkMjU4MjU4NTM3NTM3MGMyMDc3YTlkNDAwNGUwNjVjNzI4NjQifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_controller.dart#L509-L525",
+          "version": "repo-lines-v1:sha256:8fbc7d00b8a088dfae9de990ec0348efa782747403b157ead3b041f4673c1a6f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxNzMwZTg4ZTNmNjMxYzdiZWE4ZmY3MTA0N2ZjZjNkMjg4MjEzOThhNTEwYmNiYjlmNjkzZGJkNzQ1NWZlNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxMTU2ZTUyYzdhZjg3ODUyOWExNDZmMWU3ZTMwMzQ4NzVjZDViN2NmOGJkOGU5NDM2MTAzODIwMGYxNGU1ODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhNWU3YjU2ZTY3NjIwYWQ3ZGEzYTI3NTY4OWUxYWI0MmJlMTI1M2UzYjA5YmU1NmE3YTM0NTMyM2IzOWU2MGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmMTY5Y2E4OGI2MTQwOTAyMjUzZDBjZTliNjBkZmUwZjM5NzE2MmViNzQ4YzkzY2U1MWMwMmMyMmEwYTE4ZjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_879beb48e44742208a45f6fea4996789",
+      "statement": "amount_formula is stored as canonical locale-independent ASCII with left-to-right bracketing, a plain amount stores a null formula, and parseAmountFormula rejects anything that does not re-encode identically (including unbracketed mixed operators and other bracket placements); the repository always writes the column so an edit that drops the expression clears it.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/transaction_repository.dart#L615-L649",
+          "version": "repo-lines-v1:sha256:bbd3d259a825d028c6dd5f58168952d1e1f5c0963d9525a76eb6cd102e4d3bc3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NmFkZTRlMGJkODY5NWJkZmU2MTlkYTAwMDFhZDRiYjdmMzNmNDJmOWQ3Y2I1ZmRkMWVjZGM5MGZiZjczOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjYjZlNTk5YzYzNTJmYTcwODQ2ZjczMWYyZDc3ZjMwOGU0YmNmOTQ0ZDExNzhiY2JjYWEwMTYzZDM1MzBmMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/amount_formula.dart#L1-L30",
+          "version": "repo-lines-v1:sha256:a52f2e92c633d4b71352102fb89473fe354cd5a2da67b4f2e57652c177397c02:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyNTFhYWQ2NjEwMmFiZjBjNzkxMGMzYWM2NWE0NTI2MjBmNTlkM2Q3OWUwMjg5MTg1OGFiMjE0YzU2ZjgwZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2ZWU5MGUzYWQ3N2E0OWFkNWY3ODUxZjJlZjk0NjU4ODEzNzNiMTQyY2YwZjQ3Nzg3NzY3ZTE2Y2ZmOGI5YWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNjYwZGEyZGI2YzE0OThhZDY2ZWMzMTI0ZjYxM2Y4ZGViZDhlZWI3ZDM2ZGYzM2UzYWU4NTdlMDVmNzRmNWYifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/amount_formula.dart#L104-L182",
+          "version": "repo-lines-v1:sha256:da8f5ddffdb81e476df5b3fdab147145df4670dfa0f552805a8668bd40ba5a75:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyODIzZGNmOWE3NDVjZjVhYzU0OTExMzRjNWQ3YjkxYTg1YWIzYzdkZjAwMDc1Y2Q1YjM4NTQ4YTI5MjVmNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2ZjlhZDU5ZWY4ZWYyZTg3ZmU1N2FkMGU4NDVjNjVjMzUzNmE4NTViM2I5Mjk3MDExNTA1NWQzZjk2ZjhlYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_173dd38b9a504779985705c9a2e43a4f",
+      "statement": "Edit hydration replays a stored formula so the user can keep editing it, but falls back to a plain amount when the formula fails to parse or does not recalculate to the stored amount, leaving the stored amount authoritative.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_controller.dart#L800-L818",
+          "version": "repo-lines-v1:sha256:4ecc0c7cd2a9d2d1243afeb8d8252d15c1d8b0f442f4afa7d675fb7d8b69fbc2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViNmI2ZjdiNTVhMzA2MWNlNzFiM2I3ZjgwMzVhY2E1ZWQ4ZjI2MDQ1MTM0YmY4MmE0YmM3NDA1ZWNmMWZlYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhZmU3YWJkNmRiNTc1ZDgxYmZmNmZhMzQxNmQ3MWY3Mjc4MTJkYWYzNGUxMWJiZThhZjRiMTA1NWM3OTgyOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/unit/controllers/transaction_form_formula_test.dart#L355-L380",
+          "version": "repo-lines-v1:sha256:ce0feaec7e1ddc09b329cfa19c23dc9bf457ffaffd67756c3a07396da20f60d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzYWQwM2ZlY2VlYjlkYjY5M2ZiMjg3YTI5YzI3ZGNlM2ZlNGRmNGYxOTg2OGUyYTE1N2M0MjNmYzc4NTJkODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2ZTUwYjBkZjczMjJjMzBkMTg0ZjVkMjRjNTJkNGUyNjRiOGMzMGIxMzRlOGNkOTMxMGQ1NWI1ZGIyZDAyN2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4ZmQ4NjE2ODU2NTFlMTZiZGE4YWIzNjIyNmQ2Y2M1OWRhNDVmZmJmZmE2ZjJmNGNkYjNlZGNkMDBiMDc0ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhZDFiMDc0NTI0ZmE1YzRhNjI5ZWNmYTM1M2NiODVkZGNhNTRhNDEyNmUxOGEzNTcxYTc1ZjA3M2UwMDYzMGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b0732846bed744aab548e3a3a8bbafd4",
+      "statement": "Only the repository write can produce a failed save: the exchange-rate dependencies are read before the write, and a non-default-currency transaction starts an unawaited rate fetch after it so a saved row is never reported as failed and the fetch still runs after the auto-dispose controller is gone.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_controller.dart#L509-L570",
+          "version": "repo-lines-v1:sha256:c2477c2c792dad6c107a648c56d8f1cfa2b0467b1d8ea126b5e247d634385abe:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxNzMwZTg4ZTNmNjMxYzdiZWE4ZmY3MTA0N2ZjZjNkMjg4MjEzOThhNTEwYmNiYjlmNjkzZGJkNzQ1NWZlNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ODRmNzI4ZmEwNzAxZjVjNDg0YWUxYjMwNzIwNzIyZGUzNjU2ZGE1ZTM3NjQyZDA4MTZkOGYxN2Q0YzJhMzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhNWU3YjU2ZTY3NjIwYWQ3ZGEzYTI3NTY4OWUxYWI0MmJlMTI1M2UzYjA5YmU1NmE3YTM0NTMyM2IzOWU2MGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3ZGUxNDliYzg1YmY4MTg3NjFkMzc2OTRjZGRiM2Q2MTBjMjYwODI1ZThhODIwNjM5YTFkYmY5MDg3MzNkNzEifQ"
+        },
+        {
+          "resource": "repo://test/unit/controllers/transaction_form_controller_test.dart#L682-L808",
+          "version": "repo-lines-v1:sha256:252fbc929fa8df9c7a070c5c93fc66bfb3f520918fd366ca1236b91e6f56f0bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhYzMzZGY2ZTVjZjExZGQ3ZDVlZmUzMDI2YjlhZTRhNmVlYmVkYWY3ZDk1MzNmZTUxYzRlOGRiZTcyYjViYjJiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1MzJjMjAyNDJjMGYyN2IzYzlmNzU4ZDk3MTdiMzY5YWJmMmY0YjIyZWNmZDJkNDQ5NGE0YTk3MTM2MmZhNTE2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyMmU4ZDBhZTUyODc4M2Q2ZmEyMzc1YjA1ZjRkOWZjZDFmMzBhODJiMDI5ZTYyNGYyZWY2NjZmMGIxYmJiYmY1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_032aa2c6843649a5b9da7776792705a5",
+      "statement": "HomeController composes four day- or month-bounded streams (watchByDay, watchDaysWithActivity, watchDailyTotalsByType, watchMonthNetByCurrency) into one HomeState, emitting only when all four have a latest value, emitting empty only when there is no transaction activity at all, and discarding day emissions that contain rows outside the target day.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/home/view_models/home_controller.dart#L1-L30",
+          "version": "repo-lines-v1:sha256:cb6ce94c961ff8b6a2d3d1211aafeff62c76b73a17717dd75d135c48dd88688f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMDUwNjkzZTI2ODQ3ZmFlMjAzZWFkOGUwM2FjZjNjY2ViM2E0NGI4YzQxNzIwMDNkMmE1MTRjYzM5MmVkNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyOWQzZmMzMTc2NmY1N2Q1YjY4NzA5YTViYTA2OTk5MmRhZTIyMTNjY2Q5MzBiYjJmMzkyYTBjOGNjMmU5ODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzOWEyYTdlMzQ4ZTBkZDE4NDc5NjQ4M2I4OThmOTE2N2M0MTRjODI2YTQxYTdmYTM4OWFjNThmMjFhMDJkNTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/view_models/home_controller.dart#L165-L185",
+          "version": "repo-lines-v1:sha256:c3ca14bc22696b95838fc6ace72ef7bb5ccd00b6e6bb989151b8f2d4f2ead68d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjNzc0ZjFiMDUwYWU4NjczYTE0NGRjNTY0Njk2ZTg1ZTAyOWVlYTlkOGI1ZWI0OGNjNjgwODliZmQyOGU4ZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1YTllMDFlMWNlYWRjYmVmYzgxMmRkMWMzNzU1YWI0MDNjN2Q4NWEwYmQzOGJjOWU3YTZmOGFhNjdhNTM4OGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliYjE0YmFiZWM2NjA1ZWI4NWJjMzMzNDM5MWExMzAwMzg3NGJjYmEzYTEzYWRjMTk0NzFlN2ZhOWIzYzgyMjYifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/view_models/home_controller.dart#L231-L268",
+          "version": "repo-lines-v1:sha256:0a799cf8cd26ee2cbab15640e1d85a14a5577b28f4eefd378f78006a43e8097c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmMjlhMDI2M2UwNzA1ZTA4ZDI1MmY0NjRkMjI5ODlkYjVmMWVhZDg0NWQ2YzJiZTUyNTMwMDg3OGJhZmJhZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_789c87fdcd6d4205bbf4dca47d61f815",
+      "statement": "After a save round trip Home pins the selected day to the saved transaction's date: HomeScreen awaits the Transaction popped by the form route and calls HomeController.pinDay(saved.date), which re-subscribes the day and summary streams so a row dated off the currently viewed day becomes visible.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/home/view_models/home_controller.dart#L60-L69",
+          "version": "repo-lines-v1:sha256:63580e78a519844740dda1013a18f428611468f4167891db7fec018781547795:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwNmI3Mjg0YzY2ZTUxZTdmOGEwZGUyYTdjZmJmNzZmZmQ4MzIxMzhmNWE1MDMzMTU3MmVjOTVlNDJiZDNlMGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzOTI2YmNmMjZhYjI5NGExNjY2NTEzNjdjYzYyYjYxNmRkNGE0NTdhZWI3OTc2NGZjZmZmNDhlMWYyYjE0NWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjZmY2OTgwNzkzNjlmYTc2NDk2ZjNiNWE0NGZiNWE1OGY0OGVmZGM3MGY2NGI1MGQwOTQzM2YyYTg0ZWJiODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0NGFmNmZmMzE2MjFmOGE4M2VlZjQ1ZDM0YjUzYjdlOGQyY2E1YzNhMGZhYWI4ODdiYTk1NTcxMzM3NGFiNDYifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/views/home_screen.dart#L245-L270",
+          "version": "repo-lines-v1:sha256:ce92ff9982caf657262149632adce8368185912aa655b8ec59d7cc5dedb73d8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkY2NmMzNlM2EzM2ZlODFkMzMyNWMyOTE3ZjY3NjBjMTY2ZDg5OWU2MDgzYmExZWY4YzhlYmEwNmZlMjI5OTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyMTBlMTM5MjBkZDA2MDg2ODdmYmIxMGNlNzFjMGZhODY3YzI0YmY0YjAwYTFhYjU2OWM1MDQ3ZDU3ZjkwY2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a01888d21df460299a3991fa5b206f7",
+      "statement": "The form's Edit-mode delete is confirm-then-immediate with no undo window: the screen shows a confirmation dialog and calls deleteExisting(), which maps the repository result to deleted / notFound / ignored / failed, pops after a not-found message, and keeps the form open with a failed outcome on error.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_controller.dart#L573-L602",
+          "version": "repo-lines-v1:sha256:712c4d921ac6c90b16af56811c144c390da6b3a861626c126ddec5fc285f5cf8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0MzMxODllY2Y0MWI5M2ViMWRlZTI1MTc5ZTIxNTQwMzIxZDkwZWNmYTEwZjBjZWIzNzg0MGI3MmE3YTFkNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4MWJkNTZkMjVlMDYzYmMwMDBiZTAxMTgwZjU3ZTczN2EzN2Y0OTlmYWYwNmI0NjI4ZjBhMGQ4ZjE0M2JkZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzM2M5ODkyOTIyNmE4NTY1N2UxYzY3ZWU5ZThmYjI3NTdjYThkNzIwZjU4YzJhZGIyNDQzNGE2MWRiN2YyOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiYmM5ZDU1ODkyMTMzOWYwZTRiY2NlYWI2NzI4ZjQ1ZjYxM2NmOWE2ZmM5ZTZjNmIwMmEyMjMwMDA5NTdkMmYifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/views/transaction_form_screen.dart#L437-L486",
+          "version": "repo-lines-v1:sha256:15f2cc7f30c8f3353362c438f3b46df37990790554d8031c641ef022a91c9603:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NTZjMjMyMDEzMWU0M2M4ZmI1MDc5NGI1MjdkMWMyYmVjMTQ5MDEzNmIxYWQ4YTViYjJlMzFhNzAzYjNhMTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ODA4MWVmZjYwNWU2YmY2NTJjMWYzZDM0NGFjNDlhZTkyMGU3NjhmOTZhNWIzMWRjMjkzMDExYTI2ZjNmZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1MWU2OGZiY2Q0MTMxZGRjNGQwZTM2ZTVkMDNhY2Y3NDRkYmZlNmY1YzA4YzhhODQ4ZDZiNTU2MjdkYjlkZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyMTBiNDQ3MzEzMTcxMTBkYzgwNWVhZjIxOWVmYzg5MWI3Y2QwZjBhOWE0MjJiNzc2ZDQ2ODA4NmM1MWU5YWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c1f407cd94e4b84a35656e44cc3d82d",
+      "statement": "The app's delete-with-undo is a list-surface pattern on kUndoWindow = 4 seconds: the row is hidden immediately with a pendingDeleteId, the repository delete commits when the timer fires, undoDelete cancels the timer without touching the repository, and transaction deletes on the Analysis slice drill-down and category search detail controllers use this shape, surfaced by showUndoSnackBar with duration kUndoWindow.",
+      "evidence": [
+        {
+          "resource": "repo://lib/core/constants.dart#L1-L7",
+          "version": "repo-lines-v1:sha256:b792dd9fbeb32a3f9b89ba6bf1ae13083093cecc320ba9bb64058d99a10ee659:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjNlYzVkMTAyNDAyOTZhMjRiNWY0OWZiMjk5ZDY0M2M3ZTBhYjhmM2ZlOWE5ZmQ3YmNiMzMwZDE0ZDJjMDYyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWZhZDk3MmZjNjU2MDQ2YTE1MTE4YzcyNjE2M2ZkYzgxY2FkZGRiMjE3N2QxNzM1OGQ0MWRhYWVmZTk0ZDYzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://lib/ui/core/widgets/undo_snack_bar.dart#L1-L26",
+          "version": "repo-lines-v1:sha256:a41a51feaf1c21d7bba3af0b5b92db162a06eafdf985c28be8846c7a54ba2376:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiMzFlN2YzNTczMTM5NGQzODNjMGNiY2EyNjI2OGM4NjU1MjhlNzRlOWU2MDNkZGQ2ZWFiYTY4NmM0Y2E3M2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/slice_drilldown_controller.dart#L1-L15",
+          "version": "repo-lines-v1:sha256:ff77bbfaa0c7b3b6a5883db7349730e297dd75dcea14a1e16742b1053840ae0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzOTdiNDBjZDVhYTcyZTIwMWEyODY0YmFhYjU4NTY3ZjdlOTI3NzIzMDJhMGFmMDJmYTU5ZTYxNWE1M2M5MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkMjZlNjkwYmQ0MmQ4MGUwYzc1MmQyY2M4ODc3N2ExYjMzMmU1ZTI2ZWM4NTc0MjRiZmZkMGUzNjAwOTM0OTIifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/search/view_models/category_search_detail_controller.dart#L136-L185",
+          "version": "repo-lines-v1:sha256:1aac670eed42ca67404e0731473621429da550f542e51dd39a3dc1964f6048e6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjNGRiOTVhNzY1YzU2YzBlNjcyODk3NTZiZDQ1NzZlZmM3N2JhZTJkYzEzM2RkNDAwNzMyOGMxZGUzOGJiNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4MzljMjRiNzI3OWU0YWJiNGIyZjEzNjI0MzgzNjQ2YTlmYWFkNjJjYmE5NDc1NmJlZmY0ZDM5MDNlMjlkN2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a7a58022f8f1419093b7eee42c86ecbf",
+      "statement": "Controllers that own an undo timer cancel it and drop the pending id in ref.onDispose, so a disposed list cannot fire a late delete.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/slice_drilldown_controller.dart#L68-L86",
+          "version": "repo-lines-v1:sha256:5a00dbda88d1ba429b6140d2860120af5d188cbaa28259ef0a16f0960f908876:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4MjkxZjg3MTUxMjcwZjI2M2JmOGVjM2E5MTZmN2JhODQxMTE4NTRiMGRhNDc3ODU2OWUyZWJhOGE2MjFlNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOTI0ZDQ2ZjI2Y2IyNDJkYTk4YTUzZTZhMjQ3NGI2NTFlZDlkMzFlM2U2ZDczM2JhOTQ3MzYwZTU4ODg3YmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmNWMxYTNjNzJjMDk3NzliNzRhYmNmMzVmM2YxZDdmODkwMTBkMTY4NjM4ODY1ZTUwMzBmOTkzY2Q3YTI3N2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4ODVjMDg3ODE2ZWNkOWQxNmUyYjE4NTJjMTlhZDQ4OTAyNTc2OTAzMWE1OGI0MDVlMDFiZmU5MDg1MDA0MTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/view_models/pending_controller.dart#L48-L63",
+          "version": "repo-lines-v1:sha256:672f5f8e552cf28c1bd34efb8ec8a5a0eaec0531b93a47aacd4ee9451fd5e73d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZTlkNDYwMTRhMTFkYWRlMWY0YWUxNWY5NTQ2NzI2ZTY0MzgyNmFlZDI0M2Y5MjMxYjMwOGJjOTNiYTJjOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3MzhhZmY1ZDNmNzU3Mzk0YjBmYzI1OTYwYmM0YTMzNTRjNzU5Y2E5N2UyZGZiNTNlOTZjYTc5YjUxNjU3OTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiNDk0ZjdiZTA1MDA4NTE4ZmYyMGRjMDY0ZWMzMDk3MGYzNTMyYzBjMDBlOGRjOTdkNzg0YzExOGFlMTZiMWEifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/shopping_list/view_models/shopping_list_controller.dart#L46-L62",
+          "version": "repo-lines-v1:sha256:787d6d12d6e1360ccd3e1c55391a1a91e7e28967e9da99227e57a39a618780ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5ZDBkNzdkODEyYmFhMTBiZjRiZmJhZmIyYWFlMDEzNjYxZGFhYWVlNmJmOGMzODFiNWUyMDY1ZjVkYzlkODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlNDQ4MjhlYjg4OWRiNzUwYmQxOTNjNmZjOWIyNWUxMDZjMTVmNjNjZDk4NTM2OGNkZGMwODBhZDI2NWJmZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwNTVmOTkyYTQwMzFjZmFmNzNmNjU1NWQ4MDkxODE5OTY2ZTkzYzYyMTQxZDdiNzcxMTYwMjBmZjM2ZmExMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0NWVhMGQxODMxOGRjMDg2NTlkYWY3MGExYjNjODRhMjQ1ZWE3NGQ3MmU2NDU2NTU2MTFiZTcwMzNmZDgzOTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9954422af5484183a7b74be55338fe9e",
+      "statement": "Memo suggestions come from TransactionRepository.watchRecentMemosForCategory (one past memoSuggestionLimit, resolved against active accounts), and selecting one fills the memo and switches to the memo's account with clearAmountOnCurrencyChange, or fills only the memo when that account is archived.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_controller.dart#L480-L500",
+          "version": "repo-lines-v1:sha256:38c24d1d320ff1a733cbbadcb722d4e030e53a1d90156bbb593da1b8e1b704e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMTAxZGMwNTgzOTc1Mzc1NjdmM2RlOTBkNzNmMGJlZmNjMDAxMDAxYTFmNDJkYmM1M2YwOTY0MDM1MjUxYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzM2FiNzE1MmY3MmQ3MjllN2Q1NDYxYjdhMmQ0YTM1OWJhZGY3MmU4MWFjOWZlMjk0OTYzMTFkZjNjMmY4ODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxOGVmOTdmYWYyMmY3YTU2YjZkNjMwM2EyNWI0NTg3MDA0ZGEwZDkxOWNjNjg4ZWZhYjIyNDU3YzQ3ZTFiZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0ZGFmZjY2YzE5ODE2Njg4NTViNGVjOTAzZmNiZDFiOWEyNjE2OGIwYzlkMWM0N2FlZTYwODY2NTU2MjljMjkifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transactions_providers.dart#L44-L90",
+          "version": "repo-lines-v1:sha256:45818344f7c486a044faab5f79a9efbea51bceefe5e66d7f8ec067c9f254ce65:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZjRkYTc0YjIyMTc0OTg0ZWNiZjdhNDUyMTYwOTU1ZmE5MTMxN2FmYzU5OTMyNzVjYTAwMWRiNjIxNTVjYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyYzMyMDhmNzFiNTIxNmFkNTllOTkzYzEwZjNhOGM1ZDFkZmQ2ODYxZDk3M2U2MjE4MDY3ZjZhNzQ4NDRjMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/views/memo_suggestions.dart#L1-L60",
+          "version": "repo-lines-v1:sha256:b8f50fc2487d443ef20bfacee8de97ab90c3a141c9142e445b6fd0412e60ad1b:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhMDRlNmE5NzExNGY4OTk4NDViNjhmZTU5MGY1NGNhNGQyZjljMzU0N2I4ZDAyOGQ4YjZiOThmMzVmMDBlZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_47cb75211d0b4d8eb9a8e2f3b11a2efc",
+      "statement": "The shopping-list draft modes serialize on submissionAction rather than isSaving, gate on canSaveDraft (expense category, no in-flight submission, zero amount and archived references allowed) and canConvertDraft (adds amount > 0 and unarchived account and category), and convertDraft delegates to ShoppingListRepository.convertToTransaction, which atomically saves the transaction through TransactionRepository.save and deletes the draft inside one database transaction.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/shopping_list_repository.dart#L220-L275",
+          "version": "repo-lines-v1:sha256:fbf4057f8cf410af586524fd4906c025126233f2a26b3ccca038e734612a5fca:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzYzViYWMwZTc1YTViN2U4NDY1OTMyNDYwZjQyOGFlNTI4YzBhMDBlNmM0YzA1ODZhZDkwYmEzZmNjZDk4YmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1MGMzMzQ1MzI4ODNlYzI4NjcxOWM1Njk0MjYyZTczMjczYmVlZTA5OWQyMGRhNTllMzZjZjAxMjc4NmRmOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwMTdhYTllOWNkOGNlN2U5ZmM2NDk5NzkyZjU0OGIzNzAxZjQwODMzYjU0MmQ2YWY5MzE4ZDYyZWM3ODhkZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1Njk0MTY0ZmUwM2Q2M2Y4YzEwZWJmNzFkMjI5NGFiZWI1Y2NhYmFjMDI1NTc3N2VkOWM2MDMzZDZlMjFlYjUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_controller.dart#L606-L760",
+          "version": "repo-lines-v1:sha256:fe1d2022191ea7163fe9ea6725461c098e5b04dc3521e18700b40f82d347d9e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTU1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5MWU0YWVhMjZkNzM3ZGExOWY0NWYwYTRhYmJjYjY3NThlMTM3Zjc1OTk4NGFiZWUyMzBiOGI2ZDdkOWU2MDFhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5ZWY4NWI0ZTg5YWMzYmY0N2FmYmNkYWUwNmQxZmZmZTc2MDFhNGU1OTZkZTQzNTBlNmU1MmU4NGEwMDUwYzVhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0YmJjOWQ1NTg5MjEzMzlmMGU0YmNjZWFiNjcyOGY0NWY2MTNjZjlhNmZjOWU2YzZiMDJhMjIzMDAwOTU3ZDJmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5Y2ZhYWJhN2E5ZTA3YjUwMmJjNmZmMzUyNjA0MWQ2ZjkwMGY3ODYyNThlYWI4OWM2OGNjODVlZjc4MjQzYzUyIn0"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_state.dart#L309-L332",
+          "version": "repo-lines-v1:sha256:26c1e6311debde8bf524dc01d754e28f24a631df4d2b853434c60e9a2a84ba1c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjODJhOWU2NmEwODFlNzZiYWZlNzNlZjY2OGI4YzYzYTE1MjJlYTIyZTkzMWU2OTZiYTc4NzAyOWIzY2MxMzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkNGVjZmY5ZTE4YzVhOGE2MjNjN2QyMWMyMGEzOGYxMDE5ZWFkNWFjYzI3ZjIwNzBmNWEwODlmZTQ1ODBjZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7de5e3291bfd49ad9cea31a79524b87f",
+      "statement": "A saved draft with a zero amount stores null for both draftAmountMinorUnits and draftCurrencyCode, matching the repository's all-or-nothing pair invariant, and non-positive amounts are normalised to that empty pair on write.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/shopping_list_repository.dart#L300-L322",
+          "version": "repo-lines-v1:sha256:4ae7b42f3347a1b4f37c72cfde042746bda165603493a20e9a0369bb82d09a96:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NmYxYzFmMmJhODViOTMxYTYxZWZkMjc2MDdhZWRkOTUzYjc4YTI0Yzk0NzBjNWQwOTI2Yzg2ZjIwYzE2OTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhNzQyNDhjN2YxOTg5NTExY2IzZmFkY2QyYjZlZTkwZjI5ZGQwYWJjMmI3YTcwMTQxMWZiNmE5MThmNTczYmQifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_controller.dart#L630-L650",
+          "version": "repo-lines-v1:sha256:f80dcad62a485848601aae6e6a892045db9cc2811eb9733534ca05119d92e41b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1YWEyZTMyZDRiYzNmMGU3M2M0YjY5MGUwNzA5ZmRiYzNmMzU2OGFhZGQxZTc3NTVhZjE4M2EzY2ViMmMxMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMDliMjYxNDlhNzI0Y2E5ZGQ0ODJkOGZhMTc4YThiOGZhMDA0NzAzMjBhOGVlY2Y0YzRlZDU4Njk5ZTExNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjOTgxZjJmZTQ5YTdkNzUzODQ5OThlYTc5MTAyM2I3Mjc4MDlkYjUyMDg1YzIwYzQ2MDY2OTk0OGNlMjc4YTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0ODA5ZDExYmVjN2ZlZTc5MDNiMTQxODhiZTY4ZWEzZWM1M2FjMzYxZmRlMDM0ZTA3MTQ0NjY5N2NlOWNlMjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cdb69e46914b47368f6b910a1e1e4b08",
+      "statement": "Screen affordances are driven by the mode: EditTransactionMode shows the AppBar delete and save, AddTransactionMode adds an inline add-to-shopping-list action and pops null after a draft save, AddShoppingListDraftMode saves drafts from every Save, EditShoppingListDraftMode replaces AppBar actions with inline save-draft/convert actions, and a draft that disappears during hydration auto-pops with ShoppingListEditResultMissingDraft from a post-frame callback.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/transactions/views/transaction_form_screen.dart#L100-L180",
+          "version": "repo-lines-v1:sha256:6cb7c5411b3961af932456fa083e8f1dd4315be1f7e295eea95ba04bfc76a9c2:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNzU0NDFhOGEzZDdlZGVhZDY3ZDViZDBiNWQ3OGYyNzQ5NDg4MjJjYTljNTYxNDc2YjAxYmMzYTY0ZDNlMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MzNkMGVhOWVjZjJmMzljOWE1MDQwNzM5NWVlNDExNzJmZTY4MmM5Yzg4NWEzNTA4Zjc1YmRlZTE1MWVmZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0Y2M1NjZkNWIyNzJlZTc4ZTIzMzcwNWUyZDA5NGUxMmVlM2M2ODBjMmQwMjhlOWM2MzE3YWJiNjkzMDQyNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhMDkzZjgzNWI3ZTE5NTZiODJjYWMzM2EzOTM1M2M2OGMzM2U1MWZmZGNiNmRmZTUwNDljOTViN2Y2Njg1YWYifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/views/transaction_form_screen.dart#L360-L415",
+          "version": "repo-lines-v1:sha256:799c63153e01f0e973cb80d8c9fb0d65eb9c90821e6e4b124b5790905f294791:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyM2Q2ODJhZTNkNDkyODMzNmVhZDQyZTNhOWNjMTNhMTNkMjc0YzdmNTNlNDcxMDQ4Yjc1YWI1YWM3ZTE4YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MTFjYWMyMzJlNWM0YTNiNGEwYWM1ZjQzOTA3ZDNlZTMyODExOTk1ZjdmYWQ2YzRhOTkxNGFjYWE0MjY5MjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4NDBiNjI2NTUwNDMyNzJjNzE0YzRkMDllZmYxMmZiMDFkZjE0N2Y3NmVhNjM1MzQxZTVhYTZmYmRiMDQyZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmODdiODY1Njk2MDMxZTcyYWEzNjJlMWNhYWNiMmY3MWY1NWZjOWJlMzc3MjhmY2RkZGJjNGU2ZmRlOGExODAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.0",
+    "at": "2026-12-17T07:34:21.773Z"
+  }
+}

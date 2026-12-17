@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2c2cbc94d01b7f71a746095b105f93afaebb8ee2897edf02a4fe71bd6463805d",
+  "claims": [
+    {
+      "id": "claim_552242095f6d4fc89ed974c8d39cae25",
+      "statement": "ChartsSelectionController owns the tab's immutable ChartsSelection and every mutation (period, anchor, type, dimension, account filter, slice) clears selectedSlice; choosing the Account dimension clears accountFilterId and picking an account while on the Account dimension switches it to Category, so an account slice and the page-wide account filter never coexist.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_selection_controller.dart#L38-L142",
+          "version": "repo-lines-v1:sha256:a3b97d180d343949e9d0abbc276298a5f2339dca7f53456f6ef54441ed3c709f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3ZWU2Y2NhY2M4MWRlMWY0ZGI0NzNlYmM2NDE0Mzk0NGQwNTlhMzQ0OWM5YmVkMzE4NjEyYjM4NGU1NWM5NjBmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkZWZmYTRjYmU5YjQ0OGNiN2E5NTMzNmY5MDNkZTYxMjIxOGIzOGY5NzY3NjhhZjdmNTc0N2MyYTkzNWU3YjdhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3MDgzNTkwMDZmZWQ3ZTM2YTU5YmRjZjFlNGFiOGY4MGMyMDhlZmRlNzYzNDIzNTExYzQxYzMyYzRmOTQ0OGE1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlNzFlODBhOGYzNjY1N2EzMzcyNzM4NWIwZWM3NDljNzJiNmZkNGNhNmUyMmIzMDZmY2Y2YmVmZjdmY2ZkOTZjIn0"
+        },
+        {
+          "resource": "repo://test/unit/controllers/charts_selection_controller_account_filter_test.dart#L62-L100",
+          "version": "repo-lines-v1:sha256:4dbdfd659c5804e1cde15c5f933564b8d776e19955981cfa0b4f28a47dceb4fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4NDkwNTZiY2NmNTU1MzNkMmFkODIzY2MzYTc0MWQ1ZGIxZWE1YjVmOGQ0OTYwNzVjNGE1MGQxNDkyMGM4OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhZGYxYWQ4OWFhY2I2MjBmODNlMThmM2IyZDQ5YmJiNGQ4ODlmYTYyYWI4M2QxMTAzN2JmMzliNzBiZWRlYzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyMmM0NmU2ZDAzNWZkYjkxODVlYjQyNjA1ZjYxMzRiNzM4YmE4MDM0OTkyYmY1MmFmMGFkYmQwMDg1YjY3MGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f8c550b54f6d4ee0859dce5afccc0466",
+      "statement": "SelectedSlice is a sealed UI-layer drill-down identity that never crosses the repository boundary; the free function selectionFilters is the only translation into plain (categoryId, accountId, currencyCode) arguments, with the account variant supplying its own accountId and ignoring the page-wide account filter.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/transaction_repository.dart#L125-L162",
+          "version": "repo-lines-v1:sha256:b61fe1f4223ecd4d3966852f89d3d4df1e8e5e47ec25a88f45982797466f50de:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2OTY5YmU0NTMwMDMzZTlmOWQyNGE5ZjNiYzZhNjNiMzBmYzAyZmFkZmRiYTNkMDMzMWRmYjM0OWI2M2U4NDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4M2Q0ODgyZjUwOGI2NTdlMGM2ZGMyM2ExMjE5MjEyZjBjMGNhY2IwMWRkZDllMTFiNGM2YWUwZmQ1OGVmZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1ZWIxNmEyZGZjZjk3YzczYmZhZjNlODJkMjg0ZGFkZTRmZGIzOGE4YzgwNTQ5MzA5NmEzMWJlYWJkZDZiY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkOTYwNzE5MGM3NDYxOGU5MGNjYWM0MDRkYmE1ZGI0YTJlOGQwYjllZDk2MjFhZjViMTRlMWNlNTc1YzYwNmQifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/selected_slice.dart#L12-L52",
+          "version": "repo-lines-v1:sha256:6b98e7328039b36db88bdc603a50a42269c5a08febafb10888ab66c13b9e13ea:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyZGU4MzViMWIzZGQ2NWYwOTlmNDA2ZmFjOTEzYWVmM2QzNjA5YjM3ODc5MzFjMzYwMmVjNWNhYTYwOTAzZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiYjBmMzY3YzM1MGNlNGE5Y2Q5MzM5OTEwY2MxMDYwN2JhZDk4YWY0ZTA3NWQxZDg5NzRkZWQwYjRhMjExNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/unit/controllers/slice_drilldown_controller_test.dart#L485-L535",
+          "version": "repo-lines-v1:sha256:9bff200f9a1c9d068d2d802a159c21bccd967f611dbfc73f56d7bcdeb3bab88f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNDNlNTA0YmU0MTlhMTYxZjI0YWEyMDk0MTYyMDI5YTYxZDM4Mzk0ZWY4NDBmMTU1ZmU4NDRkMDA1NmFmM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYmEyMzZhYTE4MmM0YzY1ODVjYmI2ZjM3ZDUzYzFkM2ZlODViZjEwMzA3YjEzMjk1YWU4ZTgxYjljZmNhZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlZDQ3NDBkOGY1ZTM2NjcxYWJiNjQyMDEzYTE5YmI0OTJlN2U4ZTM3YTdiOGI0ZDE5Zjk2NWQ3ZTk5MmQ1ZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3NjBhNjEwYTU2MDNjZjY0MjI2NmU0OTg3MjkxOTcyMDBkMmRkMzAyYzZmMTVkZTkwZmQxY2I5YWM1OGYwMTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b207f12f552c45cb81cfbbbc58de564e",
+      "statement": "chartsRange resolves one half-open [start, end) period range for every Analysis consumer (chart slices and buckets, summary totals, account sheet totals, drill-down list); it watches only (period, anchorDate) via select and, on the anchor-less All period, only the first month of the date bounds, so type, dimension, slice and account-filter changes do not re-query its consumers.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_range_providers.dart#L18-L64",
+          "version": "repo-lines-v1:sha256:83c29ee434d94d0ad8ee45e9a309a4fa3a835ecfdc57e7978850bcb8c227cc25:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViZGMyZmMxNDE4NTc1ODYzZDFjOTk2OGYyZWQ4YzlkODc3OTc5OTgxNWMwMDA2YzI0ODgzNGRjODlkNWEwNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmZTY1OWJlOGZkZTM3MWI2NDU1NGY0NjRkYzgzYjdiMTU4MWZkZTE2ZTE5ZjEyZjQ5M2M2NjBiYjZlMzY0MjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/unit/controllers/charts_range_consumers_test.dart#L100-L145",
+          "version": "repo-lines-v1:sha256:419427dcb28459da17d1248bbc8d0386e198e23e89cb5a437b8cac44506cd24e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MGI0ZDU4NDY0Yjc1OWU0MDVkNzkzYjk4MmQzMDIwN2Y3Yjk3ZDg3NjZhNTI1YTc4MWI5ZjNhZmIwYmJmNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlZjQ4YTBmODdkN2ZhNmVmZWU0ZmJjNTEzMzNhZWE5MmUyN2M5MTliZTJhNGUzODdiZTYwZGZiMzEzYTNmNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1MWM4MTE0NzAwNGIzNDJhMzc5MDZlYzIxMDgwMmMzNDJlMWI5NDFkOTQzN2I3MzM5MTNmYjc4NmFmMmUxN2UifQ"
+        },
+        {
+          "resource": "repo://test/unit/controllers/charts_range_provider_test.dart#L53-L197",
+          "version": "repo-lines-v1:sha256:3a727575f3fcc4b8f23ff77b4129952b587f37cb3af8894d65194dec919de736:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxNmEwNzJjZTg5MGNmMWJlNjVhZTM0MGExOTI0ODJmYjE0ZWFjMzIzYTJhM2M0ODZiZmRjYWQzN2Q2NTI2MzFjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxMjg2ZGI4Yjk4NWIwYzdmMTZkNzYzMTk1OTJkYzFkNGVlYzdmMWVlYzZkNjBhMTNhM2Y5ZmE2NDdiOTUyNjQ5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_6f68ae492f49479d9ccd1dab8474a538",
+      "statement": "ChartsController.build() watches the selection and, per generation, opens two repository subscriptions - the dimension's slice stream (watchByCategoryInRange / watchByAccountInRange / watchByCurrencyInRange) and watchTimeBucketsInRange filtered by selectionFilters - and emits only once both payloads have landed, or ChartsEmpty when both are empty; bucket granularity is day for Day/Week/Month and month for Year/All.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_controller.dart#L238-L260",
+          "version": "repo-lines-v1:sha256:ea68ec6dbc1eab0a4f10717bfc3cc905d2277f1ad3a0cd2399116d6cfcc688d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmMjlhMDI2M2UwNzA1ZTA4ZDI1MmY0NjRkMjI5ODlkYjVmMWVhZDg0NWQ2YzJiZTUyNTMwMDg3OGJhZmJhZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5YjUwYjhlOTgyMzlhYjRiZWM4ZjU5MjdlM2E0NmE0YmE0OTZiNzllYTU2Y2I0MzYyMTQyNzE3NThmMjM2YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwYzJkYzEyYzVjODg4ODExODVlOWU4YzlkNzU4YTUxZTViNDA4YjhhNDUzNjI0MDZlMDI4ZmZkZTU4MGE0OWQifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_controller.dart#L83-L237",
+          "version": "repo-lines-v1:sha256:b7ff360767f5122c7d20d1fe63b5fc8c88be1755c387204a4394bec7f1c79cbb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTU1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3ZWEyZGI0ZDI3MzAwMWMxMWFmMDgyYjE0YWU1YmNlZDFlNTc1MmRiNTc0ZmZiZjI0OGNkOGY0YzI2MTY0NTZlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0YWVmM2MxOWJkMTUyNDJkNjk3ZWM4Mzk3M2RjMTY1OTc4MGQ4YjQ3Yzc5M2I4YTNhYTIzZGM4OGRhYzIxNTEyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI4NWQ0NGViZGY1NGRiM2ZlNjdlMWRiNTkzM2Q3YTZkYmVjOWNhZjVhMzhlNDUyMWJjOGVjN2Y4MDZkNmFjM2Q5In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_0fc9868c750b4b16b5b81706b52ebe55",
+      "statement": "For the category and account dimensions the controller converts each per-(id, currency) slice into the default currency and sums by id, drops slices whose currency has no rate while recording those codes in excludedCurrencyCodes, and resolves labels, palette indices and icons itself - an account falling back to its account type's icon and colour.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_controller.dart#L347-L424",
+          "version": "repo-lines-v1:sha256:4d947e2afafe1b50bd62483d355b154f683742b1a75e86ee6cb862b0b64f3ea0:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0M2I4OGE5NTFlMDhkODg0ZDgwZWVjODg0ZmViNDA1OTg2NmI0Y2VjZjE4Y2I0YWZjZjI0NjJlODgxYTJhZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwZTg4MzU5YWYwYzNjN2JjMWE0MGEwYzRhMTAzNzMyOTA1MWI4NTdiMTE4NTBiMmJiZjE2ZDM4MTQ3NDUzNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxM2QyOWFmMjFlYTY3MDI4YjU0YzQ5OGM2NjliZTNlYzBjNzdkMzM4NWQwMDE2ZDgwNjQwOGI2MDU0NWFiMjQifQ"
+        },
+        {
+          "resource": "repo://test/unit/controllers/charts_controller_slice_test.dart#L260-L310",
+          "version": "repo-lines-v1:sha256:e71906a2a7d1e6fec732926d0e07621197075785c8cf34a1758fc50755c2b588:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjZWFhNDk1YzJjYTIyYTZhMjk0NWU5MzE3Nzg2Njc5ZTA4ZmE0YmNhNmFjODkxNDNkMDdmMjgzZjU5Nzc4OWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiMDk4M2JjN2VlNzVkYWU5YzM3YTA2ZDY1NmU2YWZlNDk2NDZiZDJhNWU5ZmE0NDY5MDZhMDdhZWU4ZDgyYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxNjQ4YmMyYWEyODlkNmM2YzcwZmQ2ZjIxMmY1OGQwMDU5YmYzMjUzMWU0YTQ1M2RlNzc2NjMyOTZmZDE1MzAifQ"
+        },
+        {
+          "resource": "repo://test/unit/controllers/charts_controller_test.dart#L444-L520",
+          "version": "repo-lines-v1:sha256:6b38997f25f2ed960f02cb5ebd287d6f21398eaa5cfd75e66ff11b7925ed74ba:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNDNlNTA0YmU0MTlhMTYxZjI0YWEyMDk0MTYyMDI5YTYxZDM4Mzk0ZWY4NDBmMTU1ZmU4NDRkMDA1NmFmM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4MGMxNTMxN2FkMjQzMDUyMWJhMmRkMzc0N2IxMTUyMGI2ZTcwMGEyZjdjZjVlN2QzMzgwOTExYzBmN2QzZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlZmRmNmFiNDUyODI1OTM0M2IzYTJjMjY3OGFiYzg5NDIzYjM2ZTQzYWNkZjRiNzJkOWI2NDFkY2ZiYjY3M2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwMjc1YjVjN2RjMTFiYTQzOTE5ZjEyYjE1MDdkNDMwMjE4ODFmMWZkZDZhZDQ1ZjM4NzRhOGMyMjZlOGI3YTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e90b4791eb0f4ed1bd17c131bf6693de",
+      "statement": "In the currency dimension the controller degrades instead of blocking: if any currency lacks a rate it performs no conversion at all, leaving each slice in its source currency with null fractions and grandTotalMinorUnits, mixedCurrencies true, and bucketTotals emptied when any bucket currency is unconverted.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_controller.dart#L425-L495",
+          "version": "repo-lines-v1:sha256:d7410885a9df4844bdf3272501e812706c3d15320b6b649d6c527847ba2d9b1c:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjODM3MzIyMGJmYWM4NTU5ZDc5Y2MyZTExMmUwMGQwMzExOWVhMDY0YmI4OTRlNDU1YWJmMDhkZDhmYTE3YmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwZDNlZmY5MmQ3YTM0MGZjZTJhOGFlMTk2M2MxZDMxN2U2NGYyNWJhYmMzZmU2NjUxMjM5OWRiMzcwOTJkODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4NDdjM2RiNzNiYTI0MjJiYTM2YmEwMDhmZDgzYzQyYzFjYWYwMWM2ZGZhNDA0OGFhNGI0ZTMyNTE0MmMwNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4NDdjM2RiNzNiYTI0MjJiYTM2YmEwMDhmZDgzYzQyYzFjYWYwMWM2ZGZhNDA0OGFhNGI0ZTMyNTE0MmMwNWMifQ"
+        },
+        {
+          "resource": "repo://test/unit/controllers/charts_controller_test.dart#L519-L570",
+          "version": "repo-lines-v1:sha256:c1cac90396694dbdf9fdb9976ebc89935e5ae973980ce715930b6d2256cbe7e5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNDNlNTA0YmU0MTlhMTYxZjI0YWEyMDk0MTYyMDI5YTYxZDM4Mzk0ZWY4NDBmMTU1ZmU4NDRkMDA1NmFmM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MjM4MTNkOTM0ZGM4YTBjZmRhMTg0ODIzZWEyOTU1OWZhMWI5ZmI0MTg5MDRiMzFmYzk3Y2M2ZmM3OTcwMWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzMmMyMDI0MmMwZjI3YjNjOWY3NThkOTcxN2IzNjlhYmYyZjRiMjJlY2ZkMmQ0NDk0YTRhOTcxMzYyZmE1MTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1NDEzZWQ4NmM2MzIyNjZiM2YyZDI4NDk4YjY5ZGI0MmY5ZmFkNmE4NDQ5MGRhYjMzNTM3M2ZiMTYxYWZkMGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_507166b61e2f44f99f351dbea44ee86a",
+      "statement": "The _refreshRequested set, keyed by _refreshRequestedFor's default currency, stops the FX upsert to status emit to refresh loop: only currencies not yet requested are passed to ExchangeRateRepository.refreshAll, and the set is cleared in build() and retry() so each selection change gets one fresh attempt for a previously failed fetch.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_controller.dart#L262-L281",
+          "version": "repo-lines-v1:sha256:77cef6facc2947c6da704f183055b9cd5a7416b91bdda48d89b30d333858301f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwY2IxZTAyNTVjMDE3ZmRmMTdiN2ZlMjc3OWFkNzA2MGQ2NTJjZTc2N2M5OWQ4NjY3YTY4N2MzNmZkN2QwM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ODdjNzM5Yzc2YzRjMjRiMTZkNDRjZTIxMWNmZGI3NzI3MjNmODMzNjkwMWJmYzEwZTkyYTViN2M1MmU4MzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwNGM3NGVkZjEwOTFhNDYyOWM1NDBjMDBkZTkxNWFlOTdiMWI3OWY1Y2ZiNDVjNGM3ODhiNWEzN2JhMTg2NmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4Njc1NTJmZjI1ZjFiNGVlNTRmMTA4ZjQ4MmExODA0YzZkNjdhOThiMDllMWY1ODE4NDk0ZDZhNDc0NWJmMzAifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_controller.dart#L68-L75",
+          "version": "repo-lines-v1:sha256:16a4f479279fa1c62084e9423c115e15548946c994578b0569ed2e99233f3723:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRlNWE4ZTIyMzgzOWZmZDQ2ZjQ3YzAwMTM4ODBjNTQzN2EwNjg4OTEwMzI1MjkwODgyOGI1MzE4N2UzNGNkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNmY2RjNGI2MTgzZTg2NDJhYjhkNDUzYzJlODljMTk0MDBlM2NkMDBlODgzYmEwZDBjM2U5YWQ4YzJjOGY5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGQwM2FiZTA1MDQ5ZDViOTAwOTA4NDQ1OWYxYjk5MmVjMDlhM2RjYjExNTRkNmZlNWM2ZjI3ZGUyYTVmMjUzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmVjOWY5NDZlZTYyZGI5NDYzMjdhMjZjZTkyZGM4NWM0OGMwZjIwMzE2MzJjNjM1ZDdhNWU0NDViNGRiMDE3YyJ9"
+        },
+        {
+          "resource": "repo://test/unit/controllers/charts_controller_test.dart#L676-L809",
+          "version": "repo-lines-v1:sha256:e417a7a0ce06c8433afc91eea79ccf3eb662dd8552a86cd6249702b6ea13c3fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlZDBkOTRhMTU0NTQxMGY3YzdkZjE2OWYwZjY3NzkzOTUxZWFmMWU3NmU2YTdkNTk3MzUzOTkwZWEzNmM0OWI0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkMDkyNWJhMTdjNTc0NzI1NDE1ZTM4MjQ1MjhkZDNiYzMwZTYxMWFmYWU0YTU2MjU2ZThjMDZmZWY3YmRmZTM1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_432a173bd73e44b28ea2572789bede4d",
+      "statement": "Generation counters in ChartsController and SliceDrilldownController (and AnalysisController) cause stream emissions, errors and timers from a superseded selection to be dropped, while ChartsController._resubscribe emits ChartsState.loading with the previous ChartsData so ChartsSection keeps rendering the prior chart body instead of a bare spinner that would collapse the outer SingleChildScrollView and clamp its scroll offset.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_controller.dart#L165-L237",
+          "version": "repo-lines-v1:sha256:f0db0d810e15bef31709fa2145d40592552a5620fc0ec6f07a62a4b76a5f0452:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjNmFlNTZmYjkyZjQxYmRlOWU3YjQwMzY0YjcxZjZkNGEwYzQxYmIwMzIzNzU0NWU5NDg3ODQ1YTcxNmNjMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYWVlNDI4MzdmOGY1ZDM2NDhkOTAyMzAyZjZhNWM2MzBiYjJhNmEyYmJhMmI0MDA5NWNjMmFhMTk2NzA4YTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1ZDQ0ZWJkZjU0ZGIzZmU2N2UxZGI1OTMzZDdhNmRiZWM5Y2FmNWEzOGU0NTIxYmM4ZWM3ZjgwNmQ2YWMzZDkifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/slice_drilldown_controller.dart#L64-L120",
+          "version": "repo-lines-v1:sha256:6de367c6790dae534c41fb76a9fa6cb66f9207aa2dbd6336ffcc2450629b55e7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMmQ0YjljMTA0ZmJiMzA4MGRiMjY2YjQzZTBiZTVhYTU4MWI1ZWUwYjA5NTRkNjM4Y2ZiYTdlMjlkYmNkNDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiMTFjNjE2ZGU0ODU0NTRjOTc5ZjgzYzc4YWE0NmQyNzVlYzdjNjAxZThiODAxMDk3NTBhZmMyZDkyNTQ0MzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlYmNmMjE5Y2ExN2E1NGRmM2U2MjkxZjcxNzQ4ZDAyZTMzZmMyOTYwMjJmY2UwZmM2MGEzODNmZWZhMGJiNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiOTFhODMxZDgyZjY1ZGQ5ZTNkYmYyOWRkMTU3MWMxNzIwMGQ2NGZkNjhlZjcxMWQxYzViYzRlMjQ3Y2VlNWIifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/views/charts_section.dart#L306-L400",
+          "version": "repo-lines-v1:sha256:3ef17ab86f5a46505f2e838162c466d8a119260fa56e23e251e3820df636cb17:eyJzZWxlY3RlZExpbmVDb3VudCI6OTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYjQyZGU2MDBiNmY4MTQ3N2ZjN2I0NjBjNTNmNWYzMDNiZWI2NmJkZGM5YmI5ZTVmMmRhOTU1NzMxZTQ0NDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMjBlMmZmMzg4Y2MxNjAzNzYyNDNiNWUxZDBkM2M0NTUwY2E5MDAyODcyMmFlZGM0ZDRlNTg5M2I4Njk1ZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0MzZiODhkNTQ3ZWQxMDI2YWJhMGExZDFjNjkxNWZmYWMwZmMzZTBjYjk4NzA5Y2RmNDU4ZmYxZTU4MTBmNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlZTUzOWQ4NjQ2M2VmNDJmMjkwMTdhMDkxMjA5MzBiYThjZmU0MWFmOTQ1NmI0Y2I3MjA4YTA0ZDVjM2Y1ZTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_072a82e1bc234461b45e903f9b6d57a8",
+      "statement": "On a cold start in the week + category dimension, when every active currency lacks a rate the controller auto-switches the selection to the currency dimension through a microtask on the selection notifier and surfaces autoSwitchedFromCategoryDimension (dismissable via dismissAutoSwitchBanner); in every other all-missing case it emits ChartsState.blockedByMissingRates carrying the previous chart under a rates-required banner with Retry.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_controller.dart#L286-L318",
+          "version": "repo-lines-v1:sha256:915ed3cdfc4ccf3364cf5288cbd76477cb69e75703047fce0dd254f2f8153d46:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZjY5MDA3YTdlNzVjY2RiMmMxOWVmYTlkOTVjNDNiZjc4N2YzM2EyYjljODI2NWM0YTVjZTY0MmZlNmRiZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMzFhYmNkMDMxM2E2MDA5MWNmMGY0N2Q5N2I0ZTQwMjBlZjEwZjdlZDBhNmZlYWJkNTNjODcwNzllZmFiMjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3MGZkNGY0Y2YzMTc0NmI2ZWE0ZThhZmE2MDc3ZDkwZDI5NmE0MmJkMGM2NWQzZTY0YjdkZjg1NTU5ODRiODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYzM4ZWJmODY5YTY3YWRlYjQ4MDNjYjgxOWUxNWYyMGJiZmIxNWVkYTViZWJlMjVjMDIwNWQxNGJjODM0ZWQifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/views/charts_section.dart#L198-L300",
+          "version": "repo-lines-v1:sha256:78b17a80bea570a3c38f84bb129fda1fd5166f50be75eb54ad37445fe61bb604:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxZWE4MDFjNjEzYTY0NWRjY2ZjNTU0MDdjMDllMjBmNWQ4NDBmYTRiYTcxZTI1ZmE0MzM1MDQ2M2I4NTgxYjg4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2YTgzYzJmYTBkNzVmNjQ2ZGVlZjliNmRhMWVhMzYyZWNhMzZiMDA4YTk2Yzk2ODcwZTIyM2JlMDkwN2Y1MmU1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2ZmVmNzU0M2U5ODczYTAzMWJhZWM0MjE2MGUyMzNmMTEzMDdjODNjOTkwMjQyMzE3YmNkZjkzMjA3ZmUxMGYyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI4MTg0MGRiYmE5OTg0NTNlNjcyYTg0ODljMTNkMTNjMDgzMThiMmYyNjEwNWEyZjNkYjhjNzkwYzQ1OGExNGY4In0"
+        },
+        {
+          "resource": "repo://test/unit/controllers/charts_controller_test.dart#L376-L443",
+          "version": "repo-lines-v1:sha256:7e659ef0105ee299709312c037e4c176130aaca5ac71bb7948a21ca53bd8be46:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1MmM5YWRhYTFhOTA2M2ViZDg3Mjk2YTZlYzAwMDljOTQ3ZWJkYWViODA5NDFjNTRmMDQ5ZWMyZTY5ZjdlYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhYjAyMTY4M2U3N2JlOGFlYjFlMTc5NWI3OTJhYmMwZWI2ZjZmOTE3YjU0OTM4NDIzNGVhN2U3Zjc2NDZjM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkODBiZTIyZjhhOWE2NGFlNTA4ODUwZmQ4YTdlZmY2ZTczMGU5MmYxYTljYzU0MTBkNjY4NDNlYjZmM2FhN2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5cc61e1bc054a3fa2b3db54e30b0183",
+      "statement": "The account filter is a page-wide constraint that reaches the category and currency slice queries, the time-bucket query, the summary totals and the drill-down list as accountId, while the account sheet's own totals deliberately ignore it and the page clears a stale filter when the filtered account disappears from the accounts map.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/account_filter_providers.dart#L55-L130",
+          "version": "repo-lines-v1:sha256:5905c6318ecee67f0f746cf5c8a711c02419f3348a4cefdd527af1dfc01f2c0f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwZmRmOGJjMDNiZDRhMzQ1MDhmYzYxZGNkMjI5NTE5ZGE1YTI1MDk5M2Q0YTlhMzZiOTM3ZjhiZjA1MzljOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2YzU3YWQxOTI2MWE4ZDc0NmU1NDBiNjJmNjZkNTFiZTM4MWIyOWFhMjEwYWRhMTc2NWI1OTQ0ZGQwOGU5MGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExMWQxYmZhYzE3NmU1NTlmYTg1N2ViNzExM2U0NDU0YTZmZTc1NWIzODBhNjBiZGEzMjhiOTlmZWY0NDcyYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjYWQ4MTRjNzc3NDE4YzVhMGJjOGZmZDRkMmU1MGRjNmZiZGUwMDc2OTBjOTAyMTA2OTA2MDA0MTdlMjJjODcifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_controller.dart#L186-L230",
+          "version": "repo-lines-v1:sha256:d352704c2eeee0da7ea0769f02a803f87dff09d463c02413144c99f9780da665:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzMmZjZWQzMjY0N2I3NmVhMzM0MmI2OWY2MDgxOTlkYTU3MzQ2OTZiNmI3Yjg2YjBhN2Y4YmU1ZWVjZWY1ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5ZjEzZjJkYjAxMWU1ZTMxYTRlMDdhYzhjMTNkMjYyOTY1ZTc4MTc4NDUwNmE0OTEyMTY5NDcwMWY2NThhNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxN2NhZTE3MzU2OTgwNzY5YmMwM2U4ZDUwM2Y4ZWZiOWNmODY1NGE0MmJlMTVhNTNhMDZmYmZjOWRlYTE0Y2YifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_net_total_providers.dart#L48-L72",
+          "version": "repo-lines-v1:sha256:df8a0a18bbe83b50fcd3d18f5d1ee9ef6dcccec3e00337503354fab61a01dbf9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ZDdlNTVlYmNiYmUzMDNhNTI1MjYyOTZmNzA2ZDUyYTdjMzk4NGRhM2VjMDgzMzlmMzE5MDQ2NmZlMWI1MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0YzJhY2FlNTI2NzlkZTNhNjIxZTk3ZTM2NzQ5Y2FhNTA1YzVlMmJmZmFkYTY2OTcwN2U1YjkxMzQ5YWJjMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxOGRmMzY5MTUyZGU1OGZkOGY3ZWNlNzUzNmJmMDhjYmYwMjAxMGQ5ZGQyNGFlYzEzM2RmMzFmNWM2MzEzZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwOGE2OWEwNzljZjBiNjMyZTEyYzQ3ZDFjNjY4YWFhMWNlZmFlYTljOWI2YjYyNzM4MzVmMTdhM2I3MjFjNWIifQ"
+        },
+        {
+          "resource": "repo://test/unit/controllers/charts_controller_account_filter_test.dart#L186-L262",
+          "version": "repo-lines-v1:sha256:fd216504e889a1b297a781f22a202afcad236a1b2e7b725738c5349b64e13dc8:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5NTgyNzRjMDYyZTRiNTYwNzIwZDkxMTAzZTMzM2IxNjgxNjUyNTIyMDg2MzAzMTJhYzcwM2E0NWRiMWRmZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1ZDAxMGIwODU2ZTlhNjA1ZWZiYzg0Mjg3YTYzYTAyYzBlMWVkNzU2MDVmZTc2MGIzNmM0NjY3NTk1ZTViMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlMGQyODVhNDkwNDRiZDU4OWNjY2I3YWQ0YjU2MDFiZTc4MmRmZjU3NTZmNWVlMTcxMDcwNTA1YmZhZGQ2YTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzNzgwNmZhYzIxNTZjMzdjZTQyNWQzODgxYWI2MjUxOGI0ZWY1MGIyYzU3Y2NhZTZlODMwYzcwNjNmZGQ3ZTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b6d39d6731241819652d763c2fc3387",
+      "statement": "SliceDrilldownController subscribes to watchTransactionsForSliceInRange with the selectionFilters translation, computes visible rows from a local cache that hides committed ids until the repository stream drops them and, outside the currency dimension, hides transactions whose currency has no rate to the default currency, and re-emits that cache when chartsFxStatus changes.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/database/daos/transaction_dao.dart#L437-L473",
+          "version": "repo-lines-v1:sha256:08dcc2f040fad6d8e9973c0451d1096589b8307e869dfd5380f91cbddd922d62:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYjFhZGM3NmI4Nzc0ZDAxZDM4NzY4ZjJiY2EyOTQ2Y2NiMDcyMjNmNDM4OTFmYzQ0NWFmNTRhOGQxNDAzZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkOTE4ZjZmYzdkYjQ2MzZjYmY3OWZiYTIzNDRmMGM2MWY0ZTcxM2MzNGU3YWU4MTdhZTBhZDk0MWU4OTQ2M2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/slice_drilldown_controller.dart#L232-L258",
+          "version": "repo-lines-v1:sha256:e1739f85c058b53c7e77b96b13f5ba5281e43c96ce794473c2ce26d6c8b97f19:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5YjQ2YmEzMmE3YjZmYTlmODRmMmU3MmNjMmNjNWVmNGZmZDM2YzlkNWJkMmYwMTU5N2Q4ODQzZDJkZTg4MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyNjUwYzYyODY2NWEyMGQyNmU4NDIwNjk1YjA4MjljMDI0Y2ViNDZhNzAzNDk5OTRiYzJhYTZmYjJlNjU1NDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/slice_drilldown_controller.dart#L64-L140",
+          "version": "repo-lines-v1:sha256:2d52e26fe3e27d98cc78fb43b6929d19826e2a5f833dd3ecaae3c66a4582135f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMmQ0YjljMTA0ZmJiMzA4MGRiMjY2YjQzZTBiZTVhYTU4MWI1ZWUwYjA5NTRkNjM4Y2ZiYTdlMjlkYmNkNDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwYjg3MjlhMWRiNGE1YTRmN2E5ZmMyMDk0Njk0MWU1YzhkNTM0NmI1MDg4NDk4M2YzMmM1NjBmOTJjN2YzYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlYmNmMjE5Y2ExN2E1NGRmM2U2MjkxZjcxNzQ4ZDAyZTMzZmMyOTYwMjJmY2UwZmM2MGEzODNmZWZhMGJiNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyYWI5NmJhNTEwZmNjYWIwMjc3MmFmZDQ5YWJlMjMxNDA0NDM2OGUyNWRmODhiZmY2YjM3NDUwYjIzYWI2MTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e89bb228e8440c789c7b7bd4b477f6e",
+      "statement": "Drill-down delete uses a pendingDeleteId and a kUndoWindow (4 second) timer so the row stays visible until commit; a second delete commits the prior pending row first (single-flighted per id by _commitOnce), undoDelete cancels the timer without touching the repository, a failed commit clears the pending id and fires SliceDrilldownDeleteFailedEffect, and a selection change cancels any pending delete before re-subscribing.",
+      "evidence": [
+        {
+          "resource": "repo://lib/core/constants.dart#L7-L7",
+          "version": "repo-lines-v1:sha256:efad972fc656046a15118c726163fdc81cadddb2177d17358d41daaefe94d636:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWZhZDk3MmZjNjU2MDQ2YTE1MTE4YzcyNjE2M2ZkYzgxY2FkZGRiMjE3N2QxNzM1OGQ0MWRhYWVmZTk0ZDYzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWZhZDk3MmZjNjU2MDQ2YTE1MTE4YzcyNjE2M2ZkYzgxY2FkZGRiMjE3N2QxNzM1OGQ0MWRhYWVmZTk0ZDYzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmUzODY2NzMzNTRhMDU1NzQyMjVmMTQ3M2ZhNWI0OTFiMDJkMDA5ODZhMWJiZjczNjEzYmI0Yzc2Mjk4NjlkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/slice_drilldown_controller.dart#L150-L230",
+          "version": "repo-lines-v1:sha256:ba7bde1feb5cc98c1b6aeb92822ced287f8b2873ad511630dc2a355433083ceb:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxM2RkZTUxZGZhODY1MTVmMWQxMDQzMTljZjk0NzYzOWM5MTIxYTllNDgyOGY5OWFhMTBjMzU1YzgzZTBiNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwN2Y5YTE4OGFkOTA2ZDQ2MGVlZThlZGY2MmIyOTJmM2UzODE5ZDEyM2QzOTg0NjhhY2Q1ODBmMjhiOWY5MjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViN2MwNjAyZjRiZGUwZWJhNzBmOGRiMThhYWY1ZWM2M2ZjYmQ1OTBkMzk3YzFlYWFiYjRjNTBhNDk3MjE1YTEifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/views/selected_slice_items_list.dart#L100-L140",
+          "version": "repo-lines-v1:sha256:69c6929ec6464c8ea87d52eb85f6a59c33b4957c8a180b7dcff3a03c1e1f05c3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjNDMxNDQ5YzE5ZGE5NWY0YzQ3MWE1ZTc2MTlhOTJjMGFiYzYyZmE2YWI1ZTRhNjdkYTVlMDk5ZTM5Y2VhZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxYjc1NjdlZTFjYmQwMDBiZGJjNWY4MGMwY2JlNzZlOWU3NGUzNjNkOGI1NmVkMzM4MmVkNDE1ZDg0YTBlYjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMWI4MzJlMzFiNzM2N2ZmZWY0NTY5OGQ3MGVlMmRmZTMzNmQwMmNmMGNiMTEwZmRhYmY5NDA3YWNkNDYzMGMifQ"
+        },
+        {
+          "resource": "repo://test/unit/controllers/slice_drilldown_controller_test.dart#L202-L360",
+          "version": "repo-lines-v1:sha256:61ce72cea674f0b98fdba108dca680eedc1c80a4eaf187a476204f5ba70fa9ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTU5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2MjkzYTQyNzAwYTcyMTZmZDk1OTk1Y2E0ZTdlNmFkNjY5MzljMmZjZmFlM2VlZWViZjQxNGQ4NzcyYzZhZTMwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5OTVlNzExYTA3MTc2MWQ5YjkyZjgyZjI1ZWM0ZmJhZDM3YzczNWVmOTg0NmFiYjBmNmMzYzA2YjFkZDljOGE4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhMzBjNThhOTE3MDVhYTg2M2U3ZmQyMzkyZGRhNGRjYWMzNGI0MDg0NGY0Njc4MWRjYzliNjNlZWEzN2ZkYzJlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxNDU4NDQ5YjkzMmI4ZDg0YzBlMGQyNzI4NzkzNzVjNTQ2MDFlMGIwZWYxNDc0ZjhkOTYzOGVkNTQ2M2M4YjEzIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_05a0d681e993401497012cb4aabe3a61",
+      "statement": "CategorySearchDetailController is the reference keep-alive pattern for a pending delete: being auto-disposed, it takes ref.keepAlive() into _undoLink only while a delete is pending and releases it on commit or undo, whereas SliceDrilldownController is keepAlive outright and instead resets all pending state in build() and gates its timers on a generation counter.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/slice_drilldown_controller.dart#L38-L100",
+          "version": "repo-lines-v1:sha256:176abca1a818d95dba3dc7652b5c81954dca63cc9e629c3db329f388ce8a24aa:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwOTQyZWRmYmEyZDEzNDAxZjFmOTQwNjBhZDU4MDA4MTMwMjQ1YzRiODkwODcyMmYzOTRiOGRmZWY4MzdkMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4OWE4NjQ3OTc5OTYyZjFhZGI4YmIxNjUwZTUyMjM4M2RkODMzNzdjY2E1NDZkYjc5MmZiZGRjMGIyZGFmZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4NTIyZGI4YzNjNTMyNDUwN2I3NzMzYjdmM2I3NmJlYTg4N2FlMjAwNTY1OGE4YTUwMWIyZjI2NDcwMGFhNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlZjAyNzU2NDI2YmFjM2FmYjhmNjhjNmMzYzc1ZGRhMTEzNGI3MWE1MmE2MDQxNDAyZGYyM2U4M2M3ODljMDAifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/search/view_models/category_search_detail_controller.dart#L144-L190",
+          "version": "repo-lines-v1:sha256:1a85320eb4edccbf55955a986e63b49e34be220fb465cda796c21f2bbaffed77:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViYWI1Yzc3Njc3ZjNiNzAwYzVjYWQyMDdlYjhmMDM4MWNmYjBlMjgwYmUyMTg4NGIwODFmZjFjZjZjNTExNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4Y2EyYzkyNjVjMDA0NmZkYzYwMTA1M2Y1NjNkZTYwYWIzNzI3ZGZhZWE2ODEwY2M0MTMxMTc0YjZhMDI3NmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5YjkxMzk0ZGUxMTk5NTAzMWZjYTVjMzM3YWVjYTIwNzVjMzQ4Y2YxOTU1MzUxNGIzM2JmODUyY2FkNWFiNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzNjU0OTI5ZTFjMWMyMDY3YjQ1ZTI0ZjI0ODY5YTU3Zjk1MDlmOTQwNDFkZWVjNDIyZTNkN2YxZTI5YmEzZjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5d082340d20247d18ec730dc01f9c85d",
+      "statement": "ChartsSection self-heals a stale drill-down by clearing selectedSlice when the latest ChartsData no longer contains a slice with that selectionKey or the state has no chart data, and it drives a bounded two-second reveal that lifts the trend card (or legend card) to the top when a slice is selected, stops on a user drag, and scrolls back to the whole pie when the selection clears.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/views/charts_section.dart#L150-L180",
+          "version": "repo-lines-v1:sha256:1e6762e8b78486488a6906d1e2a54a65e024fbd5e52200802ea6f056857bce36:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlOTBmYjllNzcwYWJiMWNkNzRkNzc1NmIwNmM3OWQwYTU0NTkyYjkyNTFiYTA1Y2VjZjM1YzA2NWVkMzNjZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzOTg3ZGEwYTNkODk0ZTZlMTcyNTZlMTUzYzk3OWNhODc0ZTU0MWJhOWUwNDVkYjk0NWJjYWQzNzIyMGM3ZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxZmI5OGJmYTUzNTFiMDhiMzAyZjQzYWJhZThhMWQwZTI4YWY4ZjdiMDVmNDBhNjI3ZGUxNmEwMTFmZjJhMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3YjMwZjdiNTg3NzI0MDVmOTJlMzkzNTU2MGVkZWI2NDJmMDM5NjYzZGIyNjNlYzJkYTc5MzAxNDBmMzhhNGUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/views/charts_section.dart#L470-L600",
+          "version": "repo-lines-v1:sha256:d1b4bdb91425ebd5e10f24f4ae3a21f66834938a27aa6412591412a1185ef542:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkNmU5ZDQ2MDE0YTExZGFkZTFmNGFlMTVmOTU0NjcyNmU2NDM4MjZhZWQyNDNmOTIzMWIzMDhiYzkzYmEyYzlhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJiOTc4ZTI1MDNiOGNmMzdhMDZmN2Q2ZjBhM2E2YjZmZTM1NjkxZmJjYWI1MGI4Nzc1Y2FiNmZhYmM3MWM1OTJiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3OTlkZTE5ODk1ZmFjMmMzOTM2N2VlOTNiNzYyODM1ZjdkNTQ0NjA1NjFmMzg4NWFkYWFiOTRiOTFkMDI2MmM1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlOTA2NmE5OTBlOWY5MzAzMTYyM2UwYWM1OWEzNWM2ZGI5ZjgxNTNlODA2Yjg1NDA0ZGNhYmRkNTZlODA5NzYyIn0"
+        },
+        {
+          "resource": "repo://test/integration/analysis_drilldown_test.dart#L252-L520",
+          "version": "repo-lines-v1:sha256:059c827629829f3dbec5388c9873272ab9e0db608da8d412769f13cdcdb5af7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjY5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwZDEwMDIyOGZmZDI2ZWRmZDE4MzE5NWIwM2E1NzllZjIxYmMyNWMyYWU4NzA1YTdlYzE3ZDE3Mzg2MGQ0ZWIwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkZjQyNDFlNzk4MDkxZmJmMjdmZGQwZDgwMThlYzlkYjU5M2IyOWEwNjExMzczYTA4YjEzYWU5YTliNjdhMzczIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwZWI1NmFkZmZlZmUyNjljOTAxYTRiNTlmM2I0MzYyYjBkMjMwM2Y4N2Q3ODIwMDFkNzE4YmQyMWNkMGQwMjRjIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_efb1d3a94f9c4121999175a58bf2ad76",
+      "statement": "The memo search sub-slice debounces input by 300 ms, cancels the prior subscription and bumps a generation counter per updateQuery, short-circuits blank queries, and regroups cached transactions when the category map changes; the detail controller pre-fills synchronously from the parent's settled results and keeps a data state with empty day groups while a delete is pending so the undo affordance survives deleting the last matching transaction.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/search/view_models/analysis_controller.dart#L30-L140",
+          "version": "repo-lines-v1:sha256:6987ce44e72d90762dcd2ba404d6981b43a92576e1b129b0c5aa9b2d6a9d8058:eyJzZWxlY3RlZExpbmVDb3VudCI6MTExLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJiZjQ5YmJkZjI3YWFkZDQ3ZTNlN2M0NWU4ZDQ4MGJlMTU5ZTg1MGZjMWNiNjE5NDYyYzRkNTQwMjNiMjNkMDJjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjMmNmYmI2Y2RmOWM2NDhmODE4YWU2ZjUxNmNkYzdiOTUxYmU0MTBhNjQ0YzI1ZTdiMzJiZThjZWRkYWU0MWQwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjZThiZjgzOWE4ODU5YjU2ZmQ2ZmMxYzkyODZhODM4ODVhYTMxZWFlN2Q1YjA2NjkwMmUxZjdmZmVmNGNkY2NmIn0"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/search/view_models/category_search_detail_controller.dart#L215-L283",
+          "version": "repo-lines-v1:sha256:8c6698e597321945cae91414453d287356e71d9a0b3024913d0a84cbdc99521b:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1Zjc4N2FmZDMzMTY4NjQ3MGU0ZjNmZWFiYjQzNzZmZDMwMjdmMDc4MzcwNDYwZjU3Mjg2MTAzM2E2YzI2ZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4NjQyZTU2Mjc2NDVkZjBmMTEwODlmOWJiNjZiNmUxZTI4NzBmN2EwODZhNGY3MDc2ZjUyYzBlNDZkNzczMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.0",
+    "at": "2026-12-17T07:34:21.773Z"
+  }
+}

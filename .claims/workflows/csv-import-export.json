@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:39d11548405e0ab9c7bf16e3cbfe1b3b2d178877938f60281c28107f68ef947f",
+  "claims": [
+    {
+      "id": "claim_8cb41a6608b2459184b0b17373e8983b",
+      "statement": "`parseImportCsv` chooses the CSV dialect by counting how many of each dialect's required header columns the trimmed header contains, preferring Ledgerly only on a strict majority (a tie is Fortune City), and throws `CsvFileException(missingColumns)` listing the absent required names when the chosen dialect's required columns are missing.",
+      "evidence": [
+        {
+          "resource": "repo://lib/core/utils/csv_import_parser.dart#L79-L130",
+          "version": "repo-lines-v1:sha256:d2a5f81934744ae9a7c446c84d5ede17c4e7d55431f9edb26bf4b643597b57de:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxZjRkZmM5MTU1YzhiNGIwY2M3NzQwMjk2ODE1MDYxZmNiNjM0NTQ5YTQxMGU1YmI5ODA2ZmY3NzViNjMzNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0MTM3NDMzOTE4MmYxOGE5NzQ2Yjk2NDQ2OGU0MDIwY2JmYzMxYjU0MDQ5MGYwNzQzNjUxMmRhYjRkOTU3ZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4MjMxMzIzYjFhOTRlYzhjYjY5NTA5MWZmOTkyNGNiYzJmMGFkM2NkMTMyNjk5YjFlNWU5OGEzMTYxZDY0ZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiM2E3MTAwM2Q1YmY1MWZkNGYyZTBmZGY3ODZmYTkxODg3ZTZhOGFiYmIzNWY2M2E3NmVjNTNkNzBlMmMwZWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c704e8980f54d7da60f0b3735c4c582",
+      "statement": "Because the `csv` decoder never throws and silently swallows the rest of a file after an unterminated quoted field, the parser runs its own quote-closure scan (`_quotedFieldsAreClosed`) before decoding and rejects such files as `CsvFileErrorKind.parse`.",
+      "evidence": [
+        {
+          "resource": "repo://lib/core/utils/csv_import_parser.dart#L209-L240",
+          "version": "repo-lines-v1:sha256:066465d80e285c2ca26098fa2052399cf2ab01a0992cb58f82075fc47d98ffca:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwOGRmYjE3Y2I2MTRlMTcyNjUxM2I4NjNkNTEzM2I4OWYxYTM2ZWI5Yzg2ODNhMGEwMjI1NTZmOTQwYTFiYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMzkzZWYzYWM1NjAxMzgxMDYyMzRiMzQ1MTQzZmJiYmVlNDQwNzBmNzUxNmE1ZTRkNDcyZGMzYjFjMzU2MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzOTEzOTEzNDNhMWVkOGE0N2U1ZGFkMTg2ZTQwMDNlYzA5YjljYzBjZjlmMTYzM2E1MzVjNWIzMjY4OTc5ODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwYjdlMzc2NGU5MDE3NjU5YmEzMTU0NGFhYjVjZmFhM2FjZDljNTk4NzZkYzg5MWJmYmIxZDljN2M0YTQ3ZWYifQ"
+        },
+        {
+          "resource": "repo://lib/core/utils/csv_import_parser.dart#L88-L95",
+          "version": "repo-lines-v1:sha256:148619ea264650d5048eeb1ca94eaa5cef79ecacd4e2866c44d6461b312f3eda:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FkYjgzYmM0ZDZkZmFmMzYwMzViNzdlZmQzMWNiYTU4YTc2Y2ZmOWM1ZTNjYzlmNGNkZjE4NzQ5MzY4MTRhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzVjNTdjODgxOWRhYWYwOGUyZDE5MDgwODc0OTRiNmJkZDA4YWM0YWZlNDk1OTI0ZmM4ODMxMzE3ZTEzNTY2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTgyMjAxNjJmOWE2MTI2Y2Q5YWY3NDk4ODI1ZWY0MTBkOTc2YTYzMTY2Y2FiODc2ODNjZmE2NjkxY2M0NTk3NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e3bcef20ea741ffae40df3d7b7aefe7",
+      "statement": "The parser computes 1-based physical line numbers itself — the header is line 1, blank lines count, and newlines inside quoted fields push later rows down — so each `CsvRowError` points at the row's real line in the file.",
+      "evidence": [
+        {
+          "resource": "repo://lib/core/utils/csv_import_parser.dart#L128-L150",
+          "version": "repo-lines-v1:sha256:87f2e79cf3d3349658434d3bee3101c9d10fee895d4856ed584bec185ca75155:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkYTU1ZjNmOGU2NTAzZTQxNTgxODNkYzg2YjAwYmJkYTc2M2E0MjQ4OGU3ZjljNDExNjY0M2QzNThjNjEzZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1NTIyODA4MjRlZTkzMzA2NmE1NDc4NTc2ZmY4MjhlNzFlYmM1ZjcyY2NlYmJiOWVhOGJlMWM1Mzk2N2FjMTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmYzljZGQyYWM3NmM3MjY1NWIwMzk0ZmRhNDA0NjZhNzYzNzBhYTVkZDI3MDQ3M2UxOWVjNjM0MDhlZmFiZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhNmM2Mjk3NTM3YWIyNjUxNmMwN2I1ZTk5NDI4ZDc3N2U4MTM5OTNmYWE1MGY4N2YwNDcxMGNjNjA2OGQyYmIifQ"
+        },
+        {
+          "resource": "repo://lib/domain/models/csv_import.dart#L70-L86",
+          "version": "repo-lines-v1:sha256:ead9b72ec63721f3f2c957bc4d44aa6a9dd8d7a55f983c3d8998688d5dcf756b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhYzNjYjhjNzQ3ODRjMjM4NDVjZjVhODhlMmQ1ZDY4ZGVhYzMyN2NiMTQxNzhjYjFmNTQzMzNhOTQ2MGU3OGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMWZjYTk2ZmI0OGY0ZTBkNDEyMjcyY2I3NTBkMzBkMTA3MDcxMWNhOTBjMGI3MDJkNGMxNGY1NTlmMmE4M2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyNWIwYjM4NzZlNzA0YzMxZWViZGM4OWI1ZDQzMzdjYjAwZDI4Y2E3OGU2ZGE3MDRkYjZiZTMzMjc1NWEzNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmNjUyNWIwOTQwMDc5MTYyNWNhOTYwMmNiYjM1NDQ2YTVlZWJjNGIzNDMzYzRlMmMzZDE4YzNkOThhYjFjMGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_45d4d5feedc14dd484cacf531bb06c5b",
+      "statement": "For Ledgerly-formatted rows the parser strips the export's formula-escape leading `'` from text fields, keeps the `id` column as a lower-cased uuid only when it parses as a UUID (otherwise null), and never reads `updated_at`.",
+      "evidence": [
+        {
+          "resource": "repo://lib/core/utils/csv_import_parser.dart#L141-L149",
+          "version": "repo-lines-v1:sha256:517b4a3e14a5072e83086288a9f910b67f70d367c80ef09ddbd5894a5d45da22:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFhNDFiMDdkMDMyMWUyMTUzOGFjNDI5YmVlOTZlYmIxMzg4N2Y5NjIxN2U3NDU4NmM1NWExMzUwNzUxYjg2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTE2MzRkMzgwMWU2MTAzMzcwYmJhNzUzMDQzYzNjZTkxOTczODg0NzEyNmY3ODFiMTljNzNhN2UzMzJiYjU1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzM1NGY3OGNiN2M1ZjRlYzZiZDI2MzZjZjczMzE4ZTMxYTc5MDc2OGE1ZWYzNzA3MzU3ZGUxZGM1Y2Y2OWYxYiJ9"
+        },
+        {
+          "resource": "repo://lib/core/utils/csv_import_parser.dart#L188-L197",
+          "version": "repo-lines-v1:sha256:4822e7ef622e609d5f9e4849241bdac566254d91485b94e55a6933ba519a2e6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2NTVhMzhmZDUwYTU2MmI1NGQ2M2M3ZGFjMDVmMTNmMTI4MzFiNjUyYzA5M2UyYTJjNWRiNDNjYmUxM2M4YTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3ZTkzYTBkNmMzNzE1NGM2OGExMjJiYjkyM2I1NGY2NmVlNWNiODM0NDliOWViNGIyZDQxMjg4MGJiY2NjMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmMTU0ODY5M2JiZTMwOTYyY2FjNzNjODEwODU4N2E3MGJiM2ExYTJhYTQ5MTMzMDVhZTJmMjc3M2JmZTgwZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2ZWNiNDRhMThjNzA0NTI2ODZlZWFkNDczNDQxNTIxZGFjZTI0NDA2OWFlMDUxYmFkYzU1MDRiNzU2ZmE4ZDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b0609f84a8c4f10a60d5c0349184ae1",
+      "statement": "Row errors hold only a line number and a reason and `CsvFileException` carries no file contents, and no component in the CSV flow logs rows (memos, amounts), account or category names, currency sets or file names — the privacy rule is stated in the parser, both use cases, the controller and the state headers.",
+      "evidence": [
+        {
+          "resource": "repo://lib/core/utils/csv_import_parser.dart#L67-L78",
+          "version": "repo-lines-v1:sha256:55ac2d65889612ea674f835335715522815116bca5dbfc15d39798c169f92049:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMmNhYTA0YzFlZjNkYjVmMWEzYjYxODhiOTJiMmM3MzEzMzE3ODFjOTk1OGU1OTE5ODgwZDAwZTBmNGIxOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxZDM3Y2Y2NjgzY2YwZmFkOTYwZDE3NGI4YmJmNzk0ZjU1NDdmMzc5YjQ5YTMzOWNmZGFhNGU1M2QwZjMyMjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2MjRjMDQ4MzU2MjJkOWM1NjhhNTNiMzc3MmY2OTJjMjk1NzYzNDk1ZjIzZjNhMTQwMDU4NDgzMjJhMDNjZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmMzljODUzNWJhZDliNWJjMzJlMTAwODQ2Y2ZkZDIyNzM4YTg3ZDMzMmU1YjNjYWMyYTMwMDcyMWM5MTVkNDgifQ"
+        },
+        {
+          "resource": "repo://lib/domain/models/csv_import.dart#L20-L38",
+          "version": "repo-lines-v1:sha256:461757bab717aaa9e2ea3857d305bb991eb19bacfa896f637d87d3db3bbd9dca:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2Y2JhMzlhZjRmNjIxY2IwMGI2MjU4MjZlYmY5OWM5NmU5NTM4NTgzMTUzNDllMmVlMmY2Mzc4YTBlNzUyODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjYjE0YjYxMWU5MzRkN2JjODQ0MDIwNmVkZGZiZGQxMWZhZGY1MjA3MDIwNDE5MTU5MDE4YjM2YzViNWI2NGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjYjVkYzIwNTMyZDNkNmY2NzQyNDUwNTIzNmY5MDYyYWQxNGFhNzcwMzRjMDkxNGQwODBkNWJmYjViMmYzZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxYjhhNTAxNTkxMzI1ZmYyMzNhMmQxMmMyNzI5NzBjYjc4M2IwNzE5YWY5MGVjYWUxNGI3Yjc1MWVmZmZjYzUifQ"
+        },
+        {
+          "resource": "repo://lib/domain/models/csv_import.dart#L70-L80",
+          "version": "repo-lines-v1:sha256:b0853bcae7bd828f5e0e8ca3e3f8c28cd0a00e109c3835a8fbc2bc137a441b9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhYzNjYjhjNzQ3ODRjMjM4NDVjZjVhODhlMmQ1ZDY4ZGVhYzMyN2NiMTQxNzhjYjFmNTQzMzNhOTQ2MGU3OGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyNWIwYjM4NzZlNzA0YzMxZWViZGM4OWI1ZDQzMzdjYjAwZDI4Y2E3OGU2ZGE3MDRkYjZiZTMzMjc1NWEzNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxNzEzYmFiZGVjOGRjMGJjMDk5ZDdlZDQ4N2E1YTFiYjk2MzlhMmQyNDc1YTBjYmU4MGNlOTNmODNmNzg1MTYifQ"
+        },
+        {
+          "resource": "repo://lib/domain/use_cases/csv_import_use_case.dart#L1-L10",
+          "version": "repo-lines-v1:sha256:2f4b7cc294909e7215eb7d8db87b13e8fddb91e16633edf1a70206fe966f6aa2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NTBhZjUyMzRlMmExOGI0ZjBiN2FhMGY3MGQ4NWRkMWEyYjI4YjM2YzM3NDg5MjZkYTRiZTFmMGU2MDNkNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjMDU1Y2RmZTU0NmYyNzI5YjkxMmVmMzU4MWZkYTI3MWVkODJiOTExOTdlZDAyNjc5YWEyM2M1OWQxYTg0NzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwM2FlNWM0YWIxYTI3NTE3ZjAwOTZlM2RhM2NmN2VlOWEzYzA0NTc5NDVhYTA0MTQ4ZjFkNGFhN2ZhNjI1ZTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6449f547f9fe4fd99c9067917abc340b",
+      "statement": "Import loading parses, resolves currencies and rounds amounts inside a single `Isolate.run` invoked from the top-level `_loadInBackground`, so the closure captures only the file bytes and the `Map<String, Currency>` — repository and `AppDatabase` handles cannot be sent across isolates.",
+      "evidence": [
+        {
+          "resource": "repo://lib/domain/use_cases/csv_import_use_case.dart#L140-L160",
+          "version": "repo-lines-v1:sha256:0d9cd305fcf0376b94a83aae8ee476ed419017bfb996342010330dd96c9429cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0ODVlZThhZmZhNDA5MjZiODAyZjlhMWI5MTM5NWYzMWY2NDM4ZjQ3MzEwMmQzNzlkMWUzNDYzYWY1ODFhMmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3ZDgyMjQ0NmNjMzg5MTUwMDNmNjcyOWRmOWRjZTNlNTFkMzY1NGMyNTBjNWYzOGEwNmNiZDg0ZjY4YWI0ODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2MGZlMzE3M2RlYThmZmE1YzNkYzk1NzBjZTcwYjI2MTBjOTMwM2MzNDA2M2VlODFiNDhlNmUxZWZkNzVmMjEifQ"
+        },
+        {
+          "resource": "repo://lib/domain/use_cases/csv_import_use_case.dart#L52-L120",
+          "version": "repo-lines-v1:sha256:01eaa5e02d451db48c1ac18815563b607ced968025cd110785ef0263028d3de1:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1NmVmMjRhZGU1NDlkMDFjZGE4ZTkwNzA1MGU4ZGNhYTYwYWFkODU4OWUzOWE1N2M5MGQ5YmQ0ZGNmN2Y2MjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczM2MxYWY5NGIxZWE5NDE2OTU3YWMyYmYwMDEyMjM5OGFkZWE0NWU5NmViOGFmYzNiOWQ1MWExNDNjMTM2MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlMDY4MjI1N2Q1NDA4YjBkNTY1M2E5YmRmMTg1MjUzOTIxZDE4MTQ3NjE4NzBkMzBjYTA4MmVmNWFhMDk5NGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyMjhhNDczNjk0OWE2ZTA5MjdlMWY5ODIxNDk4OTJjZmQ4N2EyN2MwMGI2MzgzZjA5ZGIxNGU2MjMxODE5ZmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_650d5960bb634323bfc8d921cd046fa9",
+      "statement": "Amount rounding is dialect-sensitive through `decimalStringToMinorUnits` (never a `double`): Fortune City rows round half-up to `min(2, currency.decimals)` because their exports carry float32 artifacts, while Ledgerly rows (which carry a `type`) are parsed at the currency's full `decimals` so exported amounts stay exact.",
+      "evidence": [
+        {
+          "resource": "repo://lib/core/utils/decimal_rounding.dart#L1-L40",
+          "version": "repo-lines-v1:sha256:c586e180b1f2280b241fcf5485cc1fdeb79b11ced21edcb7438975cf82a1f0c0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0ZTNhOGUxOGE0NGUyZTU0N2U4MjE5Y2E1ZDk1NmYzODMxMjAwN2VlNWMyN2ZiZTI5MTg0YTkxNjc2NzdkYzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyNTIwNGI5MWRjZWZhNjRlMzgwOGNlOTAzOTlkMDJhMWY3NTcyMzUzOWI3YWNkNDNjZTIzMGJlMDhhOGNjMGQifQ"
+        },
+        {
+          "resource": "repo://lib/domain/use_cases/csv_import_use_case.dart#L80-L99",
+          "version": "repo-lines-v1:sha256:1f637952ff2430f07fc70f76b66761fb81f910d90ac5cd49feb16d2e0904e4ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZTNlNmZlM2VlMDYyYzI0NGM3NGJjZWEzYWQwYWQ5MGU4MjZiNjdhNTViZTA4ZDUyMzk1Y2Y3MmE4MTUwOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhYTQxYjA3ZDAzMjFlMjE1MzhhYzQyOWJlZTk2ZWJiMTM4ODdmOTYyMTdlNzQ1ODZjNTVhMTM1MDc1MWI4NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyMWZhYzMxMTlkYjU3NDE0ZGFjZDBiNjQ3ZWIxZDliOGI0ZTQ1MTIwZjE0YTZhMjM1MzM4MWVhYzQ5NzgxMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4YzQ2ZDIxMmU3Njc2YTIxMzIwODc2ZDMxN2M4ZDJiNDU4MTFlYWExZTVkYzdkMmMwYWMzOGJjNDVhZmE4NTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b3ae4816ad4b4f0091279c275053a38c",
+      "statement": "`CsvImportMatcher.resolve` is pure and takes one `AppLocalizations` per supported locale (en, zh_TW, zh_CN) so matching never depends on the app locale; it lives in the UI layer because label matching needs `AppLocalizations` and the `*_display.dart` key helpers, keeping the data layer locale-free.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/settings/csv_import/view_models/csv_import_controller.dart#L24-L30",
+          "version": "repo-lines-v1:sha256:ed04ae4326fa647be78f2f156c2504aee96b228d5c61543bdae5fa105b502a2e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDk2OGI2YjM1OTljODMzZDQyYWIwZDYxODFiN2U2ODVlMWEwNWFhNDM3N2ZjODk5ZDdhNDEyOWI0OWYzZTc4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2ViZGZlNTY0Y2EyMjU3MWJmZTE5NWU0ZmU1MzU4NmNhNjU4Mjc4NmFmNWRlZjI0OTM5MGM5YWIyODZkNTM4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjgxZDVlYjc1MmZiZDUyZDM2OGMzNzk3N2U5NmEzNjczYTZlODkxMDFlN2JkNTA1NjQ0MzYxMGVkYzdkODUwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDk5OGE3YTk4ODQzOGQyNmMxNTUyNjY4YjY0NTI4MDgzNGFiMDE4ZWFiMzBmYTQ1MGY3ZjIyZGFmNjgyNjIyNCJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/csv_import/view_models/csv_import_matcher.dart#L1-L20",
+          "version": "repo-lines-v1:sha256:72f4f6e64c3dd6463f36bc72bd3e75d7028092aea105b0c5080eae1443f0974e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4ZGQ5NWIyMjkwMmFhZWM2ZTZiZGQxNGQ2M2QyNTc3NjkxNWU3ODY2NjZhM2ZkZjk1NTJhMmU4YWFhMzlkNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMGVjZTZhODE0YTQzMzI5ZDRjZGE5NmNlMmJmNzYyY2Y4YmQ1MTAzZjEwMjYyNzQyYjA1NmFkNjYxZTQzNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjYTUxNGUxODg5OGIyY2MyNzM1YzQ2NWQ2MmVkMDlkNzBhMmIzMjI2OGY5NmEyODdiOTAzMmIxNTg0ZDdlMDcifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/csv_import/view_models/csv_import_matcher.dart#L133-L176",
+          "version": "repo-lines-v1:sha256:71e3882466dcf11ed74b2d49f9b0cf63b2d12d1c706a8b369992bb835fd7df56:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNzk1ZWI1YzZhNjVkOTkyZmI3NGU4MWFhNzFkNDJjYmU0ZjAxN2Y2NDY1MDdjYjJlMzdkMzUxZmUwOWRiYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2MDFlYjQ5NGY2NGMzNGNhYWY1OWM4ZjRlYWUyNTUwYzlhZTExMmM3MWIyNzFjNDE3MDg5NTA1OTZkNjEyOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjYjc4NmFiYjA5OGNiMmMzM2M2MDg2NWU4MTg1Mjc3NGRmYmE1MGQ4YTgxZDBkNWVhZWM2NDViOTdmODkwMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxOGE2Nzc4NDI0MzU0NzRmZTQxOTA0MzMxMTlhYjE0YzJlODQ4ZjhkOGJhMDg0NzM3ZjczODBmODA2ZmZiOGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea2ecbcb7ca3475bbb41ce62ee46b833",
+      "statement": "CSV Account values resolve in tiers — exact normalized name of one active account, ambiguous name, account-type label with one/zero/several active accounts of that type, then no match — and only `ambiguousName`, `ambiguousType` and `none` leave no initial resolution, which is exactly what makes `canCommit` false (alongside a zero import count).",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/settings/csv_import/view_models/csv_import_controller.dart#L228-L230",
+          "version": "repo-lines-v1:sha256:75c715873e31c44a28fda11e9c0dcdb8f94f2403b03a2ca72ee8aa11588c7177:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDFlNjc1MWE2OTI4M2I3ZjIzZmVmYWUyNjg0ZTYwMDBjYzAwMTMyMzgwNGU3MjJlMDNiM2Q2Y2JkNGI2M2JjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVlZjAxYmMwOGRiYzNiNjNlNGU3NWVhM2QyNmE1Yjk0MTg5MTg3N2UyN2FkODkxMzI5Yzg0MTFkN2Q4ZGM0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWU5YmM4YmYxYWIwZDgyZjY5ZDc5ZDczY2Q1NzBjNjAwMGUzMDg5ZTYwMzRjYTM3N2NmYWI3YjRjYzQ4N2UyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJmMTg5M2EyYTU3MmZjMjVjZjg0YTE4MWY2YzY0ZDM0OWJkZjc5MmY5MzdhNzFkYTRiMzE1MTZkNWQzM2M1ZSJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/csv_import/view_models/csv_import_matcher.dart#L175-L253",
+          "version": "repo-lines-v1:sha256:fa64dadeb4fb297ceeca828028a807ef686b2e4461f2fa82985e2aa3675e7b83:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YjQ5MGI4NzIxYzk4NmVkMjQ3NWI5MmIwYTc1MGVjMzMwYWYxZjlkYjMxYzNiNjYwMzMxMGY3MTRmNWMwOTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkYjNlN2NkMGMzYTYyMzA0NzY2ODE2MWQxMDRlOTlkODYyMDljYTNlNzc1NGEyNWIxMTlhNDkwNzg3ODA0MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiZTc4N2M1NjBmYmFhM2E3ODE3NjBjODJhY2JkZTM4NDk4ZTUwODg4MTQ0ZjJiNmFiNWMyNjRkOGZmYjI5ZWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b33f1c804764c248d0109b98b1e2e1a",
+      "statement": "Archived accounts and account types never auto-match an import, but an archived account whose name normalizes to the CSV value is still offered in the match's `options` list so rows can be sent to it instead of creating a duplicate.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/settings/csv_import/view_models/csv_import_matcher.dart#L188-L213",
+          "version": "repo-lines-v1:sha256:9da9db7d5fed60961e889b3e20f797916b545ea18150ab6c37ac1a209602f709:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1ZTQ1NGE3YTZiMTBmMmJhNDZkMjc3ZTYzNThiY2JiYTA5NWE0NzQ0ZDg2Y2EwMmFmZWE2Y2NmNjljNjY1OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwOTQ3YzhmODliNjMzMjcxODQ4M2VhNDg1MzdlNjkxZWRiMTQ3YTM4M2Q2MGZjNTdlZjViMDU4NWRmNzlkNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1NWZiNDcxMDg2NTZiNTU4ZGM4MTYxNzBlNzVlMzExNjIwNGI1MmU4YjJhMjNkZmMxZTZlOTc3MDU5N2E0MzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzMTA2OTRkNDM3ZDJhOWE0Zjc1NTMzZjc4ZWY0MWQ3ZTIxZDgwYWE4NWI0YjVhNDhlMDMwMjE4MjRlNmI1YzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bbf3cb0e01744ebaad5d8d5f849e01c3",
+      "statement": "Fortune City's income marker is the one per-row category resolution — rows whose note matches a Salary label in any locale (plus 薪资) go to `category.income.salary`, all others to `category.income.other` — while Ledgerly categories are keyed by `(value, type)` and match only within the file's type; shared `normalizeImportKey`/`isSalaryNote` helpers keep the preview's counts and the commit's routing in agreement.",
+      "evidence": [
+        {
+          "resource": "repo://lib/core/utils/csv_import_keys.dart#L1-L12",
+          "version": "repo-lines-v1:sha256:a57dfa6b0266c7982eccbf3d7c1e9a7adba315e6fd1681b32e96fa68870f0927:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YWYxMGMwMGFlNDhmZWM0ZGZlMjA0MTNlMDYzODQzYjkwYWMyOGRmZmIwMzI5YWEwMmQwYzYyNGE3YjQ5MzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMzUwNzcxZGFhMmFiNjU5ODE1NDc3MzcyMTE5NDhmM2QzYWQ1YTBkMTUzNzAxODRlMWQ4MmIzYTkwZWFmNTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/domain/models/csv_import.dart#L112-L114",
+          "version": "repo-lines-v1:sha256:d0efa07f69ababa2a485e36e3b5d090562d2fdcba38e7643b2fb429318acbc93:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTdlODRmZmRlNmFkOGNkZmExNjU0NDY1ZjVhZTQ2MGExNGZjMjM1M2YyYmI2MTVhMzRjOTlmODlmMGU4ZDc3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTVmMWQ2MDI2ZmJlMWNkYzU4NjAwNjIzZGVkZWFhNzdhYjA1MTA1OThkNmE2M2YxZDBjOTdiYTIwOTAyOTNhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTgwMTBlODlmMTljMTJhNTIyZGI3ODdjODFkNjc2ZDIzMjM1OGM0NDM2ZjJlZjNjYmMwMzRhNGY0MTY1NTczMiJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/csv_import/view_models/csv_import_matcher.dart#L145-L148",
+          "version": "repo-lines-v1:sha256:8c2a8cf20c524a870ad82a3e97f914387b53500ec515b1d21468117f7864f2a4:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzYyOWU0NDQ5MTY2MGEzMTU5MWM4OGU0ZmVkMGY1YzlhMTk4NjllMjA0MmIyNjc2YWMzYTM0OTA3ODhhODAxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJiNzMyZDQ4OWYxM2M5MjdiM2NkOTBiNDhhNTk1NTk1MzFmMjA2YzllMjliYTU0MTlkNTBiMTg5ODY5OWQ0NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjFhMDBjOGQ5YzE4ZDdiM2QyNzE3OTM2M2UxZDBhY2Y3ZTcxYzE5YWJmMmE2OWNkODkwYjA3ZThlNWRlZGZlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzEzZjQwNGFhNWY1ZDUwYmM2MWFmOTE2ZmJiZDU2OGFlYTMyZDkyMjVkMWQzM2FjOTBlMDUyODlhZTUwOGQ5MSJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/csv_import/view_models/csv_import_matcher.dart#L255-L310",
+          "version": "repo-lines-v1:sha256:c248ec0bfa8a8b5a30414b278e5a8b1db90b2531461d4d86a13137e236f5f186:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4YmM0NTM3MDEzYzc0OGExMTc2NzMyNjViMTUwNjIwZDRhOGE1YjY2ODUzNTUzMzJhOTkzOTE5YmE5OWVlMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyYmNmYTExOThmYWM2MDBmOTY0Mjc3YmNmN2ZiNGQ3MzY2YTAzNzk5OWExNjc4MTQ4NWM2YTAyZDc4NWU3NGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlZWVmZGQ1MTEzZDk5MDU2ZjFlMTlkZTFiN2Q1YmVkZTZlMGEzMDFmOWU4ZjdiZTRlYWQzZjhmOGRhODY2YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlNjVmMmY3NWNhMjFhNzUxMjM5ZDEwODA3YTFkOWE3NjI2ZWIwOWE5ODlmMjY4MzZiMWY2YjcwNjczY2ZmZTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4976b24a7694488292783948345598b3",
+      "statement": "`showCsvAccountResolutionSheet` projects one `CsvAccountMatch` into three choices — create an account of the matched type when a type matched, create a type plus account always, and the existing-account list — and pops the chosen `AccountResolution`; the controller's preview setters only rewrite resolutions and recompute `canCommit`, never the row or duplicate counts, because the duplicate key ignores preview choices.",
+      "evidence": [
+        {
+          "resource": "repo://lib/domain/use_cases/csv_import_use_case.dart#L26-L41",
+          "version": "repo-lines-v1:sha256:8cbfa443b2d122ab5cf385d3f4e0f6cb283693ae03ca2bc3f58838c2121628b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NmU1OWU0YzgyMWM1YzBiMmU2NmE3Y2ZjYTJlOTM5ZTYzMzJkOWE4YWJmMTlmNzI3MTY3MzEwZWZmZDVhNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5YmU4MDFhMDhmYTMxNTZiOGYwNDk5NWMzMzI4MjQ2NDUyOTgwNWQwNmJmZjk2MmRlMjdkMDg2ZjkwOTJhYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4MmNjYjczMGJkZDE0NWIzY2QxMWI3ZGMzOTgwNDkzYTQzNDYyZWMzMmM5MzA2YTc2ZDhiNTAwN2QyNzg3ODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxODM4ZmY5MDc2ODYxZTJhM2UxNTJiMDQ2ODU4ZTBlMDk5NzRiMWMxN2IyOWQzNWNlM2FhYmNhYzEzNGY5ZjkifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/csv_import/view_models/csv_import_controller.dart#L120-L160",
+          "version": "repo-lines-v1:sha256:4d89ab16a6095154e97ebd522efe3bd43e5d3bde94a8ae7980f56c96b4fbea10:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzMGVkNGVlNDI4ODg5YzAwNzExMzg2NmFjMTdlYzg4MWVlY2RhZWRmYTI5ZTA1NjFjMWQxNDY3OWIwYzUwZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwOWQ0NjE4NTQ2NDRmNjI2NGQ3ZjViMjE2NGQ3N2NhNjA5ZmIwNzBiNjY5MDcyNzgzYTA3NGVhNWJlYjcyZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljYWRjMDM1MjdjYTc5YmRkN2Y2NTdjMmMxMjY3NDJhMWNlODExMjFjYzBhYmU5NTg5MWFiODFmOGFlODc4YmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkOTEyZmRlYTQ2YzliZmVlODM5NTE1MzdhYjg0ZjU2YmY0YWFjNWE0MGY1YmE0Y2ZlODYzZmM0NTc1NGUwMDgifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/csv_import/views/csv_account_resolution_sheet.dart#L17-L100",
+          "version": "repo-lines-v1:sha256:0c832237aac76aabc75639d208e9abd0461f707caa2c0e6bf3357ccd4f291296:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0MGU2NmIyOTMxY2VhZjE5MzZjZjc3MjdhZDhmOWE1MDYxYzJjNTdkODllMjY3NGViZGMwMjM2NDIyODA5ZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNGY1YTAwMDRlZTYyYmQxZGQ1OWYzZjdkZWM2MjM0YzA2ODUzNzEyOTFkNzhhYzJjMjZlMjdjM2YzZjkwMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2NjhkN2U5Y2M4ZDI0OWE4NTYyMTE0ZmM1NWRhNjVmMDY1ZWFmYTBiMDlkNjEzODkwMWViMjQ2YmFlMGFjY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkNTNlMGE0MjA0Y2JjZDYwYmQ5ZThjMGI3ODM4YzAyZDg3NGMzY2I5Njk4MjJkY2JhYTNjYmNjYWM4MjNkY2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3de4fb5abdbb420e9061b272697f73c7",
+      "statement": "Duplicate detection has a fixed precedence: a CSV row carrying a uuid is a duplicate when that uuid is already stored (whatever was edited since) or was already seen earlier in the same file; every other row falls back to the multiset signature `(created_at to the unix second, amountMinorUnits, currency, memo ?? '')`, keeping `max(0, countInFile - countInDb)` rows, and stored rows matched by uuid are excluded from the signature counts so one stored row is not consumed twice.",
+      "evidence": [
+        {
+          "resource": "repo://lib/domain/use_cases/csv_import_use_case.dart#L324-L378",
+          "version": "repo-lines-v1:sha256:193a13fba7ff4856e7b5069c4bf895371e38b00618277bf2c91cded65fe1acb7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYjU5ZGUxZTExZmUyNzIyZDdjYWM0OTYyZGQzZmUzMTY1ODhkNGQ0N2Q3ZTg0MDkxNTUyNGQ1Mzk0NzEyYTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4NDE3Yjc0YThhZjAyNjAwZWQ5MWYxNWU0MWEzOGMyYmRmMmQ3ZDc1MGY1OWRkODVkNTEyYWI2ZTFjMDliM2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/unit/use_cases/csv_import_use_case_test.dart#L1017-L1093",
+          "version": "repo-lines-v1:sha256:ab2bc8caa3b771dcddb81dacf2a4cb154f371ce21ed6e7edac68afd377e74fbd:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmNjhiNWQ5NDE1ZTRlYzVlNmVjOWRiMTVkYzI3ZGI5ODFlM2ZmYWFjMDRkZTdhZTAzMWQxYWE5ZTNlNWE3OWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2FmMTEwMWM5N2I3YzJmNTI1NDA3ODJlNjM0Y2M0NDQwZjBlOTcwMzQxZTUyZjk3NTIzMTFkNzhiN2Q3ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1NDBhYTE3NmM5NDZlNDE4NTZhNjg0OWZkNTllMWVhY2NiYWUyNTZlYTYyYjFlMmVhZjcwMTI2OTMyNGU0NGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3NjBhNjEwYTU2MDNjZjY0MjI2NmU0OTg3MjkxOTcyMDBkMmRkMzAyYzZmMTVkZTkwZmQxY2I5YWM1OGYwMTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fa8811713d084e67977e340f0d018e0f",
+      "statement": "Duplicate matching is bounded by the `created_at` range of the file's valid rows (sound because `createdAt` is never edited) and reads through `getImportSignatures`, which returns only the five key fields in keyset pages of 2,000 rows on `id`; both dedupe loops yield to the event loop every 5,000 rows.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/transaction_repository.dart#L237-L239",
+          "version": "repo-lines-v1:sha256:796d1f390d706463a434005c73d608ba83631ef4492a960d7763ad842265f227:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjAzZDQ1NTUwZTI1YzRiYjhhMDA2YzE2YzRhMGRmMWYxMDA5MjE1Y2JhNmVlOTI1MzBmYTVhMmYxZTVlZjgyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjQzNTI2ZmQxNDlkMzE3M2Q0MWZiZTZmMjMzODNkNmMyNTNkYzMxYTdlMjFjNTUyY2I1MmE2ZTkyNGViNDU3YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzlhNDEyNDgzMTIwNjJjNzJmNTRiZDQ5NGJiZWNhNzQ1ZGNjYTE3Yzc0NWI2Y2ZiOTRmYTFjMjA1ZTdhZjRhZSJ9"
+        },
+        {
+          "resource": "repo://lib/data/repositories/transaction_repository.dart#L552-L578",
+          "version": "repo-lines-v1:sha256:f6f8aa3a9c643aa00845143d1d1fb1754388a19c6cebb678ef484277e7aa6b03:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyM2ZiODUzZTcyNTdjY2Y2OWQzZDE5MmU4ZTA3NDlmZTFjNzQxZGU0YmE0YTVlZjU4NThjNjJmYzM1NTMxN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwMTdhYTllOWNkOGNlN2U5ZmM2NDk5NzkyZjU0OGIzNzAxZjQwODMzYjU0MmQ2YWY5MzE4ZDYyZWM3ODhkZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwMTdhYTllOWNkOGNlN2U5ZmM2NDk5NzkyZjU0OGIzNzAxZjQwODMzYjU0MmQ2YWY5MzE4ZDYyZWM3ODhkZDAifQ"
+        },
+        {
+          "resource": "repo://lib/domain/use_cases/csv_import_use_case.dart#L109-L119",
+          "version": "repo-lines-v1:sha256:5285393314ad9b32661052bc3fc464b7bf246c6633d28e26918e4e786cb5c46f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhZWMyMzdkZmQ1YjFhY2JmYjAwMDg2YjU5ZTA5ZmNhYzhjODVhMWVkMzI5MWQ1YTdhZjA2Y2NiN2U3YjA1ZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxMGJiNTY0ZWExZTk3MmNhYTkxOGY2ZWY5NTU4ODM5Njc1ODFkMWQ2MDMyZDc2M2UyOGI4MzczYWRkZjMzMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyNzVmMDVhZmM1ZDc0MzJhZjZmNjA1ZGMyN2Q1MDlkNDczOTk5OTdiYWZhODQwNTI3YjI3NjBhNzRjZjBmYjkifQ"
+        },
+        {
+          "resource": "repo://lib/domain/use_cases/csv_import_use_case.dart#L336-L356",
+          "version": "repo-lines-v1:sha256:5f6e2d8c314ad7770988a51aa43f6a0eff630218b27d6dba3450f64ea906ce1c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExMjk1OGRmYjNhMmYwZjg2NWRhNjZkNDAyZTg2ODYyMmJkMzEzYTg2Y2ZjMDg2YjhhMzkyMTI5OTRhN2IzNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2ODNkOThjODgxODFkMGUxNTkwZWIyZTU1MjA2ZjlmN2ZkMjgyNmRjMjcyZjFlZjI2MzI5Mzg0NzRmZmJiNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkYTZlNmY1Y2Q5YzQ5MTEwYTI2Y2FkMjg1NGU2NzIwZjUxNzUzMzljYjZkNjlhZjFlM2Y2NmUwMzRlNDNkMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1ZDg0MjEwNTQ2ODdhODk3MmIwM2FmOTBjYmFmNjFhYjg0ODE3MTdjOTgyZDJmMzNlZmVkNWNkZDU0YWVmZjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d0a3d13bc9574f6099e9a1cbe8ab0191",
+      "statement": "Dedupe runs twice: during the load, where the surviving rows drive matching and the preview, and again inside the commit transaction, which is authoritative; `CsvImportPlan.rows` therefore carries `CsvLoadResult.validRows` with duplicates included so the commit can recount.",
+      "evidence": [
+        {
+          "resource": "repo://lib/domain/models/csv_import.dart#L162-L176",
+          "version": "repo-lines-v1:sha256:edb6947bb6bb865d4e1347e1e718385967381e9c6692d6fb436d54a7b6f8f9cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ZDFiMGY5MmMxZGQ2M2ZmNzlmNzY5OTE4ZDA1NDFmNzA5NDZhZjIxZmZkMDcwMWQ0N2E0Mzk1YzNmZTA0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5MDJlYmVlODliYTA4MTVlNTFlMWU0YmY5YWYzMmQyMTYzNjViOWMyYWQxNjJjYTZkNDJlMWQ3ZTZhNmU5YjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5YzAwYjA4YjQ5NjE2YTM2YjE3OTIzMTMxYzNiMjExNWVjZmZhZTliZTdlMjI2MDIyZWQyNjcwYjFlZWI1YTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwNWUyZmM5OGE0ZDMxMTg2ZGE5MmIxZDI5NDllOGZhZTZiMTY5Y2I0MTRjNTAyODZhN2JkOTZkMzZjNDhmMjEifQ"
+        },
+        {
+          "resource": "repo://lib/domain/use_cases/csv_import_use_case.dart#L145-L160",
+          "version": "repo-lines-v1:sha256:d9f1687f75420420540ed8ff77168907be167390a2adaa0cf5a00161ffb2b0ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhNDAyZTYyZTQ3MWVmYjMxNTc0OGRiZDc1MWMzYzU2NzA2ODBiYjc1YWY3ZjA2MWMyNGI0ZDRjMWY1YzlhY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiYzU0NzcwZTc4NDFjOWZiZDY4MzVjNzlhZGExYzc4ODY5M2RmNGMxZTNiZTYyOGQwOGRjZDM1N2Y5ZWI1YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2MGZlMzE3M2RlYThmZmE1YzNkYzk1NzBjZTcwYjI2MTBjOTMwM2MzNDA2M2VlODFiNDhlNmUxZWZkNzVmMjEifQ"
+        },
+        {
+          "resource": "repo://lib/domain/use_cases/csv_import_use_case.dart#L184-L188",
+          "version": "repo-lines-v1:sha256:69de64d1feaa87db2c76afd1b7408dc53f7df28ba914b9f8b6b8ea8efa306692:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTZkZDMyYzgwYjJkYzcyODM3ZTY5Zjc1ZjI3YThmNjQ5MDg3ZWQ0MDFkODhlOGQyYTQ0NDA2NGRkMjk4ODEyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzZkYTJiYzlmZTY1YjE4MTdlZTFhZGVlOTY3MmM3Yzc5MzQ4YjBmMGY3YzZiZmE1NjIxYTcyMjY2NjhkOGEwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGRhZjI5NGIzMmQyYWJlNDEyMGRmYmRlM2RlODU3YzI1MTU3MGE5NGVhNDk3YjFjMGE5ZTRkZGI0YjZmMDUwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzVmNDU0YmE2NTIxMTEyYzZiZDExZjBjMjlhYWY3NzFjNDIyZTM1NGVmOWVlNmQ0NmI4MjQ5MTRiOTljODE3MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e821cc5cf6574e9f806cb7460228044a",
+      "statement": "The CSV commit is a use case rather than a repository or controller because it coordinates four repositories inside one `db.transaction` and owns the `CsvFileService` call, so controllers never import `data/services/`; it is injected through `csvImportUseCaseProvider` (as `csvExportUseCaseProvider` does for the export).",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/providers/repository_providers.dart#L103-L143",
+          "version": "repo-lines-v1:sha256:8b9a0339ccae5bf8438b6dc0e190e1f929c7c78187eab5caa047b7e71c892683:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwNTQ3NGY3YzljMzI2MGY3Y2I2MWQzMDE2NWI1NTA1YzNjN2UxNjRhNGU1MTg3M2Y4MmZmMTcyMjYxZWVkMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzOGZjYzc4YjE0M2MyN2U1ZWQ3MzUxMGZkMTkwNjZkMTRhMGRmODIyOWEyODAwZjBhZGFkMDVmYTkzYWMxNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiOWVmZDYwOTQyNmZhZTlkMjRlYzRhMWM2Mjc0ZTQ1ZTIzYzRlN2JmMmU3M2YzMjU5MGM2MWFmNDRlZGRlMWMifQ"
+        },
+        {
+          "resource": "repo://lib/domain/use_cases/csv_export_use_case.dart#L1-L7",
+          "version": "repo-lines-v1:sha256:f58c74ab9643b5544209a008713b3a4e9c4cb6a535922de90f0541686d4f873a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDIwZTAyYmI1NWM4ZDU4NjMyMjlmMjlhMThmNTczNmIxNGU3ZGI4YWVjYjRkZjlhMGI1Mjc5MDA3NWY1NzY0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTgxODRhMjQ1OWY0NzYzN2QyZjE2Mzg2MDJlNTZhNThjNDFlNDUyZmU4MjBjNzk4ZTIwMDI5NzRlNTE4MGEyMiJ9"
+        },
+        {
+          "resource": "repo://lib/domain/use_cases/csv_import_use_case.dart#L1-L10",
+          "version": "repo-lines-v1:sha256:2f4b7cc294909e7215eb7d8db87b13e8fddb91e16633edf1a70206fe966f6aa2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NTBhZjUyMzRlMmExOGI0ZjBiN2FhMGY3MGQ4NWRkMWEyYjI4YjM2YzM3NDg5MjZkYTRiZTFmMGU2MDNkNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjMDU1Y2RmZTU0NmYyNzI5YjkxMmVmMzU4MWZkYTI3MWVkODJiOTExOTdlZDAyNjc5YWEyM2M1OWQxYTg0NzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwM2FlNWM0YWIxYTI3NTE3ZjAwOTZlM2RhM2NmN2VlOWEzYzA0NTc5NDVhYTA0MTQ4ZjFkNGFhN2ZhNjI1ZTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_51935fc9973c46e1bf8e168684f24816",
+      "statement": "Inside the one Drift transaction the commit creates account types, accounts and categories only for values that surviving rows still use, shares created rows by normalized key (categories only when the chosen type matches too), sorts rows by `(createdAt ASC, line DESC)` so ids ascend with time and same-minute rows keep newest-first export order, and inserts in 1,000-row chunks where each `insertImported` call runs as a savepoint so the UI yields while any failure still rolls everything back.",
+      "evidence": [
+        {
+          "resource": "repo://lib/domain/use_cases/csv_import_use_case.dart#L109-L115",
+          "version": "repo-lines-v1:sha256:2e3dcac4c3aabfe03c4ea028729f0691239106bfce7cbc687731f35e50f8a08e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFlYzIzN2RmZDViMWFjYmZiMDAwODZiNTllMDlmY2FjOGM4NWExZWQzMjkxZDVhN2FmMDZjY2I3ZTdiMDVmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ0NDliZWNmZWJmNGRiNWFmNjNjOTFkYmY2Yzc2YzI2NGU1MTNlNWRmOTA2NDM4N2I4MjNmMDhlMTQyYTlmNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODEwYmI1NjRlYTFlOTcyY2FhOTE4ZjZlZjk1NTg4Mzk2NzU4MWQxZDYwMzJkNzYzZTI4YjgzNzNhZGRmMzMwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjQ5NGZmYzUxMjI3OWU3ZGVhZTBkM2E4NzhkMDQ4ZjY1MjEwMWE3ODVhMTg3Njk1YjdlMjM0YzU1MDAyNDU0NyJ9"
+        },
+        {
+          "resource": "repo://lib/domain/use_cases/csv_import_use_case.dart#L184-L320",
+          "version": "repo-lines-v1:sha256:e5cc2e64a5a29b0adc137a844da4d661262aa10113f4a21af24afd0e9dd1629b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5NmRkMzJjODBiMmRjNzI4MzdlNjlmNzVmMjdhOGY2NDkwODdlZDQwMWQ4OGU4ZDJhNDQ0MDY0ZGQyOTg4MTI3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI3Mjc2YjY5YzZhY2VlYTU4MDY5OTRkNWU3N2VhM2Y3OTJlMjBmNDViYzUwMmRjMjdiMzk1OTI3NTMyYzQwMjhkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkZGFmMjk0YjMyZDJhYmU0MTIwZGZiZGUzZGU4NTdjMjUxNTcwYTk0ZWE0OTdiMWMwYTllNGRkYjRiNmYwNTA2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiODQxN2I3NGE4YWYwMjYwMGVkOTFmMTVlNDFhMzhjMmJkZjJkN2Q3NTBmNTlkZDg1ZDUxMmFiNmUxYzA5YjNjIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_b500b0660bed4ce8ba361bccd25b96f4",
+      "statement": "`insertImported` is the documented exception to 'on insert both timestamps are set to now': it keeps each row's own `createdAt`, assigns one `updatedAt` from the repository clock for the whole call, forces `amountFormula` to null, pre-checks every distinct currency, and writes a supplied uuid while letting an empty one fall back to the Drift client default.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/transaction_repository.dart#L199-L207",
+          "version": "repo-lines-v1:sha256:25651c474616e76200ea7a5a73512096ca96cfff32b633cfaffc8fe338c4632d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjgxYmQ1NmQyNWUwNjNiYzAwMGJlMDExODBmNTdlNzM3YTM3ZjQ5OWZhZjA2YjQ2MjhmMGEwZDhmMTQzYmRlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGU0YzViNDk0NDVlZDdiMzZiZWUyMjJhNWZiOTdiOTc4ZWQ3ZDExNDM5YzZlZjQwODUzOWRhNTc2ZDhlMTIzMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzZmY2FiMDVkZTc1ZjkyOTJjYTI2NzZmNTc2ZjIzMGQwMGM0MTI5NDkwYTkyY2IxYzA4NzUyY2Y1M2U0Y2M4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTM1MGRhMDJiYTZkNzg1MDJjZmQ4NGFjNDBmMzZlNGYxYjM1YzM0MzY3MWY0MGU5NTZhZjliMTI1NjEzNWM1OSJ9"
+        },
+        {
+          "resource": "repo://lib/data/repositories/transaction_repository.dart#L531-L550",
+          "version": "repo-lines-v1:sha256:67fa88829ddb67da60c6c74bb82668dcedaf70f31bacbd845de57b4dd64fdd54:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwYTFkOWIwNWVhM2ZjODc2ZTA4ODVkZjI3MjFjYjZhOWNiYmI5Nzk4YWZhZGVlNTk5ZDVmZjkzNzdiNGZjNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwMTdhYTllOWNkOGNlN2U5ZmM2NDk5NzkyZjU0OGIzNzAxZjQwODMzYjU0MmQ2YWY5MzE4ZDYyZWM3ODhkZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzZTBmNzBlZGZiMTcyNDMxYjU5MzI1Y2U4NGEzNWI2MjIxZGY3Y2MwMTQ4NDMyZjVjNDcxYTMzOWIxNTY2N2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_379a5686c5964f42b1d4ff3de5527c3d",
+      "statement": "On the controller side any exception during commit becomes `CsvFileErrorKind.commitFailed` ('nothing was imported'), and a successful commit that inserted any currency other than the default triggers exactly one `unawaited(exchangeRateRepository.refreshAll(defaultCurrency))`, never one per row.",
+      "evidence": [
+        {
+          "resource": "repo://lib/domain/models/csv_import.dart#L240-L253",
+          "version": "repo-lines-v1:sha256:96ca75e75830b2011279052d6c7ce33ad610696209c5876e09b430da21d4eb06:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5MDJlYmVlODliYTA4MTVlNTFlMWU0YmY5YWYzMmQyMTYzNjViOWMyYWQxNjJjYTZkNDJlMWQ3ZTZhNmU5YjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyZDIzMzk3YTY3MTIyOWIyY2E5ODU3ZWMxYjc0ZWQzMDUzMDU5NjIyNzgzMTNmZDBlOGIxNDZlYzMyZjMwZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhZTkzMThjM2QxZmZmMDU0MjRlNjQzMzY4YjVhYjY1NDE0OWQ1ODEzYzVlYWE3YTIxZDU5MDI1YzQ0M2I0ZmEifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/csv_import/view_models/csv_import_controller.dart#L168-L204",
+          "version": "repo-lines-v1:sha256:938da17a727d8d088630e07f877fc306a4dd279883dbf98bdc330c903bccf2c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4YzhhOGRiZGYwOWRkM2U5OWFmYWZkNTg1MmFiOWI1YmJjYTYyMTEyYWM2YTdmNWNhZmNhYzQ3ZTBhODZhNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiYzJhOTcyMDcxMWNkYjhhZTg2MjQzMDAzMTZmZDllNjZhMmU4NWQwNmY1NzY4OGMzODQyM2MyMGE2OGI3YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyYTJlZTZkZTAyODU4MDgwYjZhMDA4ODZlZjgxOTNiNWZjMjVkYmY0MmRlNGE2ODNkYWY0YzEzYzJkMmVjYTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f47403f8fcb471fa9a34fa008a59e33",
+      "statement": "`CsvExportUseCase.export` widens the two chosen local days to the half-open range `[startOfDay(firstDay), lastDay + 1 day)`, returns 0 without opening the save dialog when the range is empty and null when the user cancels, reads category and account names with `includeArchived: true` only after the transactions, and encodes the CSV inside `Isolate.run`.",
+      "evidence": [
+        {
+          "resource": "repo://lib/domain/use_cases/csv_export_use_case.dart#L34-L66",
+          "version": "repo-lines-v1:sha256:5a2a4cc55312312ec68cd2aaf7bad4dbdc302073c2da50278b490c4fb848e8b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyM2I1MTUzYmJmZWQ2NWQzNmU4YWRhYzFkNTYxNmJhNTM4ZjQ2N2Y3Yzg1ODBlZjRmMjY2OWQ5MGY0ZWE5OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxOTU3MWExZjEzOTg2ZTEzZTU0ZjdjY2VlOTc3M2NiYTc0MjE1MzliN2I3NzIyNmQyMDc2ZGQ3N2FkNzZkNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkYmNlYTIxZDc4MGJjNzkxNTE3N2NjNGRhZDBhZTBjNGQ0NDI2MDZjMjEyYTJlYTUzYjc3ZjMyODY1MzkxOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkNjgzMWIxODMzNzk1NWI1NTkzZmJhNjgyYmEzZjBjZjFmMDJkNjA2MWY4MWVmOGFhZjk2OGEzNmFmMmVhMWMifQ"
+        },
+        {
+          "resource": "repo://test/unit/use_cases/csv_export_use_case_test.dart#L106-L150",
+          "version": "repo-lines-v1:sha256:7213c7784c118011e471e38d85700d972a34def5f22650bfe539b398396f234b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1MDBkNmJiOTEyMTUwOWE1MjViYmU3N2Q3NzQ5ZDNmNTg3ZTE3YTAxNGNmNTg0YjE0Mjk0YWJkNTNmMThhYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMDg4YjcyYjZlYjcyZWE4MWUzNmUyYjJkMWZiNGZmMGE0MjllYWRiYTI1ZjM0ZTZlMjA0N2U5MDA5NGNiMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3YWJiMjU4Yzg3NTk2YTUwODc2MWY2NzdlNjE5NGZiNmY0YTZmMGQ4OGY0YWI2Y2QwMDMxOGIxZWZjMjczMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1YjRmNGU0ZWQwM2IyNDc4ODRmYWZlNjJiZjFmODZlYjRiMjkxZmQ1YmQ5NTk5MjM3YTMwNmIwZjk5ODAwMjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_657a2862eef34c739382bc9e80d88428",
+      "statement": "`encodeTransactionsCsv` writes UTF-8 with a BOM and CRLF line endings, puts the transaction's `uuid` (not its integer id) in the `id` column, formats `amount` as a plain decimal at the currency's `decimals` via `minorUnitsToDecimalString`, takes `type` from the category, writes `date`/`created_at`/`updated_at` with `formatLocalIso8601`, and never exports `amount_formula`.",
+      "evidence": [
+        {
+          "resource": "repo://lib/core/utils/transactions_csv.dart#L27-L63",
+          "version": "repo-lines-v1:sha256:b5bf4aeba31364e41b6398b497f86fcff643e1559431b0db1e59e64887f808eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5MGRlMjEyODE2YjU4Y2QxY2VkMWNkYTk2OTc3Mzc4ZGZiODQ4ZTU0MjI3NjY1OTE5YzA0MDZlZDgwZDU2ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjMzAxYWIwNTYxODNlY2E2ZGUwMzg5YWUwZDgzNmFhYzIyMDY1M2QxODA3Mjc1OGQxZWM2ZDUzYWU3YzU5ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3ZDVjY2Q5Zjg0YWY4ZjVmMmQwZjFlNjk5NWI0MDY5YmQxMGY1NTQwNTQxN2U2Y2YwNWNkZjg5ZDJmNDBjNjEifQ"
+        },
+        {
+          "resource": "repo://lib/core/utils/transactions_csv.dart#L74-L82",
+          "version": "repo-lines-v1:sha256:58119cf7a95317ac93c74b338d49769cd423cfdb527a59c7a29e7c064f0abd35:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U1OThhM2NhMDUwNDBhYWIxOWE1ZDczMGM4YzMyM2JiN2E4OWY1MDQwOTM0NDA1ZjUyZTBiNjk4ZjkyNzM1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWZkOTZlYjRjMTdmZDkyN2I5MDJmNzg2MDdjODZjOGFkNzIyMmI0NThjYzY1MjMxY2E3ZWZiYzNkNjc0MTkzMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODMzMzk0NzRkNmIwMWFjYzQ5NTUzZTU0YWNkODQ2ZTU4YjFjMzJkOTZlMTFmZWRjZWIwZTQzNzYxN2I2NzhhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjg1Y2FlM2ExZDhiMmRlMDMwNzM2MmRlMDk1YjRmMjgxYTAxZTQzMDY0NTlmMGE5YTJiMWUzMjYwYWRiODExNyJ9"
+        },
+        {
+          "resource": "repo://test/integration/csv_export_flow_test.dart#L115-L128",
+          "version": "repo-lines-v1:sha256:b2acbc0be2ffc986136cfb6c827caca292a9f8147c45173403b33111776e1872:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExYjIwNTQ0OTYyN2E3MzlkMDY2MWUwMDQ2OWE3ZWJhZjkxOTkyNTU5N2EwOWUzZmI4MjUwMzAwY2QzYjExODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5MzI3ZWQ3ZTFiYTRmNjQ1NTRjMGJhYjJhZTExMzZlOTFmMjliMDM0MTc1OTY5OGE4NmUwZjBkNWM3ZTcyYWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5NDc0ODI3MmFmN2EzZTdhOGM2ZDA3YWE4ZTBhYTIwMTU2NmY3Njg0MTFmYmFjOGQ2NmU3ZjQxNWNhN2NjNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0YjI5M2ZlYTllYjYwYmU1YzBjNzkxNDY5MDQ5YzcwZDVlOTg4M2JmZjUzODk4MTU1NTIzZjFiODg5ZGJlNWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d631294809a42c9bb8cb842e56e8ac1",
+      "statement": "Formula escaping is symmetric across the two halves: the export prefixes category, account and memo text starting with `=`, `+`, `-`, `@`, a tab or a carriage return with `'`, and the parser strips exactly that prefix from Ledgerly text fields, so a formula-like memo round-trips verbatim.",
+      "evidence": [
+        {
+          "resource": "repo://lib/core/utils/csv_import_parser.dart#L141-L149",
+          "version": "repo-lines-v1:sha256:517b4a3e14a5072e83086288a9f910b67f70d367c80ef09ddbd5894a5d45da22:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFhNDFiMDdkMDMyMWUyMTUzOGFjNDI5YmVlOTZlYmIxMzg4N2Y5NjIxN2U3NDU4NmM1NWExMzUwNzUxYjg2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTE2MzRkMzgwMWU2MTAzMzcwYmJhNzUzMDQzYzNjZTkxOTczODg0NzEyNmY3ODFiMTljNzNhN2UzMzJiYjU1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzM1NGY3OGNiN2M1ZjRlYzZiZDI2MzZjZjczMzE4ZTMxYTc5MDc2OGE1ZWYzNzA3MzU3ZGUxZGM1Y2Y2OWYxYiJ9"
+        },
+        {
+          "resource": "repo://lib/core/utils/csv_import_parser.dart#L47-L48",
+          "version": "repo-lines-v1:sha256:c6fcc1e8738be197da83f0afc3d33ecbe324f50d6a67d898b466b5d03524663d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2U5NzJlZWVkYTU5NGZiMTgyN2YxZDliNWI4YTM2MmFkOTg4OGZiMjY2YWY3YTcwMWY1NDg0OTE0NDA1MzQ3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTRlYWM1ZGI3MDhhOWU2YTExODA0ZjZiMzBjYTA3YTdkNWI1NDM1OGI2OWJmYjgzYzQ4ZmQ2Yjc1Yzg2Mjk0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDM5N2MyZTZjODNkOGNjZDIxN2NlMjA3MmRjZTA0MTUzN2FjMjNmMDRlNzcyZTVlNzQ4YzA4ZGI5YzYxODIyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTU2NmNhMjIwNmNkMGQzZGNhZTNkMDhhNWNjYTY2MGMxYTk3Y2E1MzcyOTgyYjA2M2M2ODk0ZmQxNzQ2NDNhZCJ9"
+        },
+        {
+          "resource": "repo://lib/core/utils/transactions_csv.dart#L65-L71",
+          "version": "repo-lines-v1:sha256:e484d53f3c9eaa0e65d5c98870b4e034ea70fdc3da7af386120ea6a5d42f3dbd:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGI4OWU1YmY1Mjk5YTI1ZDc4OWVlMGMzYmVhN2YxYzJmMmRjZTJkMGFiZTcyMTE2M2I2NjNmOWRiODQxNTc3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGUwZWQ2Mjc2NTIwZWU4MWVlOWM0MWRhNjBkOGYyMGEyZDQ2YjU1ZmMzZTIxMGQzZDJkMmMzY2I5NmQwNzY0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDFkZjBmZDZhNTMyMGFjY2ZkOWQ4NzMxODM0ODAwZjQ2YjBhMGFjYzQ4NmMxZWIyNzY1YWE3ZmM3MDZlODNiOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e67244991b074d3f971608094424fe71",
+      "statement": "`CsvFileService` wraps only the system picker and the system save dialog and knows nothing about the CSV format; after reading a picked file it deletes the platform picker's cache/tmp copy when that path lies inside the temporary roots (comparing resolved links), ignoring failures, and it never logs file names.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/services/csv_file_service.dart#L14-L32",
+          "version": "repo-lines-v1:sha256:26321aff67469b83c43f162217b8b3fa2b8437a12f2e47f14ca0d7a42c1af010:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjYmRhYmU3NWVkODI3N2UwOTdiZTJiNmZmYmI5MmFjMjE1ZmY2YjgzNGM5ZjViN2U4ZmFlYWYwZWY1ZGFkODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlYWY5Mzk4OTEzZTJiOTkwMWQ5NzJlNGQxYWJiOGU3MTcxMTk1ZTkzODJmYTBhM2JkZGNkYjk5YTk4Y2Y5ZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5MDVhZmQ0ODBhMGRlNWVlMjlkNzI0YjA1ZmQ3ODg3NjNjMDdhMzc2MWVjZWVmOWQ2M2M0OTJlOWUyNzQ4MWIifQ"
+        },
+        {
+          "resource": "repo://lib/data/services/csv_file_service.dart#L81-L114",
+          "version": "repo-lines-v1:sha256:442f7ad9978a6f42a9dcebcbbea76ed8cbeb11586b2f9b361cc2abbcf04a4e28:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYjhlMDdmNzY0ZGZiYjZlY2FiNzBkM2E1OGZiMjFlMjQ0NGZhMzJlMWZhNzZmNGQ2NTFkYzI3YjQ4YTAxNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjZGI3MzgzNzE2NzQ4YjU5NjdkM2QyNGU1ODE4NDQxNmI2ZTEyMWFkNmRiMTk5Y2Q0OTU0MDMyMDYzNDYyMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4cb532c39fdb4d91b108a53990af2be2",
+      "statement": "`test/integration/csv_round_trip_flow_test.dart` is the regression guard for the lossless round trip: a real export imports into a fresh install with every field intact including uuid, a second import into either database reports every row a duplicate with nothing imported, and a row whose amount and memo were edited after the export is still recognised by its stored uuid.",
+      "evidence": [
+        {
+          "resource": "repo://test/integration/csv_round_trip_flow_test.dart#L1-L12",
+          "version": "repo-lines-v1:sha256:7005bbf85e8899fe0d148462a325758c36504c4b9e6850f0778a95392ce73ea8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmYTYzZTU5YjI4YjY5YWYwZDM0YWIyZTk4ZWQ0ZWEwMzllZWU2NWZlYmMwZmRjM2UyMWM3MWFlZWNmYWJkYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmYzM1ZGU1NGIwYTU4YTMyMTFmZGIxY2FjMmFiZTg2NmRkMzJiMzI3OWZlMmU1ZWYxYzMyODI4NDhkODViZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjMjJiZDgyNDNmYzY0ZmE2MTZmMWRlZGE5NDU0YWNjNjJhNDE0YzNlYjQxYTU1YTAzYzliMjczZWMzYjY1N2UifQ"
+        },
+        {
+          "resource": "repo://test/integration/csv_round_trip_flow_test.dart#L118-L185",
+          "version": "repo-lines-v1:sha256:48959097a3e06aed3373cf216c7a7db2904a161df0ac73fc5bf7a640748a283f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMDQ1MDMyZTIyMWRjZDdkYWM0MDU1MTI2MzRkY2VjNGQ3NjM2MzI2ZDFkNjlhNTkxM2U2ZDUwZmJlM2E2ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiNDdjMThmOGY1ZWU1ZjY0MTBlNWNkOGUzMTY0NjY0MDE5OTU1MjFkODQzZWViZTQ1MTRhNzYyNDZlNzQzMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3MmVhZGZhMjU3NGE5MTMzZGM3NzI2NWRmNzI4NmFmN2I4YmJhNGNiZGM5N2Y0Y2E2N2RmM2RiNmJkZDQyMjgifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.0",
+    "at": "2026-12-17T07:34:21.773Z"
+  }
+}

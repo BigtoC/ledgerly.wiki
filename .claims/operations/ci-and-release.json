@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7f7a13df051706c35265ec755469d2d362a7b2a3a4bdf0464f32e9e46cb40622",
+  "claims": [
+    {
+      "id": "claim_6a4f3ddd1d444885b008aed6f3848cd4",
+      "statement": "check.yml runs on pull requests and pushes to main, but ignores changes confined to docs/**, **/*.md, site/**, and the github-pages.yml and site-check.yml workflows, so documentation-only and site-only changes skip the Flutter CI gates.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/check.yml#L3-L19",
+          "version": "repo-lines-v1:sha256:f7e8f07c68548a22a8d9e685efd2697482d6b57ae271cdc81b9330ba259d4648:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkYTg0NjkzMjY1NGQ4NjBkMDQyMWQ4MjJiZDRkNmU2MmZlNTE1YzVmMjg2ZDk4MjM3MTliMTA2N2U0ZjI1ZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmZjJkZTAyMGRkOTdhOGNhMWEzZGIwMDVlZDIyM2U2NzNjNWNkZDNiMGJiMDg2ZjhjNWFmMWQ1MDI3ZjQ4N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5NzgzOTdlZmJiNTMzY2VlNzhjMGIxYjA1ZTkyNGVkYzQwMzZhYzYwMGQwZTkxYTBhMzNhM2E0NmMwYjA0MzMifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/site-check.yml",
+          "version": "repo-file-v1:sha256:980007a0113bbfaf6fce6f6a3603e041415784c1ea3460742e31b1d815f0ae83"
+        }
+      ]
+    },
+    {
+      "id": "claim_c257e4c032e94c3fb1da088716c04447",
+      "statement": "check.yml runs three parallel jobs (Analyse, Test, Android APK builds) that each pin Flutter 3.50.3 stable, run `flutter pub get --enforce-lockfile`, and are cancelled in-flight for the same ref by the `ci-${{ github.ref }}` concurrency group; only the Analyse job runs build_runner, because generated files are committed.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/check.yml#L110-L130",
+          "version": "repo-lines-v1:sha256:a77f797bdf785a4ca7292eb326700f2a21a0656a643a3a34bee931bda32bafcf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwMzNiYjM0YzViYzdkODE1ZDlkYzMxYWIzZGFhZDQ2MzMzMjExMDJjZWIzMDJmNzI2Zjg2Y2E0ZTc2N2ExYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhZmU5YTY0OTgxNmUzZDNjNjA0ZGYxY2ZkNmZiY2EzMzJkODJkMmRiN2U1YjI5NjI2MDJjNzBlNzk4NDI1NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiMmMyOTk2ZTcxMmUyMDg1YjExMWUwNDM5ZDhkNTEyY2ZmYjBlNGUxYmFiM2ExYTYzZWQ4OTgxYzQ4NGM4NzEifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/check.yml#L21-L46",
+          "version": "repo-lines-v1:sha256:71860c901a93d288e88e3b27621763a9408badb47bb047f670f7fa4302ce75d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0YWZlMjRkYWYzNGQxYjVjZjgzZmNhYTNmNTZhYTRjMTA3YzA1ODAzOWM4NTdiY2I2ZDUxNmQ2MjE5NDdmMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhZGU0OTg3NzRhNThmZWU4NDc5ZWFlNTcxNTg0NDlmYjQ0ODZiOWVhMjVmODU5MzEzYmFkOTdjZGRkYThkOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlNWRlOGIwODhkZDFjMzg1M2UzMmRhMGYzNTA2MDNkMGRkYzYyYTJjM2IxYWE2OTEzY2M5NzdkMGIwODU5ZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxZjY2NTQ1ZGZkZTc0M2JkN2I4MWJjNGMwMDE4ZDcwYjA2YjM3NDRiZDdkODA5OWQ2Y2YxN2FkN2I0OTBlYjUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/check.yml#L80-L97",
+          "version": "repo-lines-v1:sha256:94e21e0c184599e795b78e48ea55a5190cd615f4eaac592ea85101f39227f4cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0Y2UyZDE3Mjc5ZmVlOTY3ZWI5NmMxMzU0ODZkMWU4NzBhNDU4YWZlYmJiZTk4NDY1NDdhYThhZjE1MzhlNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5MDQ4M2VhMTNmMzhlYmIwZjQ1ZWJkMDlmYThiMjBjNGFiNzg3OGRlM2Q3ZGI1ZjM3M2NmYWUzMTkwNWNmOTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a9d9b026843544ce815e1dce19a2f4c3",
+      "statement": "The Analyse job detects stale committed generated code by running `dart run build_runner build --delete-conflicting-outputs` and failing when `git status --porcelain` reports any change.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/check.yml#L48-L55",
+          "version": "repo-lines-v1:sha256:63a14e108ca937e91f7098eff45cfc4d2ef002f3399b8a25842a8b4e38c1ebba:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTI3YjU1MmM2OGU0NjRlMDU0ZTg3YTM5NzM3NjliMzIzNWUzZjNjMWFlZmQ4ZGUyNmM1N2JmOGQ1M2YyNzI3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmY1NTk3OWNlNzMwMjAzM2U2YjJmZDdkODhmNTM3YTNiOGUwOTFlYTMwNWM4MTFmZmExMjc0YmY1NzY0ZWE1ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjZkYmQzMTMyMzU1ODFlMDA1Y2I5YTllODZjOTRkNjMxNzQ5MTg1NjJiMmE4YTg5ODA1ODA4OTNjODgyZTYyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTY1NDI5MDAwYjM2ZTJkNDc2OWZiY2IwNzFlNzMzOWYyNmMxYjZlNWVjMzNhMTJkNzk0ZDY1OGNiYWYyNWJhZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_53e81600c3bb4f2e992575aeee5ddb45",
+      "statement": "The Analyse job gates formatting with `dart format --output=none --set-exit-if-changed .` and static analysis with `dart analyze --fatal-infos`, and additionally fails if the analyzer output contains 'error occurred while executing an analyzer plugin', because `dart analyze` waits for the riverpod_lint analysis-server plugin while `flutter analyze` does not.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/check.yml#L57-L73",
+          "version": "repo-lines-v1:sha256:6961b5059ce73b97fafec07c307d0d99ac0e61ca4d456bf3fea548ee83b114b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzNTg4MTRkODVmMmM4ZTU4MzEzYjI4ODMzYjczYTU2ZmRlMGFhNDVmZjk1M2U1ZjU2OGY0MTIzODk3ZGVlMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3ZGQ2MDMwOTYxYzY2ZWRhNmQ0NjE5MzJiOGFmNjEyNTZhZTI4M2ViNDNlZjZiOTkyZDQ1YWY4NDc5MmEwZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkYzY0NzI5ZjA5ZDI0ZTU1YmNhMmZkOTNkMDllOTZiZTQzNDkzZTBlMzNiM2E3OWQ3ZmJkMTZlZTI5NzI3YzYifQ"
+        },
+        {
+          "resource": "repo://analysis_options.yaml",
+          "version": "repo-file-v1:sha256:7cc376749b1e1baf0cd3e5c4fba0abebe33d18e6dfe89fe1dba1245ea77decbf"
+        }
+      ]
+    },
+    {
+      "id": "claim_be7edddd73f94338961aeb0bd053b98e",
+      "statement": "tool/check_riverpod_lint.sh writes a temporary lib/riverpod_lint_probe.dart containing a Riverpod Notifier with a public property, runs `dart analyze` on it, and fails unless the `avoid_public_notifier_properties` diagnostic appears, so a silently unresolvable riverpod_lint version cannot pass CI unnoticed.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/check.yml#L75-L78",
+          "version": "repo-lines-v1:sha256:16d3f328ae9ff41dd663ad71eb92f2cd6103bb9962e83f78f37a9d85f0cf3553:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTBiY2NkMDdjOGVmNjU2NzYyMmRkMTEyNzQ3YTcyZTE5OWU5YjM5ZTJhZTQ3YTUwMjU2NWNmYmNmY2M4MDllOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjMyZWE1NGQ0NTM2N2U0NDZlODk0Mzg3MzlhOWIxYzUzOGVjNjdmOGI5MzhmZGM3YTcyN2VkNzY3ZjhhMWIxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjdkZDYwMzA5NjFjNjZlZGE2ZDQ2MTkzMmI4YWY2MTI1NmFlMjgzZWI0M2VmNmI5OTJkNDVhZjg0NzkyYTBlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjg0OGYxM2E0MTJhNDQ0MGFiOWMxZTVmMDYzMzJhZGM0YmZhMWU5ZDMyZDVkNThhODRhOTY5NTM4MzMyYjhlZiJ9"
+        },
+        {
+          "resource": "repo://tool/check_riverpod_lint.sh",
+          "version": "repo-file-v1:sha256:cc9373b5d1ff5ec768b3cd7f328fd761879fc9d6e701797934581ca3fad833fd"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e2bf466b6e649e984cbc6166ba14dd5",
+      "statement": "The Test job runs `flutter test test/unit/architecture/` as its own step before the full suite, and the full suite with `-j \"$(nproc)\"` because package:test otherwise starts half as many test processes as the runner has CPUs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/check.yml#L98-L108",
+          "version": "repo-lines-v1:sha256:87454b8f1cc6aac24a8c98d75b1c8265e86db6aa1db8b00497af82ba568736b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjYTRmOWJhYjc2ZjFjMzJmOGViMDhiMjJjNzRjNmE5ZTVkMGFlYWQyMWQ5MzkyMmFhN2RkOWI5ZGUyNjdkNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0N2ZiMjdhNmZiYWVkYjRmNzZlNTI0ZWZmMjExNjQ1Y2Q0NTFiNDBmYTFiZDVkM2VmYzRlMDJjYmQ4MDg4OGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2ZGJkMzEzMjM1NTgxZTAwNWNiOWE5ZTg2Yzk0ZDYzMTc0OTE4NTYyYjJhOGE4OTgwNTgwODkzYzg4MmU2MmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiNDMyNjRmMjU1OGQ4NTQzY2MxYmY3NGViOWRhNzI1ZjI1NGMxN2JmZWZlN2EwM2U4MWY4N2Q1ZDM4MzQwNWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0fe169fefef64227ac854b007dd3f4b3",
+      "statement": "The Android job builds an arm64-only APK as a compile check with `--dart-define=FOREX_API_URL=${{ vars.FOREX_API_URL }}`: a signed release build only when all four of KEYSTORE_BASE64, KEY_ALIAS, KEY_PASSWORD and STORE_PASSWORD are present, otherwise a debug build, and it never uploads artifacts because release APKs ship only from android-release.yml.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/check.yml#L132-L175",
+          "version": "repo-lines-v1:sha256:0d2cebd29160aa65346681fa5102c442f907e1b1f869e136805b43c1851b256e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhZTE5ODQxN2NjOWY5ZTMzOGViZTdjMDY5NTI5NGFhYjFmOWI3MWRkNDY0NTVkOTAxMTg1ZTEwNTM3ODk4YzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwOTQ1ZGExMWJmNTVkYzdmOGU4NDQ1Mzg2Mjk1MDlmM2RlNzlhYzE3OGNkN2E4YTI0NGMzMDYyYzdjNTcxZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/unit/app/android_release_signing_test.dart",
+          "version": "repo-file-v1:sha256:05d1592ff2002e09a72ba6db681d5ace03e3520dedacb5cb1a8797f87eb50b4b"
+        }
+      ]
+    },
+    {
+      "id": "claim_fcc2332f413d494786a925e42bbdab1a",
+      "statement": "android-release.yml triggers on a push of any tag and fails unless the tag's version (leading `v` stripped) equals the `version:` value in pubspec.yaml with any `+build` suffix dropped, forcing the version bump to land before the tag.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/android-release.yml#L3-L31",
+          "version": "repo-lines-v1:sha256:97d459669ffe6aae0fcf7bbfb0bcd41582380e98c2c708d68af889db3c381f5a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMjU0YjA4NjE2ZTNmMjA4ZDBmYjgzNWM2YTUxMzE3NDg2N2FlMTc3MTQwZmU0Y2RiYTNkNjRkNzk1MjdjMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3YjkwMDM1YzQyMzIxZDc0ZjY5NTQyZWUwN2Q4MDU2YjEyZjIxYThiNTdiNmUyM2UyNGZjYzkwMTNiYTNkZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiNDA1ODU2NTIyYTVjY2IyNGJkZTRjYWJmNzNkNGJkZTMzYTY4NTRkZTJhNjI0MGYzNzQzMWVmNTEyMzUxOTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0eaf03ecb4f425e822a5f4c5a5fe377",
+      "statement": "The release job decodes the keystore to android/keystore.jks, builds signed split APKs with `flutter build apk --release --split-per-abi`, and renames each app-*-release.apk output to `ledgerly-${GITHUB_REF_NAME}-${abi}.apk`; any ref not matching vX.Y.Z or an empty split-APK list fails the run.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/android-release.yml",
+          "version": "repo-file-v1:sha256:3e0a8cb8637eaec39e7735c52af05970634a8eefe0664cf6eaa09c20af80c247"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c859751f55b46c5b92762e786c247ad",
+      "statement": "android-release.yml writes SHA-256 digests of the renamed APKs into `ledgerly-<tag>-checksums.txt` and uploads both the APKs and the checksums file to the GitHub Release with softprops/action-gh-release.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/android-release.yml",
+          "version": "repo-file-v1:sha256:3e0a8cb8637eaec39e7735c52af05970634a8eefe0664cf6eaa09c20af80c247"
+        }
+      ]
+    },
+    {
+      "id": "claim_d3518fe20a24421688d06d48c5d58f24",
+      "statement": "The `ledgerly-<tag>-<abi>.apk` naming produced by android-release.yml is a contract with two readers: AppUpdateRepository looks up exactly `ledgerly-${tagName}-$abi.apk` for arm64-v8a/armeabi-v7a/x86_64, and the site's apk-release.ts classifies assets by a `-<abi>.apk` suffix while ApkDownloadCard.astro links the asset ending in `-checksums.txt`.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/app_update_repository.dart",
+          "version": "repo-file-v1:sha256:58dd32a76a0674327de4ae0280b695dd1502a8208a474441df286b84591483e5"
+        },
+        {
+          "resource": "repo://site/src/components/ApkDownloadCard.astro",
+          "version": "repo-file-v1:sha256:096a5bfd58bc42ec6de165793b9d9f54df9873b780e91a95cbe052b20dbc4bba"
+        },
+        {
+          "resource": "repo://site/src/lib/apk-release.ts",
+          "version": "repo-file-v1:sha256:6010b203cbf18b69b2a6b6078ce8297348801a2c15d24086a1aa34ea459b37aa"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7ca6d0e077440f5bc167def6ebcb171",
+      "statement": "ios-nightly.yml is not scheduled: it runs on workflow_dispatch and on pull requests to main that change pubspec.yaml, pubspec.lock, ios/** or the workflow file, because a package upgrade can change which native code ends up in Runner.app.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ios-nightly.yml",
+          "version": "repo-file-v1:sha256:c9126beb56e0450423b5e8e3ccc06c010db4bf39710aa73d6286a21707c516a9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3f4de7cda5f54dad98e0effd5124261b",
+      "statement": "ios-nightly.yml runs `flutter build ios --no-codesign --debug` and fails if the build creates ios/Podfile (all iOS plugins use Swift Package Manager) or does not contain build/ios/iphoneos/Runner.app/Frameworks/sqlite3.framework/sqlite3 (the SQLite code asset the app needs to open its database).",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ios-nightly.yml",
+          "version": "repo-file-v1:sha256:c9126beb56e0450423b5e8e3ccc06c010db4bf39710aa73d6286a21707c516a9"
+        },
+        {
+          "resource": "repo://docs/architecture/dependencies.md",
+          "version": "repo-file-v1:sha256:dcb0161c81fd33580dd70bbfa0faa6af0edacd3e81ac7c15d28e8f61e2d557e8"
+        }
+      ]
+    },
+    {
+      "id": "claim_f662696dc0484a9f9794376358547897",
+      "statement": "site-check.yml uses a whitelist path filter (site/**, README.md, .gitignore, and the site-check, github-pages and android-release workflow files) and validates with Node 22 plus Yarn 4.13.0 via Corepack: `yarn --cwd site install --immutable`, `yarn --cwd site npm audit --severity high`, `yarn --cwd site test`, `yarn --cwd site check` and `yarn --cwd site build`.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/site-check.yml",
+          "version": "repo-file-v1:sha256:980007a0113bbfaf6fce6f6a3603e041415784c1ea3460742e31b1d815f0ae83"
+        },
+        {
+          "resource": "repo://site/package.json",
+          "version": "repo-file-v1:sha256:0b2afaa3ae338e7da34366172dbf9b7ffbb0782ef8e6f8aff2cb16b50a866b38"
+        }
+      ]
+    },
+    {
+      "id": "claim_70067bd8e8dd477a961dede268b07715",
+      "statement": "The Astro site is configured with `site: 'https://ledgerlylab.com'` and no `base` because GitHub Pages serves it from the custom-domain root; site-config.test.ts pins both, and `yarn --cwd site test` runs those Vitest suites.",
+      "evidence": [
+        {
+          "resource": "repo://site/astro.config.mjs",
+          "version": "repo-file-v1:sha256:32cec085c11a7dd04cae71ed9681969988e3d982006eebdb204024d0ce2f9f72"
+        },
+        {
+          "resource": "repo://site/src/lib/site-config.test.ts",
+          "version": "repo-file-v1:sha256:a1a5b5774afde1197b130269ad995ccf5225cf7a9ec728992d3d8a1ca1317ca3"
+        }
+      ]
+    },
+    {
+      "id": "claim_f36e7d16835d44b3b2b92fb31c8011be",
+      "statement": "github-pages.yml builds with `withastro/action@v6` against ./site and deploys with actions/deploy-pages@v5 through the github-pages environment, serialised by a `github-pages` concurrency group, and it runs on push to main, on workflow_dispatch, and on completion of the Android release workflow only when that run concluded successfully.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/github-pages.yml",
+          "version": "repo-file-v1:sha256:1f0bda60d962f3ccf681183fc4338d28f59b7d307cb484cec03d4c8f719dcb60"
+        }
+      ]
+    },
+    {
+      "id": "claim_bfdc5b9d36094abe9ff0da6e524719df",
+      "statement": "The release-to-site link exists because ApkDownloadCard.astro fetches the latest GitHub release at Astro build time to link current APKs and checksums, falling back to the Releases page when the fetch fails, so a new release must retrigger the Pages build.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/github-pages.yml",
+          "version": "repo-file-v1:sha256:1f0bda60d962f3ccf681183fc4338d28f59b7d307cb484cec03d4c8f719dcb60"
+        },
+        {
+          "resource": "repo://site/src/components/ApkDownloadCard.astro",
+          "version": "repo-file-v1:sha256:096a5bfd58bc42ec6de165793b9d9f54df9873b780e91a95cbe052b20dbc4bba"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.0",
+    "at": "2026-12-17T07:34:21.773Z"
+  }
+}

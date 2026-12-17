@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:63b14cc0d8698c68d6ffad09ed5fecf8ce278342150e8e5c43d9b73dc1c9dbf7",
+  "claims": [
+    {
+      "id": "claim_f5802cd4ed3c4a6594e4930d6bf9e001",
+      "statement": "Localization sources are the four ARB files in l10n/ with app_en.arb as the template, and l10n.yaml drives codegen into lib/l10n/app_localizations.dart with output class AppLocalizations, non-nullable getters, and an untranslated-messages report file.",
+      "evidence": [
+        {
+          "resource": "repo://l10n.yaml#L1-L21",
+          "version": "repo-lines-v1:sha256:890fdbbce3079450cc94c1432e3708209bd0ef8d622c18843beb35c0f35c37f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllMTQwNTBjNWEwNjA4YTUzY2EwNTFmZTM4YjA5MjlkZDhhN2Q0NTZjZDhlYWU3MjhkYTBhMGMyNzNiZTdmOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkMGVhY2VmMGZkMGFkYTNlZTQ2YjgzNTA3YTRlYWMyNDNhY2JiYmZlN2NlNzA2YWY5MTk5MTYwMTRkN2MyMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://l10n/app_en.arb#L1-L10",
+          "version": "repo-lines-v1:sha256:098a5eff1ff1541fa900cf307b9c01f2f0baec597875926df3b25287e3b9f0aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkZmEyNjMwZmE5NTc3NTI2NDQ3MzBlNmY1NTVmNTJiZGQ3NDZkN2U0YWJkZjc0MDg3M2JmYjYwODVlMTczOWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhZjhjZWMzMmU0MjIwMTg3MWNlZjM5OWEyOTkxMTA0NDNjZmMyMmJkOWVjZTE5YThjMjNiZjEzM2UwNzY1NTAifQ"
+        },
+        {
+          "resource": "repo://pubspec.yaml#L103-L106",
+          "version": "repo-lines-v1:sha256:df5ca49970b768ec48df541933927000e7ca50b2c86931095d6d5eced58b1704:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWJkNjg1YzQyZGI1M2JjYmYyYjdkYWM5NjFjYmRjOGExNDYzYmY0MGZjNjU4ZWQ2NTU3NTlkZjE4NWRmNWI0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwYTdhMTFiZmU3ZmIwN2FlZDNlZTkwN2QyMjg5NmNjZjQ0MThjMzYzZjkwM2IzYzIyM2JjMzVhYTRjNDQ1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2U1NDQzYzUyMmMwNzQ5Y2I4ZGYwMjVmMzRlNWQ0ZGRiYTY1MzkxYWE3ZWIxYjU4ZWVjYTcxZGMyNzlmMTQ2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2NjYzI2ZDA3MWQ3MjgxYjVmYTVjNmE1ZmFjMTE5ZGJmODA1MzA3YTYxN2IxYzM0YWMwY2ZjZTZhMzEzN2FhZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a7b96a15ac7d40cdafeef89630b5ea1b",
+      "statement": "l10n/app_zh.arb is an intentional bare-zh fallback shim containing only appTitle; flutter_localizations codegen fails with 'Arb file for a fallback, zh, does not exist' when only region-qualified Chinese ARBs exist, so the file must never be deleted.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture/dependencies.md",
+          "version": "repo-file-v1:sha256:dcb0161c81fd33580dd70bbfa0faa6af0edacd3e81ac7c15d28e8f61e2d557e8"
+        },
+        {
+          "resource": "repo://l10n.yaml#L13-L20",
+          "version": "repo-lines-v1:sha256:a18bcdd002e5534954e6df2824487ee3ff558d67222c3c315015a6299f488c09:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDYzZDA4NGM1ZTMwNTdiOWI0MmYzNDM4OTY0ZmMxNjg2NDk5YzFjMzFjZDQzNzBhMzc5OGY3ZGRkZWQ2OTE1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDQyODY0MjEzMjg3ZWRkYmE0MzI3YmQyMjY3YTA3YmZkNzkzMTJiODJjMzZkNmQyNWQ5ZGQ5ZmE5Y2U1ZTE2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2QwZWFjZWYwZmQwYWRhM2VlNDZiODM1MDdhNGVhYzI0M2FjYmJiZmU3Y2U3MDZhZjkxOTkxNjAxNGQ3YzIwZSJ9"
+        },
+        {
+          "resource": "repo://l10n/app_zh.arb#L1-L4",
+          "version": "repo-lines-v1:sha256:866a425f66e03feadfedf691e373b0fac75ad01ebbb8895073e73b3b300dccd3:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ba5a3db731c40598357c41784e66cb8",
+      "statement": "gen-l10n's untranslated-messages report is redirected to untranslated-messages.txt and gitignored (both the repo-root and l10n/ paths), so repeated 'untranslated message' warnings about the zh shim stay out of stdout while remaining inspectable.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore#L125-L128",
+          "version": "repo-lines-v1:sha256:a435e5f09bde03d6fb5cbe7fc0b93e4aa8c0459b4c9c945ec8cadca69de5cb40:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGI0NzE5MWY2NjMwNDQ4YjdmYTkwYjA4ZTVjYzk0ODg4ODQwNjFhZGI0NzQ1OGFkZjA2MDE4ZWU4Y2ZlNTE3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDFjMzc4OGQxMWFhZDRjZWM0ZWVjZWNlMDVhOGFiMTUxZGM1NmJjMDJjMmUwOWUyY2UwMGQ3N2M4NjlmYWZmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjQ3NmQ4ZmNiNzJhMWJmNzQ5NjE0NDkwZDExYmVlYjQ2NGMxZGE3ZTNhMThkNWU1MDg3ZTJiMTQxMzcxNDhmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTc0YzUyYTYyNWY1ODA5N2RlZmM5MmIyZTU2MDFlYWEyNjYwYTc5ODg3NWFlNTFkZDgyMjY3YmFjZGYwNmRjNyJ9"
+        },
+        {
+          "resource": "repo://l10n.yaml#L13-L20",
+          "version": "repo-lines-v1:sha256:a18bcdd002e5534954e6df2824487ee3ff558d67222c3c315015a6299f488c09:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDYzZDA4NGM1ZTMwNTdiOWI0MmYzNDM4OTY0ZmMxNjg2NDk5YzFjMzFjZDQzNzBhMzc5OGY3ZGRkZWQ2OTE1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDQyODY0MjEzMjg3ZWRkYmE0MzI3YmQyMjY3YTA3YmZkNzkzMTJiODJjMzZkNmQyNWQ5ZGQ5ZmE5Y2U1ZTE2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2QwZWFjZWYwZmQwYWRhM2VlNDZiODM1MDdhNGVhYzI0M2FjYmJiZmU3Y2U3MDZhZjkxOTkxNjAxNGQ3YzIwZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_986dc2c42b4a44309fa45c5f98dc8f8a",
+      "statement": "Generated code exposes supportedLocales as en, zh, zh_CN and zh_TW, and localizationsDelegates as AppLocalizations.delegate plus material_ui's GlobalMaterialLocalizations.delegates; the material_ui delegates are only emitted while material_ui is a direct dependency, so removing it would strip MaterialLocalizations from zh_TW and zh_CN runs.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture/dependencies.md",
+          "version": "repo-file-v1:sha256:dcb0161c81fd33580dd70bbfa0faa6af0edacd3e81ac7c15d28e8f61e2d557e8"
+        },
+        {
+          "resource": "repo://lib/l10n/app_localizations.dart#L85-L99",
+          "version": "repo-lines-v1:sha256:6ce9561a0e6bb91d30fbd655925beb2d3abc1acbbd6e3aff9ee21f326ee92a39:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiNTU3M2NkNTIxODRhMGNkNjEzYTdmMTM3YzBjZGQ4NmM1MDM4ZTRiNGVmODAwNDc3MWEwZTFiZmZiOTVkMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3OTc2ZTkwMTgwOGYwZmQ3NWE4NmRiNThiYjA1NjA2NzUxNGQ2OTJkNzZmYWY5NzAzOTU2MTg1NWFiNDE0ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxNDExZjE2NjViMTI4NTQwYTZkNDhiM2RjYjI1MTgxNWU2ZWRjNDMxODYwNDY2YmMzYjVkMGMyY2NkYTllYzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d2d65360ea914696baf2ecc9585ce128",
+      "statement": "The generated AppLocalizationsZh class for bare zh fills every key the shim lacks from the English template, and AppLocalizationsZhCn / AppLocalizationsZhTw subclass it, so loading bare zh renders English even without the runtime resolver.",
+      "evidence": [
+        {
+          "resource": "repo://lib/l10n/app_localizations_zh.dart#L1603-L1605",
+          "version": "repo-lines-v1:sha256:2ea04f803c89fbdf98fad610eb10754954f32a1257e513e8be587650ce9feac2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Q0YjU0NjY4ZDk1Yjg5Y2MyOTBhMTg5ZDJiOWFiMWQ4YzU2ODZiNzAyNjgwMjBkZDUxZGI5YTU3MTE2MzY1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmM5YTAyNDFiM2Y1ZDJjMDE0MzY1ODFmYzA1MzAwMmM4YjE1YzVlM2E1MjdmNmE1OGMyN2U1OWNmOGNjMjY3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODgyZTU1YmIyYmU2MTIxY2IyODRhZjgyY2Q4YmExMzIyNjA5NTQ1MTlhNzYwNWUyNTBmMjgwYzFjNzRmOTk0MyJ9"
+        },
+        {
+          "resource": "repo://lib/l10n/app_localizations_zh.dart#L3134-L3136",
+          "version": "repo-lines-v1:sha256:7c54b980c3d4d6da9d893569fca5849a73641f5d4532d5c36efa696d984816b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRkYmRlM2QzNjc2MmI3Yzg3NGE1OGE4N2M4ZGU4MmIwNDFmMDIzZjI2YTAyNTZlZGJiNzNmNzM4ZmU0OTdmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDAxMmQ3MjQ1ZDg2MTNmN2MzYmY2NjE5ZWUwODk4OWYwM2JkYWJmMGJmOWU3NjBkMzU0ZWJkNDIxYmY1Yjk1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODgyZTU1YmIyYmU2MTIxY2IyODRhZjgyY2Q4YmExMzIyNjA5NTQ1MTlhNzYwNWUyNTBmMjgwYzFjNzRmOTk0MyJ9"
+        },
+        {
+          "resource": "repo://lib/l10n/app_localizations_zh.dart#L9-L30",
+          "version": "repo-lines-v1:sha256:98128b56b4e351d9b6f73948dc335b71f8356691b8237557121f67ff6556feea:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMzQyYjgzYWVhMDM3ODE2ZTE4MGVmNTk1M2YyMDZmZDg3YjIwYmUxN2ZhY2MxOTdiMjRiMzdmNTk2MmNiNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZTlkNDYwMTRhMTFkYWRlMWY0YWUxNWY5NTQ2NzI2ZTY0MzgyNmFlZDI0M2Y5MjMxYjMwOGJjOTNiYTJjOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjYTI2MDRlYmY1OTUxNzMzZTVlOWE2NjM2MzFhYjA2NGU4YTUxZWNhYjEwZjE1YWNiNDY4NTE0Mjg1YWZlMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2YjdjMzVjYmZjMzUxOTk5ZjBmNDU2MThkNjNmYWJhMzg4MDk2Mzg2NTY2NjRmNjU2MzMzYTVjMTkxMGM3MTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_774fa8eaa29547c9a1a3d087dd05c596",
+      "statement": "Generated lib/l10n/ output is exempt from the layer-boundary coverage requirement for lib/ files but is still analyzed: analysis_options.yaml excludes *.g.dart, *.freezed.dart and similar generated patterns without excluding lib/l10n/.",
+      "evidence": [
+        {
+          "resource": "repo://analysis_options.yaml#L12-L30",
+          "version": "repo-lines-v1:sha256:17e555a92dc70172fe88687c7c7194b926fbbbd54d408ae8e170f9adddab0395:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NmNhNDRmNWNkMmE4NWYzNTM5NDZmZGJmZmMwZGRkN2UzOGEwOGQzM2I3NTFmYzRiMjQ0MmU2ZjhiODJmYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlNDBiNzJmNjgzMTEyZmQyZDMwMDRiZGJkZGU5ODgzMmNmODRjODhiZDBjOTdjYmQzNmE5YWUxY2JkNWUwZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExMTg5MDRiMGIxMzg1MzNmNWJjMDJkYWQ2NjJjNThkOGYyNWQ5YjM0NGViN2Q4YjVjOTgzYzRhYWEyZmI0NGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwZjQzNTVjYjE1ZjFhNjNmYzA1MzAwYjEyNjZkMTZjZWJlZThlM2FiYjg0MjNkZTY1Nzg2MzE5ZmY2NmQ4MjkifQ"
+        },
+        {
+          "resource": "repo://docs/architecture/dependencies.md",
+          "version": "repo-file-v1:sha256:dcb0161c81fd33580dd70bbfa0faa6af0edacd3e81ac7c15d28e8f61e2d557e8"
+        }
+      ]
+    },
+    {
+      "id": "claim_e5e9b566d37540419b08390203036a6e",
+      "statement": "The locale preference is stored in the user_preferences table under the 'locale' key through UserPreferencesRepository; null means follow the device locale (what the first-run seed writes) and a set value round-trips as 'lang' or 'lang_COUNTRY'.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/user_preferences_repository.dart#L256-L285",
+          "version": "repo-lines-v1:sha256:b647e3eed65c1d47a7da6372f52e6f5e2ebe32731aad422f4b351b9e5d64f974:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMmE1N2M2NGQwYTAxNDg2ODEyNzg1NDI0ZjE2MDI2NTUyMzNlNjVmODE1ZTRhOTY0ODMyODRmNGYxNmY0NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2MDMwZGQ3YjVhMTdjMTc5Zjg1ZTRiMTVjMTM2YjE4ZGJmMGI1N2IyY2YxZTZjNjk5Mzc1ZDlmZjhmYTliMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5ZjgxM2E3YjllM2MzN2QwMzZkODljZjlmOGMxNWVlYmRjZjNhZjQyOWQyMjYwZmI5NDhmMjIyOGI5Nzk0ZjEifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/user_preferences_repository.dart#L79-L88",
+          "version": "repo-lines-v1:sha256:3f7f9cebcca5a3f665584a6442a382bbc25e0e363b3d21241dcc2c5179f9ff89:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMjRhMzUzMzkyODFkZWNlMGMzNjliZWQxNDlhY2VlMjQ2ODdkZGM4YWU1MWU2ODM5YjVlZGM4NzRmZTk5YWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiMmE2OGE2ZDVlODRmMGY2NDQxZGIwOGNhOWZiZTBkZGEyMjI0OWE4M2I1YmU2MzhjYTk0MGRhODZmYzBiZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2MjUzNmQ4MDRjZTI1ZDExNGNhODhkNWQyN2ZhYmNhMzA4NDEyYjQyMzc4ZDE2MGQ4ZDlmMWI0NmIzNDdiN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyMmQ4Y2Y2MTFmNzA5ODlkMTRmMTlkOGZmNmRmMWE4MmJkZDBhN2M0NjE2ZmY2MzFjYTYxZjE3YWNmNTdiZWYifQ"
+        },
+        {
+          "resource": "repo://lib/data/seed/first_run_seed.dart#L405-L413",
+          "version": "repo-lines-v1:sha256:e2ad219cb4062a1183956f4c1777dd57c9d5e059844c2b32d06f2d35d30e5605:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ4ZjdhMDMwMzg3ODFhZGE0NTRmZmY3YzA0NThlZjRlYWJjMTU1YzhlNzM1YTUzMGY5YWI4ZjhjZmY3MTI2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQwMDBmYjIyM2RlZjBmZjc0MmI4ODg5MDdmNmM0YTE0Yjg5ZjFiOGY5M2U1YTQ5NTNhMmIwY2M1ZGNhZjM4NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjhlYzVkMjJiYzQ2YzM1ZTUyZWQ5NTc3YmU0OGFlOWFmNzY3NmViZTAzZGU5ZWY3OTM2OTMwZjBlMWZlNTdmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTA2MjBhODM2N2JlNzdlOTZjN2U4NjEwNzBlNzAzOTQ5MjYzODY3NmNkMzk0MTY1N2QwNjFjZGY5Nzc5MTlmZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5b117894388f4fef8c786cd454a66e0a",
+      "statement": "Locale state flows from userLocalePreferenceStream or initialPreferredLocale into userLocalePreference, and bootstrap overrides the scope-overridable initialPreferredLocaleProvider with the eagerly-read persisted locale so the first frame renders in the user's language.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L143-L175",
+          "version": "repo-lines-v1:sha256:8a755edaef7be8df98f3e882d250b3973861918a465af8441b921e2b8608cd61:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ZGQwMjg0MWViNjg2ZWJlMWQzZWU5M2IwYThhZWU2ZGQxOTQyZDhjOWJhNDk0NWZmNDM5ODk0MDI0ZjE1YzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyZmQyNWYyNGMwZmI1YTQ0ODA3ODY5MTNjNWEzYWNlNGFiMGYxYWM4MTg4MmM2OGRkNmNhMWUyN2RlZGMwMmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0NDU3NjEwZGFkYmNlOTk3NWFiYTMxODk5N2U3ZDBkYjEyMmM4NDU2NmQxYzNiY2JkMjNiMTUwOTEwOGEyMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhNDhhYWJmZmNhMjliZjUxYTQyMGM1M2FiYzQ1YTVhNGM0OTgwYmM2MTlmNjFlN2UxZDY1ZmYwMzExNThkYjUifQ"
+        },
+        {
+          "resource": "repo://lib/app/providers/locale_provider.dart#L8-L22",
+          "version": "repo-lines-v1:sha256:6734bd3509ebeb6e95e615290fff04215fe7aa051a33afa2dcba78aaedf75502:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNjdjMDU0NGRkNTkyMDljZmI0ODlkYzk3ZmJkMmVkOGM3ZTdlMTg3MWJlZDFmOTM3MTdjMzJlODAzMDc2OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzY2RhY2YzZjAxYWU1M2JlM2QwZTk3Y2Q2ZDdkNTIwNDNkM2QwODMwN2Q3MjBhZjVmNjVkNGIyM2ZlYWM3NzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1N2RjYjk3YjRmOWFkYmQ5OGM1MGRmMmI5MjkwY2VmYzExMTE4MWE5YzlkYjM4NDdmMjhiZTRhYTc4N2ZiY2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b73954442f554d5ca0b90587b2ac1fd0",
+      "statement": "resolveChineseLocale is a pure function wired into MaterialApp.router.localeResolutionCallback: zh with TW/HK/MO or Hant resolves to zh_TW, zh with CN/SG or Hans resolves to zh_CN, bare zh falls back to en, and non-Chinese locales pass through only when supported, otherwise returning null so Flutter picks the default.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/app.dart#L88-L106",
+          "version": "repo-lines-v1:sha256:35317be2efd8a64e5c9e428e84f5ab18c63ed8a833754de154dd637bd2931fc6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzZmI3ZGQ0YmU2NjcxNmFmZGU3ZjUyOGEzNjliNWVkMTBkNTM1YzBmZmVjZjRlNzYxZjY4YWFiODg5MGRmZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0OTAzN2VlNTIzNjZiOTQ5NDdmMzM3ZTBiNjgyZjIwNjY5Y2VmOWZmYTdjMmYyM2U2MzAwMGFhODdiMjA1MzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2ZDJlZDA3MzI5OTUzOWMwZjY5ODhiMTA0NGE4Yjk1NDQzODRlYmJmYjcxMmM0ZTdhNDA2YTIwNDNhOTk3ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkOWQxZjkzNjE4YTcyYWVkMDk0Nzc2OGE0YjAxOWU3YTVlMzUyY2NmNTU5YWU3M2VjZjE2ZjI3YTliMTA3YmMifQ"
+        },
+        {
+          "resource": "repo://lib/app/providers/locale_provider.dart#L24-L63",
+          "version": "repo-lines-v1:sha256:3886d398b08c1d63849d7cc7cf2393c5bfa8e500ba754abdf06a7ac021ec637c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMWU4YjYyZTMzYmM0ODQxYzg2YTUyYmJmZDQyNGFlNDFlMGJiZWE4MjQyMmQxMGUwZDIwYjlmMzA1ZmI0MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyNTY5ZWZlYjg4NWNjYWYzNmNhMjhmMmQwOGVlODMyMmRjYmIxNzI1ZWU4MGNhZGQyZTc4ODQ3NDJmYmQ3MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e465d8e580c4f1da49574d17506f78e",
+      "statement": "The Settings language picker offers exactly four choices (follow system, en, zh_TW, zh_CN) and writes through SettingsController.setLocale, which returns a SettingsWriteOutcome rather than throwing so the picker can show the generic error snackbar on failure.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/settings/view_models/settings_controller.dart#L45-L46",
+          "version": "repo-lines-v1:sha256:eeeeacf703677e99d96b674dd0b26f81643dd9df9b8a6955d3d57a669127bbc2:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQ3OWUyMWNkOTBhNjMzMTJjODgxZDEyMmFjYmU1NzI4MDgzYTU1YTdlNWYxY2UyM2ZkZmI0OGY5YWFiOWNhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjMwOWMzNzMzZmZhZTE0OTgwMThmMTVkODI5ZWRiNDY0ZTM1MzVjZjhjZTRkZjBhYjJjNzdhNzk1ODk5ZTdlZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTEyYmE1YjQwMWM5YjlhMzU3NDk0NDQzYjFiZGU4NWRjOWZhY2MwY2U3ODEwNDYzMTcwYmM3YTk3YjhlMDBhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDY0MWQ5ZDNmYjEzOWIwOTZlZjE5YTY5YTYwYzQ0YmJlNWVjMWVhNTMzNGQzMjA4YjVjMzY2NWI0YWY2MjczMCJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/views/language_selector.dart#L1-L20",
+          "version": "repo-lines-v1:sha256:b61fc7f4297285ffd435e153b335ef14aca798a707175cc142c81d366a23efa4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NGQ0YjQ0ZmEyNWE3ZWMxYzRiMGM0ZDAxNmMxMmEwOWZlNGU3ZThlMGUxNWJiNzMyN2FhZjZlNTEwOTVlYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4MDQ1OGUxNTA0NzM2MzY0NTk5YjE5MDQ4MWUzODZjYzAwY2E5N2FlM2Q1ZjYxMDBlYmYxZjU4NTVkZjVmYzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3YWM1YjkzZDgzMTBmZTkzNWE1YWU1ODk3MjBkYmI0OWU4MGUzZWQ5YmQzZDFlM2ZkNDJhZTM2Mjc1YmRkMWUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/views/language_selector.dart#L60-L105",
+          "version": "repo-lines-v1:sha256:8f0c78b61f5b699100edf0ee9d2462d3955f1ef792db2ad7ba42f9eb593e797d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZDI5ZjMzOGFlYjFkOWM5OWYyMTBjYTQ2MWI4YjNjZWVmNDI3NTRkZDc0NGQ3ZjFlNTA1OWY0MWJkYzg5MzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NGU2YTJlYTEyMjUyMDIxMTFiNTZjZTA4YjM1NmM2YmFiYjMwNzI2ODI4NjZkNTcxOTliOTRkNTE3MWM0OTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlN2NjYWQwMDUyYTc0YWRlZTg1YTdiNDAxNDU4MjgwY2ZjMWMyNWM1Njc3ZjIxODVjYmYwNzI1MzBhZGUwNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzZGNhZTI5NzhjZDkwOTEwNjViMGM3ZDhjMzhhMTdjNGVjNWU3ZjRhNDdkMjA2NWFlNDIzYTQxYmQ4MjMyYzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab3caad233e349e491c51773239bb478",
+      "statement": "Seeded categories, account types and currencies render their localized label by mapping the stored l10n_key through a fixed switch to AppLocalizations getters, while a non-blank custom_name overrides it; an unknown key falls through to the raw key and a row with neither custom_name nor key renders an empty string.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/accounts/views/account_type_display.dart#L1-L32",
+          "version": "repo-lines-v1:sha256:394850b649562f786d99ea5211f09c45fbc21948d88f2945382c63ecfcf35afd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzYWIyNDUyOGNlMjdmZGVjOWU4OGMzY2JlOTBlODNmNmRjN2Y4N2ExYmVkNGNhNTY4MzJmNWY0NWMzYjY1YTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/accounts/views/currency_display.dart#L1-L31",
+          "version": "repo-lines-v1:sha256:9bce758f36bf3522fff323e288ad379cfb6385943bf89d575f83871476f560bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMDExZGNhMTgzM2RjYmIyMTYwZjMwMzM4M2RiZDdhZjlmMzI4NjEwMzU2NDg1ZDdhNjJlNTRjODY3OWNmYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/categories/views/category_display.dart#L1-L52",
+          "version": "repo-lines-v1:sha256:34ac9963a57d09920f26e844158df26558beba4784959c3990aeeeec2a8358b5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyNTBiNGViMjM4NWU0OTI0NTEwYzAzNTlkMjhkNTNkNWY5MmVmMWM3OGMzOWE4YmFmZmQ5OTNhZTI3NDA4MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_367e2ea3b91948a3a0cfe95af985d020",
+      "statement": "Renaming a seeded category or account type writes only the custom_name column, so the l10n_key identity is preserved and clearing the override restores the localized label.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/account_type_repository.dart#L74-L83",
+          "version": "repo-lines-v1:sha256:9547809d7d5e9df1ecc8458263ee4be5776a70ce98ef0358f3ad2370f9f7d247:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0N2M2YzE1NTZhY2MzOTRjMTA3NWMyZmE4ZWM0ZmE1YjI3NmIzNzdhM2MwZTE3NTliZTY4ZWY1OTJjNmJlMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzN2FlMDJjOGI4M2RkYTAxNjM0M2Y5Y2ZkOGQyYzQ3MTVhNTUyNzcxZGY2YmVkNTk0MDM1NTAxMGZjOTE5NjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhMDU0MTVkNjU3Y2VlOTdmOTU0Mjc2NzUyNmQ5YzkxYWNlZTc4OWI2MzkxZGZjNWYxZDRkMzg3OTU5ZjRjMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhMGNjNDI0ODFjZDFmNjU5MjUyMWE1MDI5NmY3ZGQzOGY0NmMwMmVlZWRkMDYzY2UxZmZkYmVkMzdmZDBiMTMifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/category_repository.dart#L256-L275",
+          "version": "repo-lines-v1:sha256:ea9860369cd94eadbd598c811297035d9db16f35c99dc9c886f573675e01c080:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZTlkNDYwMTRhMTFkYWRlMWY0YWUxNWY5NTQ2NzI2ZTY0MzgyNmFlZDI0M2Y5MjMxYjMwOGJjOTNiYTJjOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZWY2MWZjZmJiYzljNWViNGI0NDc1ZjZhODQyZTA1YjY4NmFiMmE1YThkY2UwMWI4ODE0NmJkMzcwZmU4ZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExZTIyODlhMjk0N2FkNDY2NDU1MTBjODhkYzcxZDg0NWNjMGY5MDkyY2Q0NzQ1YzZkZTVhZjk2NGE0MGU4YjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkNjBlODQ3ZGI5NGZmZjJhMjUwYjk4NzI3OWM5OGU3ZTdjMTc2N2I4YTYxMWM2ZmY1M2MxYTg1NmM0ZmIyNTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f8b227d34647499ba61986f2a9a42ad3",
+      "statement": "LocaleService exposes the raw platform locale string (defaulting to en_US when Platform.localeName throws) and is consumed only by the first-run seed's locale-to-default-currency policy, never for UI language selection.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/seed/first_run_seed.dart#L296-L302",
+          "version": "repo-lines-v1:sha256:503cd290ff54b8beecbb64975bbe9c092d21fcffa263cd8a1478a03d36d324d1:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVlZjAxYmMwOGRiYzNiNjNlNGU3NWVhM2QyNmE1Yjk0MTg5MTg3N2UyN2FkODkxMzI5Yzg0MTFkN2Q4ZGM0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWZkZTllYjgwNWFhNzIzNGVlMWRlZTc3MzMyOTFkZTZiZjY1NDQyY2U1N2JhMzAwZGRmNDgwOGUyNDgyZDNhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjk0YzVlN2E3ZjgyMDM4ZTE2NDExN2E5N2E0MGZjNjYwM2EyNzljZTQxMmQzZGY1OWZkNTY4MzI1ZmQ5OTg5YyJ9"
+        },
+        {
+          "resource": "repo://lib/data/seed/first_run_seed.dart#L420-L449",
+          "version": "repo-lines-v1:sha256:a9e2c64470b57ee4eddde848dcdb9edce17b724f01c22e719c7b29612e9f698e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxN2EwMzkyZTY2MTVhYmNlMjNlOTlmNDBhNGFkOGJhOTA1NmViZTRlMGJmZWM0NDFjYjk2NGE5MTQ0ZDk0NWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4ZTRhNzQ4OWI4ZWQ3YmM4ZDY0M2QxYjUwMDU0MGI4Y2U3MDE5NGUwZDllMjE3MWQ3NTllYThmOGQ0ZDJmZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/data/services/locale_service.dart#L1-L23",
+          "version": "repo-lines-v1:sha256:dd85b60ddc08fee7ab1a873871b1500333b40708a7ba418c953a1cec44deba21:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2YWFjN2E2MmRmYzRmYTg2MmE3MGM4ODNiNmFlOTBmMGY2MTU1NjhjYjEyYjI4OTg0NGI2N2Y3MWE1Y2RhZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa9188383f054145855f4ce8ca6ceee9",
+      "statement": "intl date-formatting data for en_US, zh_TW and zh_CN is initialized during bootstrap before any DateFormat call, so locale-aware money and date formatting works on the first frame.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L126-L130",
+          "version": "repo-lines-v1:sha256:bd1b8927e63b852a117ec2aa8bec5244b83b212cbca8aa55a7b82c62e4a69170:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmJlYjk0YzRhNzJmMWExYmIxMTc1NGIwMTdmYTkxYTJiZDBkZDMxNDZlZDUwZjZkMWI4YjNlMTg5MDY0ZTY2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGI2YzYwNmY5MDBlOGMyYzM4NGE4NjIxZDNlMWY4NTRjYjA5YWI2ZWYwZGZkODVhMTc4MWIxMWVhZWE0ZTVlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGUyZDJiZjdiMDgzMGU3ZDFmZDVmNDQ3Y2MyYjFiMDFkNWUzZWE1NWNiNzA5M2M3MDVkZGJmYWI3OTQzODBhMCJ9"
+        },
+        {
+          "resource": "repo://lib/core/utils/date_helpers.dart#L70-L105",
+          "version": "repo-lines-v1:sha256:bc50b0e8e420a394542eb7a0d8c5613e234ae42ff7bcfe0c96772d793cb5d300:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwYjk1MDRhOWExNTcxMTdiZDlhMjg1ZGUzNjcwZmQyMTBmNjI2MDIzZjNmYmMyOWU1MDZmNzZlOTVjZjUyOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlYTNlNDBkZTljYzg3YTkxOTYwN2NjZGQyNTdlYjhlMmU4NGM4NTAyNmE1OTVlZGJhZmViMzZjMDEzMTQwZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMzkwYjliNDcxYzI0NzJlMGRmMzQ2ZmRkMzk3ODFlOTVhNWIxMWEzZjRlMzY0NDYxN2VmZTYyNDg4YmFmMmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9af1e793f39a4417949d01df1de1cbf4",
+      "statement": "Placeholder and plural metadata blocks are mirrored in the zh_TW and zh_CN ARBs, not only in the English template, so gen-l10n generates matching per-locale getter signatures.",
+      "evidence": [
+        {
+          "resource": "repo://l10n/app_zh_CN.arb#L179-L179",
+          "version": "repo-lines-v1:sha256:9e15afcc3ac8707ac8a9b458f8167558dec6c9bdb02323a301b1a0be61db4c6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWUxNWFmY2MzYWM4NzA3YWM4YTliNDU4ZjgxNjc1NThkZWM2YzliZGIwMjMyM2EzMDFiMWEwYmU2MWRiNGM2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWUxNWFmY2MzYWM4NzA3YWM4YTliNDU4ZjgxNjc1NThkZWM2YzliZGIwMjMyM2EzMDFiMWEwYmU2MWRiNGM2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNThhYzliMWM4YTg0YTFlN2U3MmFiMTFlOTEyZTA3NGNhOGYxN2VhYTE5OWNjMWRmN2Y3NTQ4ZTg5ZGY5ZDNkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2U2NDZiZDUyNjYyYzljZjhhNzA0ZGFjZGRlZGQ4MWYwMjVmMWJlODdhY2I2ZmZjNjYyMjhlOThmOTIzMjhhNyJ9"
+        },
+        {
+          "resource": "repo://l10n/app_zh_TW.arb#L432-L432",
+          "version": "repo-lines-v1:sha256:a403ed6c6594fd9fa0fca783e084828d3f6fa2923b3dad8610a1bd0c51d6526b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQwM2VkNmM2NTk0ZmQ5ZmEwZmNhNzgzZTA4NDgyOGQzZjZmYTI5MjNiM2RhZDg2MTBhMWJkMGM1MWQ2NTI2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQwM2VkNmM2NTk0ZmQ5ZmEwZmNhNzgzZTA4NDgyOGQzZjZmYTI5MjNiM2RhZDg2MTBhMWJkMGM1MWQ2NTI2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDYxNzEzM2NhZTRhMjYyZTkyZGUwYzgxMGVmZmVlY2ZlODYxYzkwZTdlMGVkMjcyOWRhNzA3NWE3YzQzNzg5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2M4ZWEzMDZiN2E0MTE3ODFhYzExOTMyMzFhNTdhYjExMDRkNGU0NDgxNTVmMjU4Zjk4NTA4OGZjMDMxNDI3MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_084f903bc37d4d6a8bcf9e8756aaae62",
+      "statement": "test/unit/l10n/arb_audit_test.dart parses all four ARB files and asserts four invariants: EN keys are a subset of zh_TW/zh_CN keys, those files carry no extra keys, app_zh.arb has exactly appTitle, and app_en.arb's key set equals an exhaustive hard-coded registry, so a new key must also be registered there.",
+      "evidence": [
+        {
+          "resource": "repo://test/unit/l10n/arb_audit_test.dart#L1-L25",
+          "version": "repo-lines-v1:sha256:2500db62e1b8242b5fffbc95b46ccb8109957d229fa10ea4bf99e68b89e18b3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMDA0NzNhZDU5MDMyOGEzZTY4ODI1ZmQ2NTFhYmUyMWM3ZTEyYThjNWQwNWI3YzM4MDQ1M2U4M2RjMjlmNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0NzYzN2E5YTljOWQ0Njk1MzlkYTEwODVlZDIzNmZiMzBhYjc4YTZhOTg1YzQ0YzI3MjhlZWZmNWVhMzY0NmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhMmNkYzYxNzNmNjIzZjEzYWU2MWZiZDE2OGE5MzdiYjFiYjRkZWU0NWJjZjJjOGNjNTNkYTAxMWI3OWQ4NjMifQ"
+        },
+        {
+          "resource": "repo://test/unit/l10n/arb_audit_test.dart#L581-L677",
+          "version": "repo-lines-v1:sha256:3a4354a215120bff78ff4d3d416e4d6fad4d0555da96ff41b19dc8c181257066:eyJzZWxlY3RlZExpbmVDb3VudCI6OTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2MjkyYmExYjNkOWIwYmM5ZDZmYTgxODk1MmE0MzAzMjg4NTgzYzZlZGJjNmJjOGMxNzVlNGViNDI2MzBiMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5YzIyZjZlZDQwMjRkODk1NDEzOTkxMWZjNWJkYmQwNjA4M2ZkNTliMGY0M2JmODY5YjMyY2RiNDZjMzk1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fea0051b36534b82b7209bbcfc594814",
+      "statement": "Per-slice *_l10n_test suites load AppLocalizations for en, zh_TW and zh_CN and assert literal strings, so a key that exists but was left untranslated still fails; category and account-type label tests additionally pin the seeded l10n_key mapping and the unknown-key fall-through.",
+      "evidence": [
+        {
+          "resource": "repo://test/unit/l10n/account_type_labels_l10n_test.dart#L1-L30",
+          "version": "repo-lines-v1:sha256:5d4b620c2114fd320458f582b2a15d964f27c28514c9ad3fbdb0eb1f18396da3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmYzM1ZGU1NGIwYTU4YTMyMTFmZGIxY2FjMmFiZTg2NmRkMzJiMzI3OWZlMmU1ZWYxYzMyODI4NDhkODViZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjNmFkOTQyOTA5NjU4MGU0YmM3NDI5MTI2MzI5ZGMyYzM2NWMyMjg5MTc5YzkxYTU4ZTllMmM1MzJjZDQxY2UifQ"
+        },
+        {
+          "resource": "repo://test/unit/l10n/category_labels_l10n_test.dart#L1-L36",
+          "version": "repo-lines-v1:sha256:8a6525bafac00480e0e7cd0abaa1b545db101f9743f805b5663192e621a0d1ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmYzM1ZGU1NGIwYTU4YTMyMTFmZGIxY2FjMmFiZTg2NmRkMzJiMzI3OWZlMmU1ZWYxYzMyODI4NDhkODViZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/unit/l10n/cloud_backup_l10n_test.dart#L1-L20",
+          "version": "repo-lines-v1:sha256:bc05906522e605da22cb81941856ebd92371230064d1d5a617e85aa4c303d9b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzNTg1NThmZThjOTNmNWNmNjIwMjMyODRiYTAwZDRkNzEyYjQ4NDEyZjk0MjY0YmQ5YjIyMWY2MjFhN2YxNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzNzJiZDYyYzlkZDMxY2QwMjU5MTJiYTM2Y2E3ODE0YjNlYWJhZTQ3ZTc3Yjc3ODMyYTJkYTJmODVhMmU5NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1OThjNWI1ZjU0MzJkNjJlM2QyYmFjMzc2OWZiZDU1ZGU4ZGFkMTNiMmY1ZjJjNDg1YzZmZjZiOTJiYzVhMDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_00df9ea999d942c4b4a6a42c737b0566",
+      "statement": "The Chinese locale resolution matrix is covered by test/unit/utils/resolve_chinese_locale_test.dart, and the Settings language selector's single setLocale write is asserted by settings_screen_test SS06b.",
+      "evidence": [
+        {
+          "resource": "repo://test/unit/utils/resolve_chinese_locale_test.dart#L1-L113",
+          "version": "repo-lines-v1:sha256:109fc86583cd40a45e9096a5bc7ffbcd78e002cd5ec4bd62ffe2fc7f31b3305b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyYzZiM2FiZmE5NmQzMjJjNTY0ZGM1MDg5NjM0MzFiYjQ1M2MyNjk3ZGNkMTBhNTExOWE5YjYyNzlmNDMxNzAyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://test/widget/features/settings/settings_screen_test.dart#L893-L918",
+          "version": "repo-lines-v1:sha256:59ad8c72daa325223d0d98c4f7004231a6d4ba795a7b4770a65b49c0cd4f06ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExZGNkOTM5MDZiZDI2MTY1YWE0ODFiOTMyNTI0ZTFhZTk3YTYxZjMwMjAyYTcxNDQ3NTM4Y2JmY2U4YWRiMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YjVjMTg4YTU3Y2RiYTU5OWQwY2JkYzRmYmU5N2QyZjMzZmNhZWQ1ZjczNGM0ZjVmYmYwNzdmNzUzNzEzN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzMGM1OGE5MTcwNWFhODYzZTdmZDIzOTJkZGE0ZGNhYzM0YjQwODQ0ZjQ2NzgxZGNjOWI2M2VlYTM3ZmRjMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzMGM1OGE5MTcwNWFhODYzZTdmZDIzOTJkZGE0ZGNhYzM0YjQwODQ0ZjQ2NzgxZGNjOWI2M2VlYTM3ZmRjMmUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.0",
+    "at": "2026-12-17T07:34:21.773Z"
+  }
+}

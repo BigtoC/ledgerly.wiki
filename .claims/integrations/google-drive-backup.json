@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:57cb7b209eb25adf6a05ab5fb5fa8fc451e5e5801fa8056dc54e20e01b4cbf20",
+  "claims": [
+    {
+      "id": "claim_5c1c7d2855854801bf431e13e768c066",
+      "statement": "GoogleAuthService asks google_sign_in for exactly one scope, https://www.googleapis.com/auth/drive.appdata, memoizes initialize() per GoogleSignIn object in a static Expando so the restore's in-process restart cannot initialize twice, and makes no HTTP request; its signOut() calls GoogleSignIn.signOut() only and never disconnect(), so disconnecting performs no revoke.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/providers/service_providers.dart#L43-L50",
+          "version": "repo-lines-v1:sha256:64090c3a4e30c2bfba1c3e652681a36f43738dcff49a96d0d61e59528c034ec9:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmMzZGJkMWQ0ODc4ZWM0NGJkZTFmZDE2ZDcxM2Q1OWE3ZjVjYzNmZWQyMGRjZjI4NzJlMzc1NGZlOGExNzRhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQzMjYxNDcwMTQyYWY2MGE2OTkyOGE4OTllZGNkNGRmMmE1MGQ3NTBiNGRmYTEzNzg2OTVmYjBiNzdmZGQ2NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWUxMDFkMmVlNWRlYTE1NjFlMjg2Zjc0OWI3YWQ4NTU5ZDVlNTUwNjJiMjE2YzJiMDc0MGU0NGFlZjEzMDM3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://lib/data/services/google_auth_service.dart#L5-L72",
+          "version": "repo-lines-v1:sha256:ba75a65771e00841d625b13089a32825b206820ca709a4bc3ae01565805ee30a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMWU4YjYyZTMzYmM0ODQxYzg2YTUyYmJmZDQyNGFlNDFlMGJiZWE4MjQyMmQxMGUwZDIwYjlmMzA1ZmI0MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5YWQ1YTc4ODIwYzAzYjkwOTA4NThhNTMyOTAxZDVmMzIwZGEwYTM3ODYxNTVkMDAwYTcyYTRjMTBiMGQ2YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_49e6de4306bd40f39496d3606a247006",
+      "statement": "Every BackupRepository command that needs Drive runs the account check _token(): the stored backup_account_email must be set, a silent accessToken() must be returned, and Drive about.get's user.emailAddress must equal the stored email ignoring case; otherwise it throws BackupException(notAuthorized) before any Drive write, and a null stored email short-circuits before any plugin call.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L260-L273",
+          "version": "repo-lines-v1:sha256:949baf0ea8a597ef4d05b117e8d5a8539010a61a835792a71cf9883dc4581406:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YjJlYTUyYTY1NjdlMTk4NjlkYzQwZmVmZWU3NDgyZDBjYjYzM2Y0NjU2NjkxYjBjZmU3OTI1ZTRmYTQ0ODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlODcyM2U3MzM0MWYyZjE5M2Q4NGRmOTI2MzczODQ1MmJjZGIwYzIwNDUwZjcxMTlmOTU3NDA3OTEwMTJlNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkMmFhOGMzODdhMmEwNjFiOTcyMTg1ZWM0MDRiMDA1NGIzYjQ2MWZjZGY5NTQwZTZkNTE1NDdhZjAzODg0M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkODZmNGVlMmY5M2RhN2VlNmY3NTAzZjM5NDg3ZjUzOWY1NzVhNmM1ODllMzU5OTE0ZWNiMzFkYjA5NDhlNDIifQ"
+        },
+        {
+          "resource": "repo://lib/data/services/google_auth_service.dart#L48-L57",
+          "version": "repo-lines-v1:sha256:c0dd7d4cc1c1941bcccf9b7ac46920617ad0ac85a920d6577e8a9df1163dbc47:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjMTcyOWU4ODFjMjI4NmUxNjA4MzI2NTdjNzFiZjRjMzYyZTAyY2QzNWM1NjhjODYwYWYyMmM1ZTJhMTJlNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwODMwNmM1MThlYTA4MGFhNzdjOTM0MWEzMGY4Njc5NDMzZWI1YjQ0ZjhkOGE1ZTAwZWJmZTE4ODQ3MDdiY2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkYzU3ZTg3ODQwYmE2MTZiZDY4Y2Q1ZTAyZmU0OGUwYjI4N2YzODg4ZTJkZTEwMzA2OWZjMTM2MTQxYzJkNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3OTdkNDM0ZTBlNDUwMmNmYzk0Y2RmZmQyNzg2MTVhODdiMjBhZWI5OTExODViODc5NTc2NjY2NTM0ODQyNTMifQ"
+        },
+        {
+          "resource": "repo://lib/data/services/google_drive_service.dart#L29-L38",
+          "version": "repo-lines-v1:sha256:71facb28826f2d964d5b2a86fd8a375c3d2002e2d6a766bb07a43309f7012455:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNzcwMTI3YmMxMjZhYTFmYzJiMjUxOTQ2ZDYzNjkwY2EyZjQzOTc3MTg4ZDk2YmJiMTMxZTlhNDY1NDI4ZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5ZTk1OTYyMTQ0NWRjNjVhZmU5N2E1OWMwZDhiZmM1M2Y1ZTA1ZTViYzU4MTMyZTRlZDI4ZTNhZjkyZDAxYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkODI4NjkyZTkwZjk4YjM4ODc5Njc2NmQ0NmZlYmZmMWI0MzljM2QzZjFhMjE5MTQ4NDYyMDBlNzhkYTM3MmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f653ddeb7fcc46328177e6b5a0a9cbbe",
+      "statement": "GoogleDriveService sends the access token per request as an Authorization: Bearer header on the shared Dio (not a query parameter and not an interceptor, because that client also carries the FX and GitHub requests), returns records instead of domain models, follows nextPageToken through every appDataFolder page, skips entries without an id or numeric size, uploads with a resumable session POST followed by one PUT of the file stream, and treats a delete 404 as success because appDataFolder files cannot be trashed.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/services/google_drive_service.dart#L16-L35",
+          "version": "repo-lines-v1:sha256:e2804dadf9c85401e425b0a5d2e06a25ba61a039e64de2624de83b5e4fb20de5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MzI3MmYxNGI3YjhmNTMxNTYxYjA4OWE1N2JiMGU2Y2JiYWUzZDNkMTJkNGIwODk4ZDNhNmZmZDkwOTJhMzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiZTdlYWU4NzFkOWY1NmI4NmI0MTBjNjNiNjNkYzU1YjFkMTBkOWViY2M3OWJlN2M5ZDZlNzM5NjFmODhjZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzNjJkNTg2ZTM4NjFhNDBhYmRhMTgzMjc4ZGJhYTMwMThmYTViODI5YzZiOGI2N2ZkMzlkNmUwNDAzNjdmYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0YWNhYmNiOTE1NzQzMWM5M2VjYjgwNWM4NDA5MTE0MGU5NGYzMzUwMWIzNzNmZmEzNmJhMmU1ODMwNzAwY2MifQ"
+        },
+        {
+          "resource": "repo://lib/data/services/google_drive_service.dart#L40-L79",
+          "version": "repo-lines-v1:sha256:a55075217caac9185b0ecff576fb8a251541b6a81761f28538ae8fbe5c988d10:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNTkwMGQzMzAzZGUxNjE3MzQ0MThkZjZiM2IwMjBkNmY1MWE0MTNhOTI2OWMyY2E4ZDYzZGI0ZGIxM2UxNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhY2U1YzVmMGE0ZmQ3NDZlZjNmMTVhMzI5YjY1YmM0YmM4MTc3MWJjMDg0NjM4ZDQ5OWU0YjdlZjY5ZjlkODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzOTA3ZDA1ZGEyOGVjNzM4ZTBkMmJiZWUxMTRiZmEwOWE5NmFlNjcwZWI1Yzc4YmIwMTY3OGRlMDI5ZjdmMWMifQ"
+        },
+        {
+          "resource": "repo://lib/data/services/google_drive_service.dart#L82-L159",
+          "version": "repo-lines-v1:sha256:bd4e9abb6ead3d0f1c2280b72ff14d909ec106c3df6c5a1c130171afd45f40f7:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMmU1M2NhMDAyODI0NmE0MWI3ZWI5MTU2MTEzY2E5YzI5Njc2YzczN2U5NzIzNTI0MjdjZGY4ZTIyYzhkNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmYzY0Y2VmZjM1MGYxZmU5Mzk0MjMwOTM2MmIwYjY5NTFjODkyOTY4ZDI3NmMwMzAzMWU2MWU3MjhiZDE1Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ab0a96705ff400598ac9c78f0134add",
+      "statement": "BackupRepository._mapDio maps connection, send and receive timeouts plus connection errors and a mid-transfer SocketException or HttpException (which dio wraps with type unknown) to BackupFailure.noNetwork, maps a 401 to notAuthorized after clearing the cached token from the SDK, maps a 403 whose errors[].reason is storageQuotaExceeded to storageFull, and rethrows everything else, which the controller reports as BackupFailure.unknown.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L275-L307",
+          "version": "repo-lines-v1:sha256:c72dd81a837132af8151d02339e92a6759dd2dc6272cdd3b4968120c56a533e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiYjgxMzNiNjJjZWFhMzU3OWUyMmJkYTE3NDFjYzZiN2UxOTNlMDZkNDQ5NTg5OTc0M2I0Y2JjYWEzMjVhNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzNDFmMGQ0ZmJlMmJiM2MxOGYyNzMwZDNkZjNiMjQ0NzQ5ZTc5ZTljZjBmZjU3OGNjMzNlNGMxYzYwMzZkMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0ZjNmNzkyMzBhM2Y0ZGU1NzlmNmIwYTA3NmZmMWE2NWNlOTYwMjZlMjNhNWRjN2Y3ODIxZmQwY2Q2MjU1MDcifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/backup/view_models/backup_controller.dart#L104-L120",
+          "version": "repo-lines-v1:sha256:4b89bb35904d9521eddfb48dbb92ee841533b98d7f0938a767ea4b7db52461f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxNzBjMWU5NjZhMjM1ZTZlYTI0ODI5MTI3ODk5ODMyY2M2ODM1NGQyMWFkYTM5OGRlMjUzZTgxM2M5OWEwZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkZGU2OWI5ZTBkYWEzZWMwMjcxZmJkOWQ5MjU4MWU0ZjI5M2E0M2FhNmFiMTRiOWNhNTFlZGI0Y2I2NDZlYzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0ZTY1NGI1MGU2YWMxYWMzY2EyOGMxYTNmNDMyNDRlZTBlMWZjYzIxMmVlNGZlNWYxMmIxNzBiMTJiNGIxNDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c4c2b9fa8b354730a3a508943a65c2d6",
+      "statement": "BackupRepository.isDue() reads preferences only — a null backup_account_email or a frequency of off returns false without touching google_sign_in — and treats Daily as 20 hours and Weekly as 6 days 20 hours (a 4-hour slack), with a missing or future last_backup_at counting as due.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L31-L48",
+          "version": "repo-lines-v1:sha256:9102ca25417d3eefee54f57bc21b81f64b700747bb84be2794f76ebebc3d682a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiMTdhYzRjZDU0YjMwNmMxZDc3NjFmZjRiODM4NTE3ZGYwNWU2YmJiZWQzM2RjM2RhNzI2YTk0ZWJkOWE5YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhMWQ1YTgzNjM1NDAyNjk3MGZmYzkxYzdkYzFkNTA4OWUwN2ExNTNmZjE4ZjMxMzZkZjk1MmI2ZGQwYmNjOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyN2RhMjc1NzNhNzQ0OGI4MDc1ZWYxNGZiMDNhNWU2ZTljNDM4NWU1ZWM3YmY1ZjE1MzcwZTNiNTlkOTFmM2YifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/user_preferences_repository.dart#L133-L152",
+          "version": "repo-lines-v1:sha256:304800d843fe8601e5f2deb3f7c5282d21c124bdad84fc2751f848e2d71bbdc2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmZTMxNzY2YjZkZDljMzA2OTMxNTZhZmIyNmIyYTk3NmQwZWQ3OGE3YWZiMWIxZWRjOTUzN2VmYjU1ZWY1ZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1ZDIzNjM0YTNjOTcwMjcyZTZlMDFjYmJlOTFkM2RhMmQ5ZDdhYjc5MDBlZTI0NjM1NjUyMmZiMDI4YzlhNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyYjg3MjI5ZmYxNDQyOGIxM2VmZTFkZWUzNjMyMDdhZThiYzAzNTk5YTM2MGRhOGRhZWE3MzU3MWZmNjVkY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2Mjc1ODhmM2E5MDkwMDM4Nzk5MjkwMTFkNjk1NDk0Y2NhYmQ2MjMyMzQ5NzIwMWYyYmI5ODA5OWZkN2YyODYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d90d874cda0c41f799f579f22348b814",
+      "statement": "BackupController.backUpIfDue returns before awaiting anything when a job is working or nothing is due, so no timer starts and no plugin is called; otherwise it waits for the startup FX refresh (capped at 30 s), re-checks due, and runs one backup. App calls it from its post-frame callback and from AppLifecycleListener.onShow, never from onResume, and writing last_backup_at starts nothing.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/app.dart#L38-L47",
+          "version": "repo-lines-v1:sha256:660d95f4b5365411ce064fdcfcc169657ce3359bc29a1252e3d8899fbffbf6d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZTlkNDYwMTRhMTFkYWRlMWY0YWUxNWY5NTQ2NzI2ZTY0MzgyNmFlZDI0M2Y5MjMxYjMwOGJjOTNiYTJjOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllYWNhZGRmNDBhNDc2ZDExZDI3OWY0NzRhNDMxYzRhMmMxNjQ3MmJjOWQ4NDY0MDhmNDEzYzQ1M2Q4OWQ4YWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmNzI5NDJiN2VkYTgxM2EwNWRmOGVmNTIxNzIzYzBlZWZiNGI5MDZiNjBmODE0N2Q4NWJlMDkwNjkxZWI0NzQifQ"
+        },
+        {
+          "resource": "repo://lib/app/app.dart#L55-L81",
+          "version": "repo-lines-v1:sha256:91e540f51d642673751904718fb8b839db152892271fc3eab4f7196ab377ff46:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkYWM2MTQ4NjVhZjcwMjUyOTJmYTg3MjYzNjM3NDk0N2E2MzcxOWI2OWM2MzI5ZjkyODE2OTFhMDBhYzIyZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MzNkMGVhOWVjZjJmMzljOWE1MDQwNzM5NWVlNDExNzJmZTY4MmM5Yzg4NWEzNTA4Zjc1YmRlZTE1MWVmZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkODhkNDhlYWE0NDE4MzdkNjUwOTY1MjJmNmJmMzg4MWYwYzM1MmUxOTAxZjBjMmE5NWMxNjIzNzEyOGYzNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1YTU0ZTdmNTA1NGNiNTg0ODdjYjNhYWFlOWQyZWNkMzdiMzEwMzllNGIyZjg3NjgwZDU0YzMzYmFjM2M3MzUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/backup/view_models/backup_controller.dart#L74-L102",
+          "version": "repo-lines-v1:sha256:e8b26a2af03a429742ccff99deb0ae819a146caf0c4538c043b43f3267aa27cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjMDZlOGU4ZWE4OGZkNTQyZWUxYTc4ZWI1ZDdjYmI4ZmI5NTc2M2UwN2RhZGI5ZDQ5MDk3NzMwMTJhYjdlZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0N2JhY2NmMDBkY2QzZThkYTcxZWIyN2Y2YTZlNDU4Mjk4YTg1MTdmMGVhNTQ4YWQ5OWM2MDE2MjBjNGFhZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4OGExNWY2NjM1YmY1Njk5Y2EyNGFjNTIwMjY1ZGQwZGM4M2ZmMGQ0M2YwMGUyYmFhMDExZGM5YzU1MzU2OGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e22e937e2694e459880dcdb39b9f2b6",
+      "statement": "backUp() lists appDataFolder before writing any snapshot so an offline attempt fails without one, writes the snapshot with VACUUM INTO under _db.exclusively (which takes the connection without a transaction), and validates it through the open connection with _attached(snapshot.path, _check), requiring quick_check ok, user_version at least 1 and equal to _db.schemaVersion.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L315-L352",
+          "version": "repo-lines-v1:sha256:96a3d20ed8f09c2a849dc3987af79ffd0513c74ea63691524f02208b6843da2e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlN2FiYWI1MWZmZjdhOGEyNDc3NTY5ZThhYzY0MTY1ZmZhZWNiZDM3MGQ3YWI0YzJlZjc5OWVkMTMxNjQ0NjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0NzExM2YyZTQ3ZmJlNTQzNzhjODdmZDU4NDYwMjFmZTVhMzVhMDk3MDZjYzczODE3NDhlN2ZkYTZmNjExMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmMGQ0MGM5ODdjMGQ0OTk4ZjlkZTZlM2IxYmI3ZWFmMWMyYTM4ZTYwN2VhMWE0YTUxZGQwMWUyYWYyNTZmZDkifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L67-L110",
+          "version": "repo-lines-v1:sha256:d0e59a9dc2645f22d00b8ea608a5a99f4b8bea379d0f804fa8a4eb14e4c5dc41:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwNDlkZDQ5MTkzMDY4ZGE3NTAwMGVhZjJmNGI4N2RlNmQ3ZTJjMzNmYzkyODViZmZjNmU0MDcwZTllZTJjZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2MDcyNjdlZTQxZDQwN2QwMTE3OTJhNzRhOGUxMGE0YjU5OWM3NWVhZDczZjA4NDdkZjU1N2M1MDNmM2FkNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1OTFlMTU4YTZmZTliZjEyM2I4YWMyNTU1NWI4ZmRiNDA4ODg4MjEzYmJiNWQ0Mjg3OWRlNzc2ZDc3NGIyMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmNTZlYzI2OGRjM2YxZTZiMzJiYzY3YzNmMTYwZjAwZmZjNzgxN2YzMjhlYzgwMGYwNDgxNGMxMGE0OWI1OGUifQ"
+        },
+        {
+          "resource": "repo://lib/data/services/database_file_service.dart#L91-L97",
+          "version": "repo-lines-v1:sha256:78d88448ad15486b6c55c27b6925784392e3947db79050c4a8274f958eabbf1e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNjYWUyNWU2ZDM4ZWE3ZjUzNjZkZGE0YTJhNmE1ZTVmMTFkZDRkZmZhNjIxMDY0MDNiYjAxMzI2ZDY3ZjM0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUwODE5OTQ5ZTQ0MDk3YjBkNDRjMjY1ZDU3YTUxYmQ5ZGZlZjY2ZmY5MGVlMTJmN2U1ODEwM2I5MzE3YzMxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGFmMmE4YjE1YThhMTYzNWRhZDEzOGQwNDdlZDI1NzY2NjM5ZjJlNDE1ZmQyMDQ1NDcxNjFmNzMwYjI3NTJlOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGI5MmM3ZTdiZWFiNTllODRmNTAwZWNiMzBiYTg2OTAwZTY4OTM2ZDcyYzgwZmI0YjUyNzhhMDk5YTNkZDAyZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f301283a93e545f8944c6229bf44a093",
+      "statement": "A backup uploads ledgerly.sqlite with exactly five appProperties (schema_version, app_version, created_at, platform, device_id) all taken from one clock read, records pending_backup_at before the upload, compares the uploaded size with the snapshot length and deletes the newly created file by id on mismatch, then writes last_backup_at and clears pending_backup_at before pruning; the snapshot file is deleted in a finally so any failure leaves the previous backup in Drive.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L96-L136",
+          "version": "repo-lines-v1:sha256:394901bd457337131505b39b152f6571d3371db9cff6361d3ee285a858775244:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwYmQ4ZGVjNmEwNjViY2E4YjJkZjg1MjM5ZTZjMzU4Mjc3MzgzYTFlYmU1NDhkNzA2NGM2ZDBhYWJhYTUzMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1Mzc2NTI0ZjVkN2EyNThmOTk0NDNhMWMzODk4NzE0YWQwN2QwMjZiYTBmNDEyMWZlNzAzOGRmNjNjMGZlYWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlZWE0M2QwYjZiNzg0NGQwZjRlYTMzZjM4ZGJiZTIzMGI1ZjA3NmI2YjA3ZjA5Njg4MGMzYTc1MmEzYzViOTcifQ"
+        },
+        {
+          "resource": "repo://lib/data/services/google_drive_service.dart#L82-L129",
+          "version": "repo-lines-v1:sha256:6cc7986dcbf49c45ed034f941d58c7fc35636133af9601e1425aa14d1d4f67d9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMmU1M2NhMDAyODI0NmE0MWI3ZWI5MTU2MTEzY2E5YzI5Njc2YzczN2U5NzIzNTI0MjdjZGY4ZTIyYzhkNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3NjQxNmQ2YjA2OTI3YWI0MjAwOGQwZmI4NTRkZTBmNzdkNDQxM2NhMTE5OTVhNTE4NWI4ODk2YWIyNGYwMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmYzY0Y2VmZjM1MGYxZmU5Mzk0MjMwOTM2MmIwYjY5NTFjODkyOTY4ZDI3NmMwMzAzMWU2MWU3MjhiZDE1Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0ZDQ1Y2YyMDhmYzNmYWVlNjkxYzU0ZDhiYTgzYjNlNDdjMTNmODVkMjNlZWE2ZDZiN2MzNDY5MjI5NjAyOWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_894386c544de43ffa725eb9a2448c4ba",
+      "statement": "Pruning deletes every file from the earlier listing whose raw appProperties['device_id'] equals this device's id; other devices' files and files without a device_id are never deleted, while a file carrying this device's id is pruned even when its other properties do not parse.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L126-L131",
+          "version": "repo-lines-v1:sha256:50d700eda22840d319509c1517a32ab96cd5a77297c7b5ac370f83cfd293d1df:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmJiYTZiYTA1ZTJmYzRjMjljY2RlYjk4NzY4Yjk4NzhlZGNlNzdlMTIzYWE0MjMwZWNlYmYzZjIxMDhjNmVkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGI0ZjIwODMzM2VjZTcyMWFjZGZjNTBiYzM4NGI3MTcxZjZkNjNmNzIwYjUzZmY4OTdiMjM1MTM0YzQyYzk1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDY4ZTQxY2NjNDQ5YjNlMDBiZmE3YjZhODhkMzZhOWI0YWY1MDg4NDdkM2ZhYTQ3Yzk1ZDgzNGM4N2U4YjVjYiJ9"
+        },
+        {
+          "resource": "repo://lib/data/services/google_drive_service.dart#L40-L79",
+          "version": "repo-lines-v1:sha256:a55075217caac9185b0ecff576fb8a251541b6a81761f28538ae8fbe5c988d10:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNTkwMGQzMzAzZGUxNjE3MzQ0MThkZjZiM2IwMjBkNmY1MWE0MTNhOTI2OWMyY2E4ZDYzZGI0ZGIxM2UxNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhY2U1YzVmMGE0ZmQ3NDZlZjNmMTVhMzI5YjY1YmM0YmM4MTc3MWJjMDg0NjM4ZDQ5OWU0YjdlZjY5ZjlkODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzOTA3ZDA1ZGEyOGVjNzM4ZTBkMmJiZWUxMTRiZmEwOWE5NmFlNjcwZWI1Yzc4YmIwMTY3OGRlMDI5ZjdmMWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1804430fed1249f3a33b304b8ad75cea",
+      "statement": "Because this device's own files have created_at equal to last_backup_at or earlier, a same-id listed file newer than last_backup_at — or any same-id file when last_backup_at is null — implies another install copied this database, so the repository takes a new device UUID before uploading and the prune then deletes nothing of that install's files.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L355-L378",
+          "version": "repo-lines-v1:sha256:8da1e16ab01dee75d31dcc586de5bf59a5721b25031a375147f8e5ca909adcf9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyZjAxZjBmMDgyNTA5Y2Y4YzdlODRjMzU4NDIxMWE4NTlhYTJiNjdiMTEyYWI4NjA1MTdiNWM2ODNhMzY2NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxYzNmYjczYzYyMTAxM2YzZWZlNzkwNjA1OTA2NDFhMGFlNjdhNTliOTJhZDdhNjRhZGRhOGFiNWY2NWY0ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L70-L90",
+          "version": "repo-lines-v1:sha256:b7b2f62fe23608b7ebac11f5b007750ef9b66abaac1c2fd3b8f0db0cc22ffda5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhNzM1ODE4MmQ5NTViZGRhNGZhMGFlOTMwZTc2YTNjZDdlMWEwOGJmMzU1ZjZlNjg5OGU1ZDNhYzdjNWE4ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjMjA0MzBjNGI2Njk2ZTJhODlmZTg5YTg0Y2IyMWE3YTYyMmI1ODVlZDM5NmQ5NTM4ZjIxNWNkZDc2YjNiNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiYjgxOWRjOGRiMjg3NTMzNGUyMWFkN2ZjYWYxOTNhYjg4OGZmNGFmNDkwYmQzNDAwNmRmNTdkN2M0ZWExZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmZjViZDg5ZGJkYzQyZGY0ZGI2MmEzMjAzYmQwZmYyMGQ2YjA3YzIxOGVmYjkxNTRhODJlYzIxZWU4YTY2YWIifQ"
+        },
+        {
+          "resource": "repo://test/unit/repositories/backup_repository_test.dart#L506-L563",
+          "version": "repo-lines-v1:sha256:8b69b0a5d850e4513eb45d9af161190c86372c135f0d678fc26f8b7605fc4a7a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiZmZmNmExYTdjZTRjMzNhOTJiYzcyNzNhZmE0ZjBiNTVmMzhiNzgyZDA0YjY2Zjc5OTdkODFlYzIwYmVhNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNjQ4YmMyYWEyODlkNmM2YzcwZmQ2ZjIxMmY1OGQwMDU5YmYzMjUzMWU0YTQ1M2RlNzc2NjMyOTZmZDE1MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlNTBmMjYyMWRiM2I0ZmNmY2IwODYyM2U1ZDZiNzg1NmMyMzhmOTVmYTc0OWZlNGE4NTk1N2RjNzliMWQ3NjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_91360190dab846c6bbebd429ace58aa7",
+      "statement": "pending_backup_at reconciles an upload whose response was lost: when a listed same-id file has created_at exactly equal to pending_backup_at and that time is after last_backup_at (or there is none), it is promoted with setLastBackupAt before the clone check runs, and only forward, so a corrected clock cannot turn another install's file into this device's own.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L78-L86",
+          "version": "repo-lines-v1:sha256:d4f7a32a8098503815dd19b89056f0a7f9202e182dd271b9722351faf63504f9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWIyYjRjMzcxMjY5M2M5ZTMwOTVlZTg2ZjQxYjM3NmFmZDVjN2Y4ODY2YWIwNjJkODY4ZTVhMDZkY2FhMmVmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzAxYzE5ZGE3NDM3YWFiODZlY2YyNTI3NzJlOGE2OGI1ZTUzMjM4ZGEwMmI4YTdlNmFmOWM0OGVhMTIwNzVjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmY5NDhlNTk5ZWI3NmNiMDBmNjY3ZTc1MjdkYTUyYzJjOGEzNDYxN2ViY2E4NjJlYzg2M2U4ZTg2ZDg1MjA3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzQxNzg4YTQ1NjI3Yzk3NTQ3MzkwODk1NTcxMjViM2E3M2VjN2Q1MTdkMzU4M2QyODNiYmM1ZjgyMDY4YjI2ZSJ9"
+        },
+        {
+          "resource": "repo://test/unit/repositories/backup_repository_test.dart#L564-L636",
+          "version": "repo-lines-v1:sha256:b7bf69ddab36fbe372013b2f218105de35db18702544df9f8d1e5824083a783c:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczNWRiZDI4OThhODQ0ZmE3MzI4YTZhYjk4YmU3YTQ4YjdiOTQ3MWU3NWZkODJhNzQ0ZjBmMDFkZWMwYzQzOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwNjlhNDUyNmFmZDY4MGVmMzk5MWI2ZWQ2MTJlN2ZhY2VjZmVlOTFiOWEwYTk4YjRjZjViYjFjMDA1ZGE2MTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5NzhkOWVjMTI2MGZiZWEyNDM0MTUzOTAyNmNlOWYwYmFlNWU4OTY4OWZmNTZiNjY1NjBlMDkyZTE2MzY1MzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhZmU0NWRiOTc0ZmRiNmEzYmYwNzdlNzkyMzk0ZTI4NGI3YTY2NmIyNDc2NzkyMzE2YTI4ZjFhNWFkZDBlNmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5724c4e1687e4fa3bac30093be88a764",
+      "statement": "account() returns the stored email and this device's parsed backups newest first, dropping any listed file missing one of the five appProperties keys or whose schema_version or created_at does not parse, and marking each entry isThisDevice and restorable (schema_version at or below the app's schemaVersion); connect() stores the picked email before listing and offers the newest backup for restore only when it is restorable and either newer than last_backup_at or, with no last_backup_at, while the device holds no transactions.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L227-L238",
+          "version": "repo-lines-v1:sha256:ce90b88c871a9ec1f0e6dd5b81a9458b0fbb68bf0c8473071bc486c781712c63:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3OWUwMTg2ZDI0OTdmNmY4YzNjNDc3YzViMjYzNzJhNTg2NDdmMmEzNjE2YjU5NDZlYmU0ZDdlMGU2Mzk1MTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxOGY1YzU3NzcxODgzYzFhZWVkMGQ1YWI0MTYwN2ZlMjQ0ZDZhYzJhODI3NzE4MGM1MzI3NTg0YTZlMmJkZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3Mzk0NDgwNzhlMTBmNGNiOGZlZmZlZWI3M2U4MTYyYTM5NTBkZjQ0MGVkNmQ5MmQ4OWQxNGZhMDE0NGEzMWMifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L355-L378",
+          "version": "repo-lines-v1:sha256:8da1e16ab01dee75d31dcc586de5bf59a5721b25031a375147f8e5ca909adcf9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyZjAxZjBmMDgyNTA5Y2Y4YzdlODRjMzU4NDIxMWE4NTlhYTJiNjdiMTEyYWI4NjA1MTdiNWM2ODNhMzY2NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxYzNmYjczYzYyMTAxM2YzZWZlNzkwNjA1OTA2NDFhMGFlNjdhNTliOTJhZDdhNjRhZGRhOGFiNWY2NWY0ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L50-L63",
+          "version": "repo-lines-v1:sha256:d6c9865aacb1d617082fff54f457f5e88843d5b410286e745e4c2387f1253aec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0ODhkNmFjMjQ2NmVkZWIwYjE4N2JjODg2MTc4NzJjZjZlMDk1MWNmM2ZiZGZmMWMzMGE5MTI3OWYxMzEwNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwOWU5ZjQ3Yzc4ZWZjZjNkYTMwMDE4YzMzMTEwZWNjYmE5NmMzZWViYzU2MjQ3MzUyMzNjMjY0YzM5YzVhOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1OTFlMTU4YTZmZTliZjEyM2I4YWMyNTU1NWI4ZmRiNDA4ODg4MjEzYmJiNWQ0Mjg3OWRlNzc2ZDc3NGIyMzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc4e9c6328b9480eb59a2fba312dc8fa",
+      "statement": "disconnect() affects only this device: it writes backup_account_email = null and backup_frequency = off before calling GoogleSignIn.signOut(), because signOut() can throw on Android, and it makes no token request, no Drive call and no revoke, so other devices keep backing up.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L240-L251",
+          "version": "repo-lines-v1:sha256:ea3ec23b8ad3c573a6d767feb656bf427ee9d711f21f3c785f6496ff730c8c4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3N2NlZWU4MWFhYTMxNDgwOGU5ZWU1MDI0NzM4YThkMzFmMzEwMjg0ZjUwYWRmOGJkMGIxMjBiNzRjY2YxY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzMDE0YzdiNGRlMzE4YjkzMDY4MGQ0NzIzZmY1N2ZmYjk0MTg3ODlmNDRmN2ZiOGYxZGU0NTdkYzIwN2RmNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3NzQwMDJjYjQ5Njg0NzgwMmJhMTQzNTNlMDI3NTM2YmE0MDg1YjgzZWI3N2M3YzdjMWM0ZDc0MmY4Y2JlMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3ZmM1N2JjNWMxYTQzNDA3Y2E0ODg0OTA1Y2EyYmJkNDcyNTYwNDdhMjczOWZhMTgzZTc3MTdmNTJiYzYwODkifQ"
+        },
+        {
+          "resource": "repo://lib/data/services/google_auth_service.dart#L64-L71",
+          "version": "repo-lines-v1:sha256:0ee5d11e597d1223f96a470ad4f470e615869ea46b9d7bbdb7c617db74a1aa30:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTkwN2MxMWUwNWJiNzhjZThkNWFkOGJjMjRjYjcwYTA2NDZiNDA5ZDc2MDJlYTgxYTc0N2M0NDA0ZTE0Yjg5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_42e9bc64840349ae896e3ecb30265084",
+      "statement": "stageRestore() resolves the staged device_id (kept only when the backup's appProperties device_id equals this device's id, otherwise a new UUID), binds that id plus last_backup_at = the restore time into the staged file, copies this device's backup_account_email and its backup_frequency (only when this device has one) from the open database, and drops pending_backup_at; because the id is bound into the staged rows rather than written to main, nothing in the open database or in Drive changes and a failed restore keeps this device's identity.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L140-L189",
+          "version": "repo-lines-v1:sha256:3c997c8ebd0c23ba476fddd76a1001bffbc50aeeb3bad09022f93b4a8f6edacf:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNjcxNTE4MDY5ZjNmMjUwNTdhZWNjODViYzU2YmIwOWM1NTZlNGI3OWMxMGFmY2MzZGQ2OWJjYTU3ZmIwNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjM2FlNTJkZWU3YjRmOTBiYmYxZDljNzA5OGM2ZWM4ZTAyYjJiMGQ0MDA1ODdhZTJmYTI4OTc4NzRkNmYyODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlZWE0M2QwYjZiNzg0NGQwZjRlYTMzZjM4ZGJiZTIzMGI1ZjA3NmI2YjA3ZjA5Njg4MGMzYTc1MmEzYzViOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmMzZkZWJkNDdmMWRiNTJkYmFhNThhNTE5Y2EzNjU5YWU5MDk2Zjk5MDU3NDMyNmI0OTdmMzQzYjlkMGJjZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fed27cc7efed47b58e3b94fcd934b4d4",
+      "statement": "stageRestore() downloads into <documents>/ledgerly.sqlite.restore.part after deleting any leftover part and its -journal (a stale hot journal would be rolled into the fresh download when attached), and checks the file from the open connection via ATTACH: a non-ok quick_check, a user_version below 1 or a non-database file is corrupt, while a user_version above the app's schemaVersion is newerSchema so Drift never opens a newer file.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L164-L180",
+          "version": "repo-lines-v1:sha256:a5adef01676c60d1043b35ec0718b89537b6fb3081fedc80ccbfe0f66438c7fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmMzNjZDJjNmRiODdhOTUwM2Q2MjcxM2I5ODU1MGRkMTQ5NGZiNDQ2NGQ0OWFhN2E4YzljYTM4N2U4NWQ2NmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4N2RlNjk5ZGYwMzJkN2U3NDYxZWY3MzhmOGRkYzhiYzA5NTlkYjIwZmEwMjI1NjYyMWQ4NTBjNzU3ZGY1ZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlYWU5MGNkN2U5YzYxY2I2ZmYxMjEzNGM3YmRjOGQ1ZWMwYTA1YzUyNmYzMWJlZmViZGY5YTEyNWQwNjZhM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmYmUyOTIxZDZlNWVmN2VlYzdjM2ZkMWZlMDEyNTAzZDBiZjA4YzllODU1OGY2NDYwYjE1OGQyNmU4NGI1MzMifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L315-L352",
+          "version": "repo-lines-v1:sha256:96a3d20ed8f09c2a849dc3987af79ffd0513c74ea63691524f02208b6843da2e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlN2FiYWI1MWZmZjdhOGEyNDc3NTY5ZThhYzY0MTY1ZmZhZWNiZDM3MGQ3YWI0YzJlZjc5OWVkMTMxNjQ0NjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0NzExM2YyZTQ3ZmJlNTQzNzhjODdmZDU4NDYwMjFmZTVhMzVhMDk3MDZjYzczODE3NDhlN2ZkYTZmNjExMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmMGQ0MGM5ODdjMGQ0OTk4ZjlkZTZlM2IxYmI3ZWFmMWMyYTM4ZTYwN2VhMWE0YTUxZGQwMWUyYWYyNTZmZDkifQ"
+        },
+        {
+          "resource": "repo://lib/data/services/database_file_service.dart#L99-L107",
+          "version": "repo-lines-v1:sha256:60f8642255d69845ce6c8b633194474bd54a80ca65bbcd3f90ca800fc41c9432:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdlM2YwZmM5MmNhMzMxNjk1Mzg1Y2M4ZjA0MzA2NmIxYjk2MjUwNDY5YTg4NTFjODVlZWI3ZWRjYjM2OGVjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY1NzRmYWZiNmUzNDFlYzY2YzVmOTQ1OGNkMzcwZGY0NmM2YWJjMjZiZWQ3MTA4MTY5OGIyY2U3MWRhZGY1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmExMjNhMDBmY2Y5MThmMjAxZjI0MzUzODk1NThjM2IzYjU5ZmFiZTM2ZTc2ODFiOTExYTMzNjNkNTBlNDcwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzQ1N2Y4Mzk3MDkwNDY4N2E5MDI0Zjc0ZTFlZGE0YTU2NDBhZDJiM2FmNmM3YjIyZjYwNzkwZTVlZmU1NjNiYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7dba6440948c4ea184a9800d9480520e",
+      "statement": "Before staging, stageRestore() opens the downloaded copy as a second AppDatabase to migrate an older file (re-running quick_check afterwards) and to decode the six preferences bootstrap reads before its first frame; a PreferenceDecodeException becomes newerSchema, so a value written by a newer Ledgerly fails on the Backup screen instead of after the file swap.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L136-L150",
+          "version": "repo-lines-v1:sha256:1a3cfcb86c7854683152e2f9d69cbe13b43a839e4bb3f98a18ebdaf369212c0e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkMDlhNjgyMDM3OTRhOGE5NWViMjVlZTI0MDI1ZGZiYTY1YTgyYTQwNDVjNTM1YWZlZTdlMDA1YThiZmFiNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxM2VlYjAyNTM3OTdiNDY5YzBiOTUzMDZiMmE0ZDdhMzljYjUzYjYyYzM0OGEyYzJjZDAxN2E2NmUwNDNjOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiNmNhZDQ2YWM2ZTIxNmQ5YzIyYjljNTRiZTY4MzAxZWZiOTg1NmIxZTVmMTBkNGYwYmFhZmE3ZjgzM2RhZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxMGJjMmIwOGM3OTBkNmZiNWNmYzM1MDJhMjUzYmIzMWEyYTNkYWExZjQ2NjJhY2YwNzY0OGM3ZDA2ZGUyNmMifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L191-L214",
+          "version": "repo-lines-v1:sha256:fbe8f48a543ba5ac38809416dcd1da87241c67615d3bbae2c3f629d34f9d400c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5YTdlNjUwNDc0YWVmNGU5Zjg1MDI0MGY5MzgzMzkwNzNiMWRjOTQxNTg2OTI0NmM5YWM5NmQ3ODdkZDY0ZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5ZDBlZjFjY2UwYTc5YWQzMDk3M2RkMzJmYTBkNjQzMGY3M2M5MDgzMmNkYzM3ODg4YjE0MmZiN2YxYmRjMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2MzA5YjBhYTAyNDg4ZDQwOTQ3ODE5NGYyMTRjZTk2Y2VmY2IwNTUzYmI3ZDZiNzY5NzIxMWM1Y2NhM2U1YTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxMTE3ZjFiYjM5NmJhMDgxNmE5MDFlNjkxYzMzNmIzNmZmZjcxYzBmNDVhNjJlNjE4N2RjYzJlMDI2MjdmZTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3bc24b13a51742e0a420a394bac0c216",
+      "statement": "DatabaseFileService is the single owner of every database path, and applyStagedRestore() renames the old journal to .old-journal before renaming the database to .old and the staged .restore into place, so a hot journal stays paired with its own database; its four file-state cases make the swap and an interrupted rollback safe to repeat after a process death, rollBackRestore() returns false and touches nothing when there is no .old, and deleteOldDatabase() deletes .old-journal before .old.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/services/database_file_service.dart#L5-L91",
+          "version": "repo-lines-v1:sha256:5ffe017cba41761d60bd6aba222a1a46311934f2a1b770ca47dfc58400b61fd0:eyJzZWxlY3RlZExpbmVDb3VudCI6ODcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5YjhkNGRkNzUyNGViNzJiMjQzMGZiN2I1OTUzNDI4Y2M2ZTQ2Y2I0ZmU2ZjE1NWU3YjEwNWQzZWYzMWQ2ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzY2FlMjVlNmQzOGVhN2Y1MzY2ZGRhNGEyYTZhNWU1ZjExZGQ0ZGZmYTYyMTA2NDAzYmIwMTMyNmQ2N2YzNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5YzkzYzNjMDFhMTkwNTIwMDFlMWI0MTZiNjNlNjZkNmMwNmQzZmJlOTZiNmUxZDE3MDE5OTdhOTA0OTlhZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiYTA2MzAwNzJmZGZmYWM4MzAzMDc1NmU3ZGU4YWIxZmM3ZmRhMTRjMmMxODRhNGJlMzFkMDQxZTA0MjM0NjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b7151b6d395d421c91fa8c5a2c103d05",
+      "statement": "The restore finishes through appRestartProvider, whose base implementation throws UnimplementedError and which only bootstrapFor overrides: the override launches a SizedBox.shrink interim frame, waits for endOfFrame so the old ProviderScope disposes its container, closes the AppDatabase and re-enters start(), which re-applies the staged file, opens a new database, confirms with deleteOldDatabase() and launches a fresh ProviderScope. This is the only in-process restart in the app.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L119-L126",
+          "version": "repo-lines-v1:sha256:28dc79941edea8ed6ee15278b6abb17a617e9fc01687f7a3ea1d371e5538e6c2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDMxNDY2NzRjYjQzODEyNDA4NTc0MzM1YjUzMWY3NTI3ZjU4ODQyZWJmNzkyYjUxOTI3ZGQ0Y2UxZTM0MTE2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2MzM2M5ZTYwNWVhY2Y4MmUyYzI0YTRiZGIyYzA2NzkzYTczOWJmZTdhNGFjYTMyZmI3NTQ4OGM1MDE0ODA3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDYzYTY3ZGFjYjM0NmI4YWY4MjFhNzE1Zjk3YzlhZWM2ODcwNDg0YmI5NjY0YTA4ZTY2NzZmN2RmMWFiZmUxNCJ9"
+        },
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L155-L195",
+          "version": "repo-lines-v1:sha256:289d2910cff6f4a9424abd422533fe33255d462d5506897aa4cdb84c4c906a22:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NzdkMDQzOWRmNTRmYzU3Zjg3MDMyZjM2MWQ5MzMyMDJlOWE4MmZkYmQ1ZTJjMWE1MTk5MmM1ZjY1MWEzMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxM2M2OTdmODU5MWE5NTlhMjEyMmQ2OTNiYWVmYWI5N2RiNzAzZTNlOWY0MzkwMmU5NTM5M2RiNDQ5MTc2MjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyYzIwMWI3MDRiZTZiOWQzMTE2NjA2NDA5MzdkYjExZmU3MWYxZDgyMDFjMWZmODJkMDhlYTMyZWNiMjJiOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3ZWRlMmJjOTFhN2VhMzUzNGEyZDhjNTIwOGEzZTYwZDNlYjYwMWZmNDAzNmIxODY2NDY3YWM0ODU5M2Q2MjAifQ"
+        },
+        {
+          "resource": "repo://lib/app/providers/app_restart_provider.dart#L5-L10",
+          "version": "repo-lines-v1:sha256:d77df0db9dd5e11dc4b6560f2503fec556daa56fb497491a51630510f2fcaa1e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZThhODIwNDRlMjhiM2QyOTlkYjJjMWFkMmYyZGEwZmE4MDY2ZWE4Zjg0NTNlN2E2NmFlZjM1ZTcwZDAxNmMyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5NjdlYzFlZDM4MzZmOGViMTdhZmYxNzJiNWJmZWY3ZGU2MDQ4NWE0MzljNmNhMTFjNTkxZTE3NTU3MzlhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODUyZWE4MGEzYTBlM2FiODMzOTcyYmU2ZWMzMzg3YjM3MTZhOTdhMzlkMTQwODhlZmUwM2ZmODA4ZjgxOTMzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5476a71d06904581b2a7faec1f9cdc73",
+      "statement": "BackupController.restore reads appRestartProvider before its first await because the restart disposes its container, then stages the backup and awaits the restart; every command runs through _run, which ignores a command while a job is working, maps a BackupException to its BackupFailure and anything else to unknown, writes the state and invalidates backupAccountProvider.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/settings/backup/view_models/backup_controller.dart#L104-L126",
+          "version": "repo-lines-v1:sha256:67256358e85f355178027bebdd766d4db05306e34c32a41044e6fd63eae0e0e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxNzBjMWU5NjZhMjM1ZTZlYTI0ODI5MTI3ODk5ODMyY2M2ODM1NGQyMWFkYTM5OGRlMjUzZTgxM2M5OWEwZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkZGU2OWI5ZTBkYWEzZWMwMjcxZmJkOWQ5MjU4MWU0ZjI5M2E0M2FhNmFiMTRiOWNhNTFlZGI0Y2I2NDZlYzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/backup/view_models/backup_controller.dart#L48-L57",
+          "version": "repo-lines-v1:sha256:de96e47be2f5789037ead0b2a315efd66e72a154f4c24668c4ef25bb4db3bf4f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyNGM2NDE5Y2JlMmRhNTM2YWJiNjgxNGM5ODVkY2RmNDEwZjE1NTNlODYwZTk2Nzc5OWU1MjZkYzk4ZmY2MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5ODk0M2MyY2E2NWMxMDM3OTVlYzY1ZTI3ODBlMDViNDM2YjU0NDVjYjk2MDBjMTFhOGViNzg3ZGQyMTQwZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyNjJiNTE2NTQwZmViNTRkMWE2NmRjNTdlYjYxNjhjNzkzZTg5NzU5ZTQ3NTUwZWI4NzZkMWE5ZmUyN2RmNjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e7049a658704a9690d7b5bac8eb7927",
+      "statement": "When a step of bootstrapFor's start() throws before runApp, it closes the database it opened and calls rollBackRestore(); with no .old it rethrows instead of looping, otherwise start(restoreFailed: true) relaunches on the old database and App shows the backupRestoreFailedSnackbar message through its GlobalKey<ScaffoldMessengerState>, which makes it appear over splash or Home on the first frame.",
+      "evidence": [
+        {
+          "resource": "repo://l10n/app_en.arb#L1280-L1281",
+          "version": "repo-lines-v1:sha256:2fb8a8c02ad9cc99c334509e765f7b3c26a2f04ee4f33a99304112501453f568:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTAwYTQ2ZWM1ZjMzMTljNDY5NGFkNmM2MmM2YTAyNzZmNGFhZGFiZjA2MWFmYTg3YjQ2YjJhZTYzOTFjMDg4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTAyNDMxNTUwYjZjMDM2NjIzNTliYWIyNjVjY2Y5ZWY1MTg3NmFhOGE0YzdiY2VhNDlkYzJjYzI5OTI0Y2Q1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk4YTM0ZTg4YzE0MGU4ZmQ3NDE3ZTcxZTBhOWJhNTE0NWU0OTE2NTA1ODYxNzNhYmQ3MDczMzFlODlhMTlhOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjhhYzlmYmRlOTI1NmE4ZjQ4ZTU3MzA0NjVlNDJmOThkZWYxYjI0MWVlZmU1YWQxNTdmNjUwYTQ4MTg4NDY4NyJ9"
+        },
+        {
+          "resource": "repo://lib/app/app.dart#L55-L64",
+          "version": "repo-lines-v1:sha256:87ac96b967abdd7c791893c2621d308ce8fdb356678d575156c23dad62096dd8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkYWM2MTQ4NjVhZjcwMjUyOTJmYTg3MjYzNjM3NDk0N2E2MzcxOWI2OWM2MzI5ZjkyODE2OTFhMDBhYzIyZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkYWY0YWY4NzUzZDU1MTYzOWU2MmY0Nzk0NjU3YzgzYjIwYWUxNzc2MTlhNGVjZGJhNzE2MTM5NzllYzc0YmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkODhkNDhlYWE0NDE4MzdkNjUwOTY1MjJmNmJmMzg4MWYwYzM1MmUxOTAxZjBjMmE5NWMxNjIzNzEyOGYzNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2MTFmZDk0MWIyM2NlMzg0Mzc5OGQzMzk4NjJkNDZlZWRiZjFlNzVhYjBiOTVhMzFlYmIzN2I4YzI5MDJhOTQifQ"
+        },
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L203-L212",
+          "version": "repo-lines-v1:sha256:b72c5526b4add8d252f1cc4852de989c40eee714f13be2b80c9e9f36b30b8594:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZjY5MDA3YTdlNzVjY2RiMmMxOWVmYTlkOTVjNDNiZjc4N2YzM2EyYjljODI2NWM0YTVjZTY0MmZlNmRiZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViNTNjZDM5YTFiOTg5ODIzNTM3OGE4OTJiOGZhMWJlYTJhZGIyOTIwYTdlYmZiZjY3Y2I1ZDBjMTc5MjI4N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlMmNhNmY2NzA0YWNmNmE0NjI2ZjI3OGViMGZjOWY2NTRiOGMxMjQzZjVmZWVmMTQwOThlNGNkYTNkNzRmZjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b95bef7e2d984cc39cc7efeac5890e70",
+      "statement": "backupRepositoryProvider constructs BackupRepository as a keep-alive provider from the shared database and preferences, googleAuthServiceProvider, a GoogleDriveService over the shared Dio client, the const DatabaseFileService default paths and the installed package version as appVersion; the repository logs nothing.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/providers/repository_providers.dart#L187-L208",
+          "version": "repo-lines-v1:sha256:5bddf73eac0c63757d901e740492d860f7580ba936184dd49867a55295f15a36:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxNzk3YTAxNjkxMTYwZjZjM2JlY2VhNWM3YmVlZmQ3ZTA5ZTY0MDZhODYzNWUyZmUxZWIxNTgxMmI5NjY0ZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L14-L27",
+          "version": "repo-lines-v1:sha256:80afaa353249d887be35ecd9f3210a3dec819f41e342d53576fe2e27a751f9a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiYjMwNDRiZDViZjQ4NDY3MWYwZjI1ZWM3NWM1NzI3Y2E1MzRlNjFhYjU3YjEzNTRlY2Y2N2JiMjdhYWZmYTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0YzE1Y2RhNDU0ZTgxZWI4Mjc1YTRlZThhZTk5OTQ1ZTQwN2E1M2JhMDdmNjM2NjU5MWJjNTRkYTg4YzMwOTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3NjUxNTQ0MjIzMTNlNWM3MTJhYjJlNzNiY2FmYzg4YzZjN2MyNjQ2MDEyZTVhNGViYjI5YjQzMzY4ZTk4YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhMWQ1YTgzNjM1NDAyNjk3MGZmYzkxYzdkYzFkNTA4OWUwN2ExNTNmZjE4ZjMxMzZkZjk1MmI2ZGQwYmNjOWYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.0",
+    "at": "2026-12-17T07:34:21.773Z"
+  }
+}

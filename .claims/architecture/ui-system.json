@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:5b860a6779600b53d0a77daead259846f1b189d61c90423ad2d86f51b8e80b0a",
+  "claims": [
+    {
+      "id": "claim_7aad7a576bf84c93a8377e61ab42892d",
+      "statement": "`lightTheme` and `darkTheme` are both produced by one `_base(scheme, analysisColors)` builder that composes the `ColorScheme`, `Typography.material2021`, an `IconThemeData` and the `extensions` list carrying `AnalysisColors`; both schemes come from `ColorScheme.fromSeed` in `color_schemes.dart` with `Colors.grey[800]` as seed, `Colors.pinkAccent` as primary and `Colors.blueAccent` as secondary.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/core/theme/app_theme.dart#L16-L30",
+          "version": "repo-lines-v1:sha256:9da27fa07824768fd7a56bb9fcc82247f1426096c81f2528110acbd43bc53f2f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1YTUxNDFjODhhMTQyMjA2Y2VmZWVmY2M3ZGNkOTY4NjE2NDY1YjE2YjNjZjIyYzNlYzZlM2VlZmYxYTBmZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiYjBjNjdiOGQ4ZTY2MmE1Nzg4YjYxZjgwMGRkM2Q2NDAxZDEzMTdmNzliMzZmNjAzZmFkMDY1NWRiMDFiMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/core/theme/color_schemes.dart#L9-L33",
+          "version": "repo-lines-v1:sha256:874a95dc6a257768b297069861f655195473acfb67b1fd3381c8b296745e6e86:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4NTVjNDNkNDljOTE3MjIwZDVhZGUwODJhNmVlZTQ4MGMxOWE0ZWU3MmYxMzhmMjE0YmRjMjg3OGFmOTk5YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8459d2bc5f2e494184489b1c68980c48",
+      "statement": "`AnalysisColors` is an `@immutable ThemeExtension` holding the Analysis screen's exact light and dark tokens (surfaces, control chrome, the `fg` ramp and the `exp`/`inc` chart families plus `thumbShadow`), registered on both app themes and read through `AnalysisColors.of(context)`, which force-unwraps the extension; `lerp` returns the exact endpoint shadow lists at `t == 0` and `t == 1` so no zero-sized phantom shadow survives a theme switch.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/core/theme/analysis_colors.dart",
+          "version": "repo-file-v1:sha256:9e87ae102f3d7050fd78dcd430a2377d4063ff6a5382e33cb0482ae75ad2ea67"
+        },
+        {
+          "resource": "repo://lib/ui/core/theme/analysis_colors.dart#L10-L103",
+          "version": "repo-lines-v1:sha256:5ee85e1f8d8f2e172a45fa41eadcc109e6c722fdeb9881219534fd6abec4bfd7:eyJzZWxlY3RlZExpbmVDb3VudCI6OTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MmNkZDgzN2VjODUzNmJjNWQ5YTI4ZjdiNjczNjU1Njg2NWI3YWQ1YmZkYWU1MDZiOTk3MjA3M2UyMGE3NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZTlkNDYwMTRhMTFkYWRlMWY0YWUxNWY5NTQ2NzI2ZTY0MzgyNmFlZDI0M2Y5MjMxYjMwOGJjOTNiYTJjOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwMjgwN2Y0ZTBhMTg1N2YwZTI2ZGU4MGI5YjNmODI4Yzk5MjM0OGRhYjc0YTA5NzJhZTYyNzgyNjk3ZDczOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3YWFlMDA3OGZkN2VhNWI5OTFmMzhjNzNjZDBiODg3Nzc4OWM1OGQzZGJmMjQ0ZmRlNzQxOTJjNGM1OTZjMjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_402d8ce9282b457baf84cde01ff9916c",
+      "statement": "The same theme file defines `AnalysisMotion` (200 ms standard and 360 ms emphasized curves for state colour and bar/width changes, 280 ms search expand) and `analysisText`, which converts a CSS font-size/line-height pair into a `TextStyle` with `height: lineHeight / size`, `TextLeadingDistribution.even`, `letterSpacing: 0` and optional tabular figures.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/core/theme/analysis_colors.dart",
+          "version": "repo-file-v1:sha256:9e87ae102f3d7050fd78dcd430a2377d4063ff6a5382e33cb0482ae75ad2ea67"
+        }
+      ]
+    },
+    {
+      "id": "claim_22cb11a4887743de93c61857f800b4b7",
+      "statement": "Theme mode is reactive: `App` passes `lightTheme`/`darkTheme`/`themeMode` to `MaterialApp.router` from `themeModeProvider`, which prefers the `themeModeStream` value, falls back to the bootstrap-overridden `initialThemeModeProvider`, and then to `ThemeMode.light`.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/app.dart#L86-L108",
+          "version": "repo-lines-v1:sha256:add1e41aa92814906f1224c6813a4764112d1c9be60aa48157296723a46c69d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2Y2YwNjcwNTBhNTRkY2EwYjNlODcxZGYyZmMwZDA1NDVkYTA0ZmU4NmQ4MDc1ZTdhZjE4NGFlMDM0MjkxMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlYmJlMDIyM2YwMmNkMGUxYzk2MDRhN2NkNWU1Y2FmYWY5ZjUzNDQyNGQ1ZWZiNTlmYzU0YTY1NjRmYWZlZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://lib/app/providers/theme_provider.dart#L1-L22",
+          "version": "repo-lines-v1:sha256:ee808903936b28b9612c16ccf3ddc8c85519402bd68698a6c14e24008934f204:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiMzFlN2YzNTczMTM5NGQzODNjMGNiY2EyNjI2OGM4NjU1MjhlNzRlOWU2MDNkZGQ2ZWFiYTY4NmM0Y2E3M2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3304d468547c4d85b9a42c04eae9eb16",
+      "statement": "`AdaptiveShell` is the main 600dp switch: a single `LayoutBuilder` renders a `NavigationRail` (labelType all) plus `VerticalDivider` and `Expanded(child)` when `constraints.maxWidth >= 600`, and a `NavigationBar` in `bottomNavigationBar` otherwise; the Settings destination icon is its own `ConsumerWidget` watching only `update != null`, showing a label-less badge dot with a `Semantics` label so only that icon rebuilds.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/core/widgets/adaptive_shell.dart#L1-L90",
+          "version": "repo-lines-v1:sha256:4008a41125378dfcccab29441e898533b65f87a2ce7f38e9e5a1381f62750f85:eyJzZWxlY3RlZExpbmVDb3VudCI6OTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiMzFlN2YzNTczMTM5NGQzODNjMGNiY2EyNjI2OGM4NjU1MjhlNzRlOWU2MDNkZGQ2ZWFiYTY4NmM0Y2E3M2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7bb81168d23644c3aed83fd3895189e4",
+      "statement": "`_AdaptiveFormRoute` in `lib/app/router.dart` is the single source of truth for the form-route breakpoint: below 600 it returns the child edge-to-edge, at 600 and above it renders the child inside a centered `ConstrainedBox(maxWidth: 560)` `Dialog` (`insetPadding: 24`, `Clip.antiAlias`) on a `Colors.black54` scrim. It wraps `/settings/recurring/new`, `/settings/recurring/:id`, `/settings/import`, `/settings/export` and `/settings/backup`, and through `_AdaptiveTransactionFormRoute` `/home/add`, `/home/edit/:id`, `/home/shopping-list/new` and `/home/shopping-list/:itemId`; the account form routes bypass it and stay full-screen at every width.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/router.dart#L155-L240",
+          "version": "repo-lines-v1:sha256:28b69e32f66abc5124ba5535840d6209bc1a157a5ba9b305549db9fdec5855b7:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyM2E2YjMzYjk1YjViNmE2Nzk2YjkzMTFhNzhmN2UyNzc1ZDdlNWMwOWI1MzkyMTljMDU0NzAyOTBiZmNhM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNGJhNzM1NjAwZTk3NzRlNzJkMzJmNjUxZGNhNjU0OGM2OTI3ZGY1MTQ4OGNkOWQ5MTkzZTIwYTJlNDA3ZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiMzliNjIwNDc2ZDA5ZGRmMzBlNWIxZTdkNzA0YWY5MjJjNWY3ODg3YzY4NmMxM2I2MjQ1MzBmNTEwYTRjZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlOThjYWE1NzkwZGU5MzU2YmM4YmU5ZjdlYzE3MDk5ODM5ZGI3NzllOGZhYWIxODAzZGVhOWNmNTE4NGI0NWEifQ"
+        },
+        {
+          "resource": "repo://lib/app/router.dart#L287-L308",
+          "version": "repo-lines-v1:sha256:4b29fac11015873ab81ee17edda4ddbc7a74c3e148485bb401c651d2dc849301:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5ZmEzY2M3YmQ2ZWUxMTNkYmE1ZDI2ZDExMWIyOGU0YWE1YTM5NTliYjc0MDRkYjBjMjNjMGRhMmZhNWYyZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxODRiZmQyNTRhOTVkYmY2YTBiNDI2NjcwNmIwNTQzNGUwNTlkZjhjY2IxOWM3MDYxMTMwOTA5MzQ0NWViNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzYjQwNGI0NDVkY2Y3NjE3ZWUyNDM2YzE2MmQ3NzYzYzg0Mjg1NWYxOTk5Nzg1MWY0OWI1M2ZmNGZiYTk1ZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2YzI4N2VjM2ViOThmZWU1OWJhZjZkODkyZWE2MDgzY2FhYjk2OWE5M2JkZTkzMDk5YWEyMmZkOWYwMjc0MTEifQ"
+        },
+        {
+          "resource": "repo://lib/app/router.dart#L318-L350",
+          "version": "repo-lines-v1:sha256:e353561eebba438b019827f7dd43bbbe37217c195f440d477eb4b2fb2623e56b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMTc3ZWFjMmNjNjFjNWUzODY2Njc2Y2QyMTY3NmY4MTcwYzUxMzAyOWQyYjVmODNmMGM0NmVlMjBhNDdjMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZDNjM2NlNjE3ZmUwNzYyMGEyZDhiNjc0YTkzMGM1N2UzNWM0YTU4Y2Y4MWEyYjFmY2M5YmNiYTJjZDE3ZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkNjhkZGQwOTE4ZTAyMzU4OTJiOTE0YTNlOTMzNzZkNTE3Yzc2NDJmMDNmNGVhY2FhMTk4MWYwNmRiNTc5MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1N2Y0NzQ3ZTMxMGRlMjlhOTNmODVlMTBmMzAzNDQwODFiMmJlZTNhOTIzMDk1NWJhMzgyNmQxYzUxY2U2MTkifQ"
+        },
+        {
+          "resource": "repo://lib/app/router.dart#L396-L428",
+          "version": "repo-lines-v1:sha256:6aac274ac25c7b59de9a3045c6b533a797ad608d922542b45bb958b262bc011d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3ZWJmNzBjNmE1OWJhNDkzYWNjZjliMjE4ZjNjMmQzMTY5ZTgxNDU5N2E0NDczYzgwMzRjZjcyOWQ2MDlkMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmZGUxOTFhYTUzNjEwNGY2OWE4ZDM5MTZkOTA0Yzk2OWFjN2Y3ZWI3ZjYzZTVlNjM4YWViMjkyMWU2Yzk3YzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e5551a2d6db4f56922cede35af4b85c",
+      "statement": "`showAdaptiveSheet<T>` is the sanctioned picker/sheet switch: it checks `MediaQuery.sizeOf(context).width >= 600` and opens a `Dialog(clipBehavior: Clip.antiAlias)` wrapping a `ConstrainedBox` at `maxWidth` x `maxHeight` (defaults 480 x 560), otherwise a `showModalBottomSheet` with `isScrollControlled` and `useSafeArea` inside a `FractionallySizedBox(heightFactor: ...)`; current callers are the category picker (0.9, 560 x 600), the account picker (0.6) and the CSV account-resolution sheet (0.75).",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/core/widgets/adaptive_sheet.dart#L1-L33",
+          "version": "repo-lines-v1:sha256:0943ed1056c4668d12a4c869f91d440028f65d40ae34f2c9776a563bc08d566a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiMzFlN2YzNTczMTM5NGQzODNjMGNiY2EyNjI2OGM4NjU1MjhlNzRlOWU2MDNkZGQ2ZWFiYTY4NmM0Y2E3M2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/categories/views/category_picker.dart#L41-L58",
+          "version": "repo-lines-v1:sha256:4a0cba804c0720d35241b1592c2e1f7e2c4bfc056c9735c60b2f8c9c91c7b59b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhNDg0NjM2NzMwZTBjNzczZjA2ODU2OTE2MGMyMTk2ZTFhMTI2MTliNDgxY2RlYTVkNmUwNzMxM2EyZGFlOWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3OTJiNmZkOTM2OWY0M2QzYjY1MGQwYTIyMjQzMWJjZjBiYTNhMTg3ZGQyYTgxZDRkY2I0MWQzMDk2NDYzMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhOTEzYzIwMGRhNzQ0MGE3ODc5ZmMwY2M5OTc0YmE2NmMzYjc0MmVhNjE1ZjMxNjdlMmJiNzhkNWQ4MDM3ODAifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/csv_import/views/csv_account_resolution_sheet.dart#L19-L26",
+          "version": "repo-lines-v1:sha256:68ee087977c38f633f2f655d6699b7021c605deca10c9c06457628f8d681d801:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk1OGVhMTdiODZmOTg1NWIxNWZmN2U5ZDQwZDRlYTBiNjc1MGQzYTBkZGJjMDNiOWI5OGFjYjI4MWQ1YWI5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTVmODBhZDNmZTRiZjI5ZTViOTBkMWE2NzBlOGEzNWQ3MGEyMGFjZjRlZTg1ZjM0YWU3MmJlZGU1YjE1ZWNmMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDZkNWQ5N2U2MjljOWY5MzNiOWQ0M2U4MjJhZDcyYzUzNDI5ZTk3ODU2ZjA0NTdjM2UxY2I2ZTJlYWFhOWEzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDk0ZmMwYzE3M2QxZWMzZmM1MDFkN2RmYTkyODU1MDFjNTI3Y2ZiNDcxMjU4M2RhM2NjMzYxODA1NjZiNGJlMyJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/views/account_picker_sheet.dart#L20-L26",
+          "version": "repo-lines-v1:sha256:417556f3f855b75c3b6ed5be19bce66ed265b23b35f0e5bd032d0078e860a953:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVlZjAxYmMwOGRiYzNiNjNlNGU3NWVhM2QyNmE1Yjk0MTg5MTg3N2UyN2FkODkxMzI5Yzg0MTFkN2Q4ZGM0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTQyZmQ0MDk3Yjg2NjIxZWViYTdkZTM0ZWYyNTZlNWIzOWE1NmI4NjJlNzQ3MTRjNmE4NmVlNDM4OWJkOTNjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjU3MTM2MjBiY2YzNTUxN2VjZmM0NzkxOTNlOGVlZWJlMjNkZmZlNmY0MzM5YTE3YzliYmYyMmNhYWNhMzRmMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0cf695346fbc48bca3307f4e349f5bba",
+      "statement": "Two pre-existing local copies of the same 600dp sheet switch live outside `showAdaptiveSheet`: `showManageAccountsSheet` (non-dismissible in both presentations, dialog capped at 480 x 560, sheet at `heightFactor: 0.75`) and `showAnalysisSheet` in the Analysis charts sub-slice (Analysis card colours, 32% scrim, dialog `maxWidth: 480`).",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/views/analysis_sheet.dart#L15-L22",
+          "version": "repo-lines-v1:sha256:ec27bf106067791e1e3b0c36ad8acd58a2ac39b4f9c979403f39ec8049f76fba:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmIxN2FjNGNkNTRiMzA2YzFkNzc2MWZmNGI4Mzg1MTdkZjA1ZTZiYmJlZDMzZGMzZGE3MjZhOTRlYmQ5YTljNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDI1MWRmMzMyODE5ZmMxMGVkMGNlYWRmOWRlNmM0NjAxM2UwOWViZGZhYzAxY2QxMDQ2NzRmZTA0MGM3YjMzNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzVjMGIzMzI3YmU0YmRiOWRlMmMxZjRiNmVlMmU3MjhiYTQ4NTFmZDk2YjNiOTQyM2U5YTk0NjU3MDFjZDNiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTFiNDdhZjEyMWVjZTRmMTI5ZWIzYjNjYTI1Y2ZjZjJhZDYyMWMwNTU3NTc1NmU5NjA0MjE1N2IyNDA1ZDE3NSJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/views/manage_accounts_sheet.dart#L26-L52",
+          "version": "repo-lines-v1:sha256:6bdcb183959309a8d7044682e0301e1ab58719a75bce3bc409d1797d7b55dc06:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhZTQ3NjY0MjFlNzY5ZGFiMjY1OWE5Y2U5MDUzNDY3ZmJmOGI1ZGY5YWUxZmIwYmJmOGI1N2YyMDI0YWE4MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxOTc0YTQ3MDc1NWQ1ZWI3ZWFlNzcwZWYwNGJmOTUwYmQ3M2UxYjJiY2ZkMjBkYTg1MjhmMWQ3Zjg0MmI3NWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlNTFmYzcxMzUzNzk5MTZiMDI2YmYzNzcwZTNjNjYwYjE5OWQyZGZiZjVlYzdmYjVhMzQ1YmI4YzI3ZGFiMjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7fa0876698e468aaadc718053094b1c",
+      "statement": "`RecurringRulesScreen` holds the only in-screen layout switch: at `MediaQuery.sizeOf(context).width >= 600` the create action moves from an extended `FloatingActionButton` to an `AppBar` `IconButton` and the FAB is removed.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/recurring/views/recurring_rules_screen.dart#L60-L84",
+          "version": "repo-lines-v1:sha256:b55c3afe5e85a862e3ec476176f737894ce8b9be101164c721ab5b914df5b3b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5YmQxNzQ0ZjQwMmVjNWM4NGQ1ZWQzNWYxZTQwZThlMTA2ZDNjYzJlNTgxOGVjYzBiMzQyNDQwYjhhYjdjNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1MmU1ZTdjYWVmZWQyY2ViYWVhYzEzYTc1MTE3ODBlOWE2NGMwYjYwOTdjOGMyNTZlNzRiYmFjYWNmOGIwZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlYmJlMDIyM2YwMmNkMGUxYzk2MDRhN2NkNWU1Y2FmYWY5ZjUzNDQyNGQ1ZWZiNTlmYzU0YTY1NjRmYWZlZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmZWI1ZjE1MGYwOTRlZmVlZTdiNDAyMzM3OGE2YmVjMTAyNmRlNDUxMGVhZDhkNzY0YmQ0NjQ0NTkwYzJkMGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_028c2f391cff43f79f50553bb82dfa7d",
+      "statement": "The only sanctioned reuse points for the breakpoint are `_AdaptiveFormRoute` and `showAdaptiveSheet`; adding a new breakpoint, an in-screen layout switch or a list-to-grid conversion requires changing `PRD.md` first, and Home stays single-pane at every width.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L189-L195",
+          "version": "repo-lines-v1:sha256:9f21a4f86bd03af4f3f71d735edc781ede9a9ed7963fcfba5029ec5b689ab50c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODUwMWQ5ZDY2NTI1ZDQ5ZWRjYmY5MzJlYmRmOWFlZmE4YzZlYmRiNDczMjNkMDRhYTg5MTY3NDQyZmM1MWMyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2M3ZWQwZGQ0MzY1ZmJkOGY3YjFmNzE0M2Q5OTE1OTFkYzdmZjJmMWE1NjdkOGJjMWEwYWIxOGJjMzgzMDE1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTg1ZGYyYTEwNTBhZTgyODhjNDMxMTc5ZmQxN2JhZTRkNTNlM2EwYTI2OGMxNDVmNTk3NzM1OTZmMDRhNzMxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzNiYTU3M2ZjZWY1NjMwMmJlZDNjNjNjMDAwZmEzNmMyZjZhMjVjOTcwMGFjMWJmZDA1NWYxMDIwMGM1YTc4NiJ9"
+        },
+        {
+          "resource": "repo://PRD.md#L1273-L1290",
+          "version": "repo-lines-v1:sha256:fa86b503a60c50706e92f93d726a6ca8c67ab0bbe2cf099b5ed3dd893a3d5c92:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwNGEwMjMxZmUxZjY0MWE5ODhlMWNmZjExZmQ1NDc5YmY2OWNkOWUwMmUxZDVkNmMzNzIwOWM3ZjJkMzZlNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkM2YyZTIxOGVkMGQ1ZDMyM2YxNjVkYmJiMmQxOTU2OTBkMzc5YjRlNjg0ZGNlMDg0ZjdkOTU5OTdlZjA5N2QifQ"
+        },
+        {
+          "resource": "repo://docs/architecture/ui-and-layout.md#L17-L31",
+          "version": "repo-lines-v1:sha256:3a598e034601e9580ca57a3c1228f5c5302b52a640b57eb318fdbf44b382620f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2MGExMjRjYzg5ZjRmOTdmNjczOTExYzFkOGY0ZjE4Nzk5YmQ1MmMwMGQ4NjZkOTBjNjJmY2MwNDA3NDA1YTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiM2JmZDllMTM5OTM2NjM1MDQyNTNhMWE0MzNkODMyYWM0MmIxN2Q1N2U3MTdhMWIyYzU5NmMzMjc1YzA4NDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4ZjRjNWQzZmY1YzAxZGQ3NDZlMDFiMTZmZDg0MjM2ZWRlZmM5NjJjNmIwMGI3NTFiNmRiOWRiMThkNjBhZWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_07da3ff040df4128a01c407bdbc92625",
+      "statement": "`showConfirmDialog` shows a Cancel / confirm `AlertDialog` and resolves to `true` only on the confirm action, because Cancel and a barrier dismiss both fall through `?? false`; `tonal: true` renders the confirm as `FilledButton.tonal`, which the delete and restore confirmations use.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/core/widgets/confirm_dialog.dart#L1-L37",
+          "version": "repo-lines-v1:sha256:c74a59ba849a12fb14a749be805a2b17070538ffc140075f42b9a399fec02b22:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiMzFlN2YzNTczMTM5NGQzODNjMGNiY2EyNjI2OGM4NjU1MjhlNzRlOWU2MDNkZGQ2ZWFiYTY4NmM0Y2E3M2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/categories/views/categories_screen.dart#L200-L212",
+          "version": "repo-lines-v1:sha256:4bb728785d12a6eaae5bdd21c283aaf7e34c2c067dcf633583b5ff3a2364a01b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NDFhZmM3YWQ3NWNiNDk4OWEzNDc0OWFhNjk0MjY2NzEwNTQ0N2Y2MGFlOGUyYjllMTUyMDYzYTBjZGE1MzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1MjgxNTBmNTk2Y2IxNGRlYWRhZTcxZjc4OThlMTkyNDU0MWM4MzliZDEzZDFjYTMzOTY5ODRiZmVjNDZiMjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_060990d3b2504e72adc5ceffe1737bed",
+      "statement": "`showUndoSnackBar` on `ScaffoldMessengerState` clears existing snackbars first, then shows a `SnackBar` with `duration: kUndoWindow` (4 s) and an Undo action with `persist: false`, which is required because a snackbar that carries an action otherwise ignores its duration; it returns the controller so a caller can close the snackbar itself.",
+      "evidence": [
+        {
+          "resource": "repo://lib/core/constants.dart#L5-L7",
+          "version": "repo-lines-v1:sha256:3e603396aff41fa60bd0c84ba5c4df78c9413f28c6ebed88ea1661636c9be1dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYThmZGQyMmM4MmU3ZTc3N2NkMGUwNmZmYWY3NTkzM2FmY2FiZjgyOWJjYzQxMjA2MTcwODZjMzMyNmU1YjZmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWZhZDk3MmZjNjU2MDQ2YTE1MTE4YzcyNjE2M2ZkYzgxY2FkZGRiMjE3N2QxNzM1OGQ0MWRhYWVmZTk0ZDYzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGU0MTJiYWI0NDk3NTE2NzljOTNjZWNhMjdkNDdjNTQ1NmQ3YzIzN2MxYzE5NzJjOWIyNWQ1ZTE1YTUzN2FkYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://lib/ui/core/widgets/undo_snack_bar.dart#L1-L26",
+          "version": "repo-lines-v1:sha256:a41a51feaf1c21d7bba3af0b5b92db162a06eafdf985c28be8846c7a54ba2376:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiMzFlN2YzNTczMTM5NGQzODNjMGNiY2EyNjI2OGM4NjU1MjhlNzRlOWU2MDNkZGQ2ZWFiYTY4NmM0Y2E3M2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_45b2764148f24c6891685800ff51c2c4",
+      "statement": "`RedirectToCenter` is a `SingleChildRenderObjectWidget` whose render object re-dispatches a press that lands inside its box but misses every child hit target to the box centre, which is how the calculator keypad accepts presses over a key's whole grid cell.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/core/widgets/redirect_to_center.dart#L1-L26",
+          "version": "repo-lines-v1:sha256:c77669e3120ea84ea65f95970dc91cbb806cee47ba77ca85ed697aa042289b67:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2MDJiM2I4MGNkODRkZGM1NTI2M2E2OTBjNzE5MTk0ZWRhZTA4MjhhNmQxMmZlMjRiM2NjNmJlZDFjMjdmMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b244033b05cc47128f53978804b28946",
+      "statement": "`PendingSnackBars` is mounted once in `router.dart` above `AdaptiveShell` and is the only widget binding `PendingController`'s effect listener, so approve/skip failures and the skip Undo still show after the listing screen unmounts or on another tab; the Undo follows the controller's `skippingId` window so a late failure queues behind it instead of clearing it.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/router.dart#L147-L155",
+          "version": "repo-lines-v1:sha256:68709b63f8c542cbf57a0dd9de717b616b9d3912ceddf3aafd91491475d3430d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmI2Y2EyNTQ0YTFjOGRhYTkwNmU2OWFlZTU1NGU5MDNmNTY0MTA4ZWU0NjE1YmYyZWRjOWJmYmY0YTJmY2ZkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTIzYTZiMzNiOTViNWI2YTY3OTZiOTMxMWE3OGY3ZTI3NzVkN2U1YzA5YjUzOTIxOWMwNTQ3MDI5MGJmY2EzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTM1ODIyNTFhZjY2NTU5ZjIwOGM4MTc4ZWJlNjU0MDY5Y2U4MzllNjBhZjc5ZGM3OWE5MGE1YTc5OWFiMjgxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWRlY2VjNzRlYjRkOWU5Y2RkNGE1MGEyZmZjZDVlNTNlMzAwYmI3NjFmNDUxMDExZjY5MDM2Mjk3OGU5Y2JkZiJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/views/pending_snack_bars.dart#L1-L102",
+          "version": "repo-lines-v1:sha256:8c93c468471c1a5ed5aceea5f4016e518adf0f70b036227cf99d6dce5ecd7e31:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkMDk0ZGQ1NmMyZWMyZTBkNDkzZDg5MTg4Y2MzZGQ2MDVmOGNlN2I5ZTdhNmZlZWFkMTk4NGE3NzQ3MDgyZjZlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhYTFkMWE2MzM5MDIyOWM3OTgzNDdlODNhMDQwNTQ0MWM5NDAwMDM1Mjg0YWQxNjhjMWJmNmNkZjFkNzBhMzcwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_8cc769c5d284427aaf4f7544bdb8c14a",
+      "statement": "All scrollable regions must survive a 2x system text scale, and fixed-height widgets clamp at 1.5x with `MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.5)`: the calculator keypad's key labels, the splash day counter, and the Analysis app-bar title inside its fixed 64dp toolbar.",
+      "evidence": [
+        {
+          "resource": "repo://PRD.md#L1351-L1354",
+          "version": "repo-lines-v1:sha256:3e6f0995178677b742aa33a900a4e8df5e63458a7f735d5dc872f5739a4f1df8:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjBiMmMwYzA3MzgwMzIwMzMwNmM1YmJhNTQ2MjcxM2I1ODQ4ZjJmMWMzZWU0N2Y4YjQ2YmI2MGMwZGFiNWY1YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTBhNjI4MWEwM2YyMGFiN2E3YTAyMzcxMWFiMzE3YTg5ZTQ1ZTg4YjczMGM4NTI4MjUyZTFiODI5Y2FkY2Q1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmM2NmY2YTcwMzM0NGQ0Y2JjY2M3YmQwZWU4MGQ2MTAzYjI5YjAzNGYwMmJkZDYzNzQxMDU2ZTdhNjcxZjBlYiJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/views/analysis_screen.dart#L166-L188",
+          "version": "repo-lines-v1:sha256:4e0264e7ac36b14377bd708e66c90fc20b54e13382c14cb16ab36b99ecdde064:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzYjJjNzQ1YjY3MzExOTMxOTI1MGI5NWYzOGY2YTcyOGEzMzNhNTlkZTBjZWE2NzFlYmFhZjk1YzU4MWY5YzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlOWI4ZDc3Y2U0OWQ2MDVjMjMwZDg1ZmU1NDViYTM5NDRlOWY3NWU5YzllZjQ4MjhjOGRmODZlMjhkMWFlMWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhZjAwNzYzYmU5ZmYwN2U3YzFjNTdkYTNmMTg0ZThjZmIzYTNjMjBkY2JhZmM5YTI3Mjc1NWIxZGM2YWU5NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5MWU4MmQ5NzJhNGNmNjBmNTFmYTQ5OTg4N2NmYWNiZjM2Y2JjYmVhNmI1YzZhNDI1OGFiOWE0ODI4NTNmMWMifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/splash/views/splash_day_count.dart#L13-L45",
+          "version": "repo-lines-v1:sha256:d5c6e74a450328a82ac60928c086926cd4de709ab2b55bc1fcd378ff5a34bed8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkOWFkMzM5ZDg0MWJmMTE4NjBjOGMwYjdhM2QwNWY5MGY4YjhiYWRlMWE4MmE4NmRiMjI2N2QyMzg5MGQ5MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNDhhZGY0ODRlNjcyZDIwYTdhMjM5NzIyNjk5OTg0NjdmZTI5ZGIyZmRlYzc0MzJiNTc1ZDFjNzZiNzJmZGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjODdjNDQ3OTM3NTIxNmU3OTNiZDc0NDQwMjY5MDM1MzU0OTE4YTFmZTFmYjRmOTZiMDdjZDFjOTI0Y2E4MjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiMTUyMzE3NTFiZDEwOTZjYTA4MTNkMmVlZDUzODVkNGY0OTg2Yjc2N2YwYTAzYzlhMTJmMThjOTJkMmZlYjYifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/views/calculator_keypad.dart#L296-L303",
+          "version": "repo-lines-v1:sha256:b71d1e90d3c3c631db2516dbe485af107ca50ad4475295bf37acd593c28dcfc4:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFiNWNjYWFiNDYyZTUzNTYzZjE1NzkwNTAzYjkwZjVmYjFlOGUwZGNjODVkYjQxN2U1YWNhYzY2ZDcwNjQ3MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDQ1Mzk1Y2NhODYxN2M3OWU3MmI0MjMwZWUzMTkzMTdkNTBjMTM3MDc4MGNhMDFiZTA1OGZhNWNmZjJhMDM0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzAzMGZlMzdlODAxNDQzYWFiZmFiMTU3ZWI3ZjFkYzRiNTI0NTU4MDg0NzQ0NjM3NGM3NDQ5YzVkMDdiZjcxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzBmZDE5MjhkNTRlZWUzZmVhZWIzMjVlOTE0MDAyODRlNGIwMDEyNTQwYzliNmNhYzFmZGQxMGU0ZDk3MjdmMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ea4b077c3554c03850a1ed7f013abde",
+      "statement": "Widgets that can reflow do so instead of clamping: the Home summary strip stacks each label/amount pair when `textScaler.scale(1) >= 1.5`, and the Home FAB row is wrapped in `TextScaler.noScaling` so the icon-primary pair never overflows; `FittedBox` is not accepted as an escape hatch.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L129-L129",
+          "version": "repo-lines-v1:sha256:43bfa5254cae1be76925d8bc496af8ab2c2e611f9093bf2599a2873ee09d360d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDNiZmE1MjU0Y2FlMWJlNzY5MjVkOGJjNDk2YWY4YWIyYzJlNjExZjkwOTNiZjI1OTlhMjg3M2VlMDlkMzYwZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDNiZmE1MjU0Y2FlMWJlNzY5MjVkOGJjNDk2YWY4YWIyYzJlNjExZjkwOTNiZjI1OTlhMjg3M2VlMDlkMzYwZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQxYTNkMDQ1ZTMyYmQ3ODJkOTBlNWJjNDRiZmZmZjlmNDJhZmY1MWUzZjg3OGQxMTVkYzFjYzYwYzhmYzk1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjkzODJiOWE4MWEyNjY0ODRmNDYyM2FmNDFjZWY3MDAyZjVkYTdjODczMGZiYjM0NjVjMmE3NWEyOGMyNjRmYyJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/views/home_screen.dart#L180-L190",
+          "version": "repo-lines-v1:sha256:895d305aef62e53ab1c3821e99d28f6dc87fc3f723fa977b66358d1cee57edfc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NmYxZDU2MjVlYmVmYWQ1OWFiMWNhMDIzZGJiOTZmN2QxY2U5NjZhNDk5ZmY3MzJiYjgzNTI0NzI4Mzg5OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2YzVjY2M2ZGVmOTE3NzdmYWQzOGUxZmEzNDAwZTJiOTkxYTk5ODQyMDBlMzI4ZDg1YjY1NmZmMDdkNjNmMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlOGY4MTFlMjQ5ZmE1Y2I4ZGE5ODcyZTg1NGJmYmM3YjAyZmVjNjg3Zjc1NDg1Njg0NzQ4OGFmMGI0MDMwZmUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/views/summary_strip.dart#L312-L318",
+          "version": "repo-lines-v1:sha256:08ac402f500df989a89d1028b22fae85659c4501ee479cab6e3c54f3ca4d350d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjYxM2RjNjcyMDQzNzU2OGQzYWY5MGYwOTdjYmI3ZTE4Yjk2NzE5MjIzNzQxNjRkMzA1MzkxMGNmOGUyYTc5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjFhZDRkOWVlMzE1MTE2NzRkYjMxZTdlNjk2Zjc0ZTE5MWZhNTVmZTc0ZDYzN2EzNzkzNzBmZDk3MTMwZmQ4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGZjMGY0OGQ5ZTliMWE4Nzc4YTg3ZTYyMjZmMmZiMmJkOTMwNjBjOGYxNGVmMDMwODMyYzFjMjFmYThiODlmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGIxNGJmNDBkNDdmNzg5MDMxNDRkZmM2NTJjYjM0Mjk3MjJiNmFiYWM0MjZkZThkMmZlZWEyNDA1ZjgxZTZmMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b73bae16d6b46b8aa62c2eb2f3af5f1",
+      "statement": "Chart text layout measures with the ambient scaler rather than assuming it: `charts_summary_card.dart` and `daily_bar_chart.dart` lay out `TextPainter`s with `MediaQuery.textScalerOf(context)` (and, for the bar labels, `MediaQuery.boldTextOf` and the locale), and the bar-label placement is memoised on the resolved labels, rod width, style, bold-text flag and text scaler.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/views/charts_summary_card.dart#L170-L195",
+          "version": "repo-lines-v1:sha256:4633978849b4ccb37149af7f5dd7b83706b01be1ad0e4078b3d1f249b665c721:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjMGQ4YTAzZTNkYTAyYzcyOWNmM2FkYTEzZTRjZTc5YmMxMGU5ZmQyZmNkNGVkMzU4MTk5NDM3ZGU1MDNhMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3NzYxZGEyZmU3MzkzMjg5ODRhNTg5ZWQ3NzlhMjQwN2I4NDA0NmQ2ZjJiMTZjYmI4YzNhNTVkM2QzYzVmNmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjMjY2N2NlOWRhZDI2ZTQ0NmM5ZjVmYjgyYmRmMjI2ZDE4MWNlZjQxNWEyZmQ2NGM3ZjU0NTg2MGIzM2UyYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyMGRjNWNhY2QzMDVlZTBjZDU4NmUyNjVlMGFlNmQ0ZDhiNzM4YThkOTM0ZGJmYjg2YzQwNjUwNTBkMWE1NzcifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/views/daily_bar_chart.dart#L244-L298",
+          "version": "repo-lines-v1:sha256:fe48d096b06c53fa87840aa0e11a72013b608322af3e21ccc5b0ffda86597bb0:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MGFmMjNhYjA3MDdkZDAxMjE5ODMxNjM5ZjdhMTE0MWI1OTZjNTAzODI1NGQyMTdhZjUwNWZmMGJkN2FhODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmNDljODQxNTFiMTJmODJmOWI5ZTQyZDRmMmZjMjVjNzRhNWY0ZWI3ZmIwNTFjMGQwMDFlMzA3Zjg4NjM0YjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjOWJiNTI2MzliYzgwNmQ4NjYzY2E0OWYxYTg5NTRhNDY4ODI0OTU0ZmM1ZjUxM2NmZTQxYWE0MGEwNzg5ODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3ZjQ1MmExMzY5MTk3YmZiNzM5Yzk4ZmNhMjFjMGRlNWZhYTVlMGE1OTQ4MzRjOTBjZmI4OTllNGI2OTlmYTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_68f4182070c649a38724905fcc4437a9",
+      "statement": "User-data lists render lazily or are capped rather than bounded by mapping rows into a `Column` inside a `SingleChildScrollView`: `PendingSection` collapses past 5 visible tiles behind a \"Show N more\" toggle and `SelectedSliceItemsList` pages its drill-down rows 50 at a time.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L127-L127",
+          "version": "repo-lines-v1:sha256:6ec43c64299e9aa066145d93699aef5cbab61302eb7ad658630cc62c22e11b0b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmVjNDNjNjQyOTllOWFhMDY2MTQ1ZDkzNjk5YWVmNWNiYWI2MTMwMmViN2FkNjU4NjMwY2M2MmMyMmUxMWIwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmVjNDNjNjQyOTllOWFhMDY2MTQ1ZDkzNjk5YWVmNWNiYWI2MTMwMmViN2FkNjU4NjMwY2M2MmMyMmUxMWIwYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDFmMjllNGFhODQ5YjM4Yjc0ODgyYjQxMjc1ZTk1Yzg2Mzc1NDE3MjBhMmFhYWRmZDE0Yzc3YjY4MzcwZTc1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjY5MTc2MzMyYTljZGNhY2VjNWRlMmRmY2Q2MDYyZDgxYzc4ZDk3MzNmNmE0ZWUyMTU5ZWM1OWYyMTExNTQ3MCJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/views/selected_slice_items_list.dart#L37-L37",
+          "version": "repo-lines-v1:sha256:94e7a5668b9f3a9fb3394f7cc2566535664476229166d54231a046e6f52a4b58:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTRlN2E1NjY4YjlmM2E5ZmIzMzk0ZjdjYzI1NjY1MzU2NjQ0NzYyMjkxNjZkNTQyMzFhMDQ2ZTZmNTJhNGI1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTRlN2E1NjY4YjlmM2E5ZmIzMzk0ZjdjYzI1NjY1MzU2NjQ0NzYyMjkxNjZkNTQyMzFhMDQ2ZTZmNTJhNGI1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWU5M2ZlYTQ0YTM5NTJlODdiY2EzNDYwOTc3MGNhYTUwYTk2ZTExZDNkMGJmNDE1YjcyODEwZWY3MjkxNDYwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjBmYjc2N2EwYzYzM2FkNGRmMmQwNjFhYTlhMWIxNTBiZGQwZmNiY2UwMzQxYzU4NDAwNDAyNmY5N2FkMzA2YSJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/views/pending_section.dart#L36-L38",
+          "version": "repo-lines-v1:sha256:5fcae68ac3c427ce0b4d70cc196b5bfa27b89407348bae59b29a363d21b2de7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y0N2JiOGUyN2FiNmMxOTkzYzQ2OWI3NDlkN2JjZDJmZThjMWViNTEzMzFlODIwNTY3NGE1YTI4NjM0NDQ0NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmY5MDY0MGEwNjcyOGU1YmMwODE5OGZjM2UzNGY0MWFiZDZiOTRhZmIwOGIzOGE2OWJjZjlhOTg0YTkwZTRkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTc1MjhmMzQ4ZDg4Y2FkYTBmNzlmNGY1Y2I2NTU0OTMzMDNhMmE0ODJmNDVkMWQ2Y2Y1N2U4OWU0NWMwNGIyZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDA5N2QyNDk4NDEyMTRhYTYwZDA2MzYzNGM2MTIyY2U3YTk1MDZlYWJmM2MwYjA0NDAxNmM5ZWE1YWQ3Yzk5NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c10b9424e8b84d7280c97a2e3a88c84c",
+      "statement": "No `itemExtent` is set on rows that contain text and no grid uses a fixed `mainAxisExtent`; the text's share is derived from `MediaQuery.textScalerOf(context)`, as the category picker's tile grid does with `mainAxisExtent: 70 + MediaQuery.textScalerOf(context).scale(18)`.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L128-L129",
+          "version": "repo-lines-v1:sha256:95d4f11ab366b7e0c762a746ab382a58c300a22126e2228f1a050e3c12e8e059:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDZkZDVjNDJlNjNjM2FlMWZkMmViZWUyMDEwMTBjMTE0YjQ3ZWMxMjY3NWY3N2E1MGQ5YWIyNmUwOWQzOWFlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDNiZmE1MjU0Y2FlMWJlNzY5MjVkOGJjNDk2YWY4YWIyYzJlNjExZjkwOTNiZjI1OTlhMjg3M2VlMDlkMzYwZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmMxM2MwYjU2ZGIyMjI3MDlhZjIwZTMyNjZmNmVhYjc0ODk1YzY5M2E0NDI2ODNlZjNkY2QyNzMzYmY2Mjk4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjkzODJiOWE4MWEyNjY0ODRmNDYyM2FmNDFjZWY3MDAyZjVkYTdjODczMGZiYjM0NjVjMmE3NWEyOGMyNjRmYyJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/categories/views/category_picker.dart#L128-L133",
+          "version": "repo-lines-v1:sha256:919e2fda931f2d440931fb2d7634e8a7b339997029b7acdc7b315dfb2c2ca9c3:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY2OWRkNjUyOWU0NzcxNDg2NGU1NzllNjAwN2Y4MjBlZDU5YmNlZjQ5NWRkNThmZTdhODU4ZmRkMjE1MTEzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTllNDg5MmI0OWYzZjAyOTJmNDkzMWU0MjFhYWUwM2U4ZDE2OWU5MmNlM2FlZmU5OTFkNTkzOWVkMWMyNjk0NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWI5ZGE1NTk5NzgxNzk1NmZhYmRhMTM1Y2JlNjRhZjcxYjdiZDJiYWJkMjFmYjQwMzcxYmRhZjVjZTBlYjc0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzA1MjU4ZWQyNjk4ODZmMDdmZjE4NDZiNjYzOTNjMWJlOWJhNWM5YTkzMWE1ZmQyODNlNjljYjE2OGUwYjNlMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e37a5039d3ff4b4b8688b63e0fc46653",
+      "statement": "Each animated fl_chart gets its own `RepaintBoundary` because fl_chart adds none: `CategoryPieChart` is wrapped in `charts_section.dart` (`_pieKey`) and `DailyBarChart` in `charts_trend_card.dart`, and no others are added without a DevTools repaint trace.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L138-L138",
+          "version": "repo-lines-v1:sha256:a0a81181f1491645a8272674bc9faf84d35bd03835db364080e7b46b93f674c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBhODExODFmMTQ5MTY0NWE4MjcyNjc0YmM5ZmFmODRkMzViZDAzODM1ZGIzNjQwODBlN2I0NmI5M2Y2NzRjMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBhODExODFmMTQ5MTY0NWE4MjcyNjc0YmM5ZmFmODRkMzViZDAzODM1ZGIzNjQwODBlN2I0NmI5M2Y2NzRjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzRiODc1ZmRiNDA1YjA5ZmE2YjU2ZjhjMGNkYTQ1NjU0ZjUzYzYwODRlMzM4MGZjZWQxMGI1ZjA0NWQ4N2QyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzE5NmI2YzAzZmI2MDUyYTc2YjE5Njk3MmQ5MWI0MjMxZTkxOTNkNGEzOTkwZjA0NDkxOGUzMDNhN2ZlMzZlNyJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/views/charts_section.dart#L641-L655",
+          "version": "repo-lines-v1:sha256:334ed6ec18ce6178ed1e2448d21ff5277e246145b8ad8a0c34ce4eadce7a658c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3NzYxZGEyZmU3MzkzMjg5ODRhNTg5ZWQ3NzlhMjQwN2I4NDA0NmQ2ZjJiMTZjYmI4YzNhNTVkM2QzYzVmNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwZDlmNzM0YmU1YWEwMzkzNWM0OTliNzE0MTEzNTVjZWZhYzJhMmJmNTc5ODllMTI0NmQzNWE3MzUyYzdlOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliNmE3ODVjY2Q4YmUyZTQ4ZmQ2YzE2YzRhODFkM2VkNGEyODM2YmM4OTc1ODJlYmI0ZDE4NzYxMzE3ODY4MGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4Y2JhNDg1MDk0MmFjZDk1ZDkxY2ZiNDI2YTgyZmZlZDc4NWZjY2Y2MjI1YzcyYjhlZmFjMTFjYzU3MzQ0NjIifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/views/charts_trend_card.dart#L159-L172",
+          "version": "repo-lines-v1:sha256:ae6c40fca88c66c5480811809dcac6bd60405159d6c94d9bac7ba969df6a7219:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ZThlYTE2ZWYzYzY4MjIyZTlmYTNiZWQ5YjIzY2Q1ZGQwZmQ3NjQxMTgyZjVjMzIxMzlhOGE5YmYwZGE2YjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3ZTkzYTBkNmMzNzE1NGM2OGExMjJiYjkyM2I1NGY2NmVlNWNiODM0NDliOWViNGIyZDQxMjg4MGJiY2NjMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5YTUyZmM4NzlkYjU2NDZkNzA4NTNjZTUxNDVkY2MxNzAyMTUxMmZlNzkyNjEwMDJmNWI3Mjg3MTJmNTdiZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkYjNlN2NkMGMzYTYyMzA0NzY2ODE2MWQxMDRlOTlkODYyMDljYTNlNzc1NGEyNWIxMTlhNDkwNzg3ODA0MjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9033dc1b39e34e99a707549446ab8724",
+      "statement": "Display/l10n helper functions stay with their feature slice's `views/` folder (`category_display.dart`, `account_type_display.dart`) rather than moving to `ui/core/`, and `lib/core/` holds no widgets: only the theme and the shared widgets live under `ui/core/`, with the theme import-restricted by the `theme_stays_pure` rule in `import_analysis_options.yaml`.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L174-L174",
+          "version": "repo-lines-v1:sha256:ef66f0529545dfcfeeda8a7b9a02623059b575253323befe7836fee819cd4d19:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY2NmYwNTI5NTQ1ZGZjZmVlZGE4YTdiOWEwMjYyMzA1OWI1NzUyNTMzMjNiZWZlNzgzNmZlZTgxOWNkNGQxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY2NmYwNTI5NTQ1ZGZjZmVlZGE4YTdiOWEwMjYyMzA1OWI1NzUyNTMzMjNiZWZlNzgzNmZlZTgxOWNkNGQxOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGRjNGY2NjQ0ODU2YTNhYmQ2YzE4ZGM4ODcwYzc0YWVkYzUxODdiOGIwZGVlYjI2ODhjYzRmMTU5MThiNWNhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGVkNWYxM2M5MWFlYjVhOGM0YmJmNmQ1Y2U2M2MzODZhYWQ2MDMyNWZmMjBkMDZkM2ZjZTA5YzEwNmI3YTAzYSJ9"
+        },
+        {
+          "resource": "repo://docs/architecture/layers.md#L33-L34",
+          "version": "repo-lines-v1:sha256:b55804228ab47c7e6b606d529dd268b37010b17b93e98d4fd6bcf8a56061f0fc:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQ2NmRkMGNhODZhNWU4NjNkNmNjZjZlZmIyNDgyMGI2ZTJiZWQ4NTU3MTEwYWI0NWVmY2RlY2M2YzlhMjQzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY2YmEyYTRlYTE1NjhkNjZjZjEwNjRlNzhhZTdiNDFjY2UyNDRhZmVlOGEyYzIzNjNlODg0ZDk0N2ZjMTVkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjY0YWRkMDk1NzFiOTE1M2U2ZTA1Y2Y2MDRlMTQ4OGQ1N2U4MWYwZGM2MzRiMWFjMDJiYTg5MTcwNWVhMTg2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjllZjg0ZDE1MjdkN2Y5MTkwYWIxYTQyYWQwZTEwM2YzY2M1MDE3YzM0YmU2Y2Q2MTA1YjkxOTdjNTgzMDdjYiJ9"
+        },
+        {
+          "resource": "repo://import_analysis_options.yaml#L188-L200",
+          "version": "repo-lines-v1:sha256:924748dc87f5598ee5c6575683f8927998fd2fcd08501c193271cc33b52c6279:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzN2E1YzYzMDE4ZDMwMWUyNzJlZWU4ZDI0MTg1NTU3ZTljNzlkMzNhMmZjZWRlYWFlMDQwYTA4MTFkNGZiMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2MzcyZGY1NmNjYmRiYTEwYmMwOWUyNDNlYTQ4MjVhOWQ5NDllOTM2ZTBhMmZmOTg3NDQ2ZTNlYzM1OTNjMmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiNzgwMjlhZjAwYjU0NmZkNmIwM2MzYWY0YmYzZGFlM2FhNTdlYjU3NTA3ODBlOTNhM2Y2NmU3NmIxZmQ2NmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwMWM5MzY4MWNkNmQzODEyZGRjMmM0NDhjNTBlNTZhOWFhMWEwZDVkMTFjOWYyMWU5NjNlNGQ0N2Q2Y2Q0MzAifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/categories/views/category_display.dart",
+          "version": "repo-file-v1:sha256:34ac9963a57d09920f26e844158df26558beba4784959c3990aeeeec2a8358b5"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2543ae0f3eb4fdf9e42ab4b4a29d8fb",
+      "statement": "Ledgerly UI code imports `package:material_ui/material_ui.dart` (and `package:cupertino_ui/cupertino_ui.dart` where needed) rather than the deprecated `package:flutter/material.dart`, so skill samples that use `flutter/material.dart` do not apply.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L168-L168",
+          "version": "repo-lines-v1:sha256:71f9d0eec86a145c242b895d3e933ee1b1da89dd99a04283718d5898fa82a85f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzFmOWQwZWVjODZhMTQ1YzI0MmI4OTVkM2U5MzNlZTFiMWRhODlkZDk5YTA0MjgzNzE4ZDU4OThmYTgyYTg1ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzFmOWQwZWVjODZhMTQ1YzI0MmI4OTVkM2U5MzNlZTFiMWRhODlkZDk5YTA0MjgzNzE4ZDU4OThmYTgyYTg1ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjlmZDk3ZjkwYjUzMmM3Y2JmYzJlMWNiMGYwOWE1NTg2MTI0OGUyNTBlMjIxODM5NDc1YTA2ZWU1OTI2NjlhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODEzOTVjYzM4OGNlM2Q0MTBkOTc5MTg3Y2VkY2EzMjYyZjRmZDc4MTg4NjgyMmJjYjMwYzYxOWYyMjIxYmVhNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe34b71166d84ad6ae9e9aeacdbb5386",
+      "statement": "The breakpoint and text-scale contracts are enforced by widget tests on both sides of 600: `adaptive_shell_test.dart` (400 vs 900 dp), `adaptive_sheet_test.dart` (390 vs 1000 wide via a `MediaQuery` host), `router_test.dart` (`setSurfaceSize` with `/home/add`), and 2x text-scale cases built with `textScaleBuilder` from `test/support/text_scale.dart`.",
+      "evidence": [
+        {
+          "resource": "repo://test/support/text_scale.dart#L1-L10",
+          "version": "repo-lines-v1:sha256:1d7903a74205bc1fb0a2a364bb2de81bcc735c6e7d8d9552a4be9e66c131dee1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmYzM1ZGU1NGIwYTU4YTMyMTFmZGIxY2FjMmFiZTg2NmRkMzJiMzI3OWZlMmU1ZWYxYzMyODI4NDhkODViZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/unit/app/router_test.dart#L189-L235",
+          "version": "repo-lines-v1:sha256:7b7c4f0d9a862b4b2ab1b3b801a0a2a2eaf5280953fa483f2e1886c002791c01:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0NTMxZWI1MGRhNDVmZWU1MzY2YWUyNGNiZmU0OGFmOWE0ZjlmZWY1MDRhYjAwZmZiM2MxM2E0ZmNlYWFkY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ZDdmODM2MTM5ZjdiZmE2YjBjZmYzYmUyOTdmMTM0MDMxOGU4ZjQzNTg2YTZhOWFjMjlhZTc1NGNlMGQ0NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkOGU2OWUwNTdmYzA2MDY4ZjBiMjQ2ZTViZWRiYmY2ZWFhNjBjMzc0ZDJiNjYwOWM5ODgxZGM4ZWZkNWJjMGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjNzJkYjdlYmM2MWRhM2FhN2FmYzY1OTM0NjRhNTE2NjIxYWQ0NjRjNjA3YmYzMDdlMTczY2EyMjJmNjA2NjAifQ"
+        },
+        {
+          "resource": "repo://test/widget/app/adaptive_sheet_test.dart#L1-L67",
+          "version": "repo-lines-v1:sha256:92b6da85c50bbde8e3ba400dbafe84539e8838be58a94f2597bba8a4e60cb3c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5NjU3NDljMGIyODdlMjNlN2ZhMWNhYmQ4YThmZTZkNzVmOWE1Yjg1MDU0MGMxNThhMGExNWE0YzhmYjQ5MzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/widget/app/adaptive_shell_test.dart#L44-L69",
+          "version": "repo-lines-v1:sha256:d17d19d4934565f76f52e44f9e22fffc9f782699d90dd184f9cc7480922b51aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNDhhZGY0ODRlNjcyZDIwYTdhMjM5NzIyNjk5OTg0NjdmZTI5ZGIyZmRlYzc0MzJiNTc1ZDFjNzZiNzJmZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2NWE1ODhmNGIwYjI0MWIxZDNlZGFiMjEwYjc3ODc5NWM2M2FjMDY0Y2E1ZTQ1MmU3MTIzNzViNDA3OTVmYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhNjZiY2E2MDllYjU1ZTA2YjExNWM0OTkwY2E0ODhmNjdiNWEzNjQzYTJmNGM4YzZlN2ZhNjhmNTU1ZWJhMzEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.0",
+    "at": "2026-12-17T07:34:21.773Z"
+  }
+}

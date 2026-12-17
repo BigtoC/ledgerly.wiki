@@ -1,0 +1,5 @@
+# Files
+
+- [In-app update check and APK install](app-update.md) - How Ledgerly finds a newer GitHub release per-ABI APK at launch, verifies it against the published SHA-256 digest, hands it to Android's PackageInstaller over a custom MethodChannel, and falls back to the system browser when it cannot.
+- [Exchange-rate fetch, cache and refresh policy](exchange-rates.md) - How Ledgerly pulls foreign-to-default exchange rates from the FOREX_API_URL worker through Dio, caches them as forward-only scaled-e9 rows, coalesces refreshes behind a single-flight guard, filters implausible values, and gates other startup work on startupRefresh.
+- [Google Drive backup and restore](google-drive-backup.md) - The optional Drive integration — the drive.appdata grant and account check, the VACUUM INTO snapshot upload with clone detection and pruning, the preferences-only due check, and the restore path that stages a checked, migrated file for the next start, rolls back on failure and restarts the app in process.

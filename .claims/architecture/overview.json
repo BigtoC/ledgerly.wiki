@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f8623cee853514982583ddb1fbafcec5d2e3cb70cc330cdf25018a1de21a6a39",
+  "claims": [
+    {
+      "id": "claim_525824fbd1c84365ab2e6918e0da5b91",
+      "statement": "Ledgerly is organized as three layers — UI (`lib/ui/`), domain (`lib/domain/`) and data (`lib/data/`) — with `lib/app/` wiring the layers together and `lib/core/` holding non-widget helpers; each layer may only communicate with the layer adjacent to it, and the rule is enforced at the import level rather than by convention.",
+      "evidence": [
+        {
+          "resource": "repo://PRD.md#L68-L70",
+          "version": "repo-lines-v1:sha256:706fdc855d96da899e3e2f8cad299b3354144a5d1db779c61c01ad1d75aa3450:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTEwNTFiZGUyY2MyM2MwN2JkNDk1MWIwZmEzYjdjZTM4YTI5ZGExMjk0Mzc2MDZjMmQ1ZTA1NjM1NDYxNWY1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjBmZGZlN2EyZWJiMmMyNTdjODU2ZmJmYWMxOWRlOGFmNjg3MjMwNzQ2MzU2OGU1OWFkNjMwNjE5NjQ2OGIxOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjMwNDEyYjY2NTY4OTAyNjdhNzQ3YjNjMmEyMjdlODYzZmFkOTRhNjNhZTA3MGMyYTM1MTE3YmE0ODNhYTJkMyJ9"
+        },
+        {
+          "resource": "repo://docs/architecture/README.md",
+          "version": "repo-file-v1:sha256:8a903d11d92061301516972ed3243a0416928d9e0a3019a89fc09e2d2d488b61"
+        },
+        {
+          "resource": "repo://docs/architecture/layers.md",
+          "version": "repo-file-v1:sha256:fd2184267719b8b5300e00dfa1ef0994f043b4c882c1469d85d10ded956b58e9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b180954ed8a94d6c94240fa098339f80",
+      "statement": "Repositories are the single source of truth: only `lib/data/repositories/*` write to Drift or `flutter_secure_storage`, and controllers, use cases and widgets never construct Drift `Insertable` rows, call DAO `.insert()`, or touch secure storage.",
+      "evidence": [
+        {
+          "resource": "repo://PRD.md#L98-L100",
+          "version": "repo-lines-v1:sha256:9aaee3aa918d812bf7610b73a08e3039d267c4dd1243628d4d2a7cca007ff0a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRiMDZlNmVlNjMxYzNhNTg1OTJiOGI5ZjUyMzY0NDI1NDg4ZTVjNWNiNjg5ZmY5ZmVmNjI1NDRjOGY5MjA4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjU2NjEwODdmOGQ4OTFiMmZjOGJhZTQ4YTI4Mzc2Y2ZhYjE2ZjllM2U3NGYzODlkZTZlZWFiODE3OTIxN2VkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDg0NDJlZGM4OTM3MWNmMTY1Zjk3ZDM5NTIwOWExNzNiYTFkM2FlNWY2N2FjN2UyMzY2NTMyYjkwZTFhZTM3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjZmZjg3MDA0ZjljOGI5NzcwNGViZDAxMmY3NzQ1NGU2Mjg3ZWI2MThiNjlkY2I3NjBjNTIwYzk3NTljN2FhOCJ9"
+        },
+        {
+          "resource": "repo://docs/architecture/layers.md",
+          "version": "repo-file-v1:sha256:fd2184267719b8b5300e00dfa1ef0994f043b4c882c1469d85d10ded956b58e9"
+        },
+        {
+          "resource": "repo://lib/data/repositories/transaction_repository.dart#L1-L4",
+          "version": "repo-lines-v1:sha256:606d7e6c4fc223a07b79e727d249a541e4668f979a0adb1a030b012f28730459:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjJkMTBmMGQyMGI4MTMwMWVhZjYyNjMxZGFjOTgwYmFiYWU2NzZjYjg1ZjYzOGVkMGUwNzgxNTJlNGE4YWRmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGVhZTExZTVjZjc3NjgwOTMxMWQ0Y2YxM2RlYzgyMDAyNWRmNDUwY2NkNWQ1ODQzMGU1ZmI5MmEyMjA0YzU1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTU3YTAxNjFkZmNhZmExZDA0YmE5YTA2NDhkZGI2ZGFlNzc2Y2U1NmRlYzZlZWYzYTkzZGUxYmJjZGQ3OTc4NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a76589a38334a8eb225d32dc1109c33",
+      "statement": "Drift-generated data classes never leave the repository file: each repository maps rows to Freezed domain models (for example `_toDomain`) and returns only those models, which insulates the UI and domain layers from Drift schema churn.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture/layers.md",
+          "version": "repo-file-v1:sha256:fd2184267719b8b5300e00dfa1ef0994f043b4c882c1469d85d10ded956b58e9"
+        },
+        {
+          "resource": "repo://lib/data/repositories/category_repository.dart#L331-L342",
+          "version": "repo-lines-v1:sha256:90a52428ad32647af9a1cd90d42883c218098148b2abf3aa1352fdad3193c038:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjYjcyOGE0YjQzMTkzODZlNGIwNzgyY2RhMDcxZWEwZDBlNTM1ZmU0OGI4YWViOTE5MmU4NThhMTkwODFkZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4YjMwZjBkNjk4MDA4YWUxMThmMDE2NGNhMjZlNDgwYTRmNDVjYmZjNzczN2QyMzU3MDFiODdiMDNhZTFkODUifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/transaction_repository.dart#L56-L70",
+          "version": "repo-lines-v1:sha256:c5df9443fd5552c852970799e34617d4facb052e63f4d102c0fcc9fa7ab27d51:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MTg3ZWNmY2M4MGRjZTMxOTlmNjdkOWFkZGJkNjAwMjRhZWRkMTQ0ZTA2ZTllM2FiYjFmMDA4NGZhNDczMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZTJmZDdhOWFjMDJmZjFiMzE1ODcyNjg0YmRkZGRmMDNkZDYxMTlhODI1OTMzODBlZjFhMWM3M2FiNzFjZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5ODFlZDE1YWU2MDQzNTNmN2ZmNzJiYzkyMGE3ZTYyNGEzYmY0NDkwNzQ2YmJiOTc3MjgyY2QxOWRjZjE2ZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1Y2NhNjkyYTkzYjQxYTc3MTg0NzhjY2VkYjQ3ODlmNjg0N2FlYzliNmI1NDUxMzRlMDkwYTYxNDAzYzVkYTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a89a877d16ca4f13b8fca73cf5f3505c",
+      "statement": "Repositories are declared as an abstract interface plus a `Drift*` implementation in the same file when a test or fake needs a seam, while a repository with a single backend (such as `ExchangeRateRepository`) stays one concrete class and documents that an interface will be extracted only if a second backend appears.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/exchange_rate_repository.dart#L18-L24",
+          "version": "repo-lines-v1:sha256:ba54adb10f7eee744603191ef98713da1b7125ecfd424e5baf2e44f35e9ab2ce:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBlOTY4ZGNmNTViN2E5YWZkNTEwMTc4YWFlYzg1ZDc3MzBhZmQ3OTQyMDNkM2IwYjgwMWI2MWFlMTY0YjM2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDQ4MTA2OTkzNGMxMWFjZDY1ZDM5MzNlNzZiOGM1ZjJkY2NhMzNiOWRjOGQ5YjljOTQ2NjRlMTAyM2M0YzNlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjc5MmE5Y2Q2OTUyY2UyMjAzN2E1MTY1YmVhYjNlNjA4MmVjNTI3OTQ3NTYyOWMyMDBlMDI1MWZjZTQzNjFlOSJ9"
+        },
+        {
+          "resource": "repo://lib/data/repositories/transaction_repository.dart#L241-L247",
+          "version": "repo-lines-v1:sha256:e44c2780e5280d41671ebfa18f1b8c88081685728d64a39abb40ec41f96ed839:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVhNTQ0MDMwNmY3Njc3YzlmNjc3NDEwZWI4ZTJjZGNkNGIyZWZmYjJjMzhhYWFiOWU2MjA3OWIxNjdjYjdhZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWE4NTViYTRlZDg2MTllNjg2ODhkNmI0NGNmYjBjNTczNmY2YjkwOWM1MzRjMDFlNmNjMzcxY2FhNmZiOTZjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGJmZDk1OGM4YjEyNGU5ZGFjOWNjZjQwOTBjZmIxZDZhYTgzOTBkZDNiM2QwNmZjZGVlNmYyYzQ0NzNjMDUwZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3bcffe300da04bcab1a6e01a0c4f1bda",
+      "statement": "Repositories expose reads as `Stream<T>` backed by Drift `.watch()` so data flows reactively by default, and controllers subscribe to those streams instead of implementing manual refresh; `TransactionRepository.watchByDay`, `watchDaysWithActivity`, `watchDailyTotalsByType` and `watchMonthNetByCurrency` are what `HomeController` composes.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/transaction_repository.dart#L253-L261",
+          "version": "repo-lines-v1:sha256:d90773da7151eadc7c0e778f3691326e953c02c154c7e1f73cf46e6888ea57b1:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDZlOWQ0NjAxNGExMWRhZGUxZjRhZTE1Zjk1NDY3MjZlNjQzODI2YWVkMjQzZjkyMzFiMzA4YmM5M2JhMmM5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDVlYmQ4YTcwODI0ZDRjZjY4Y2E3ZGY1YzA1M2Q4YTcyODE4NGZkOGE0ZjBhOWMyZDI5N2JkNjI0YWZmZGI5YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTBiNDEyOWZjMDQxMmMyMmEwMjdjMzFlOGIxYjFhZTU0MzYwNzA0ZmM2Y2JkY2FlMzZiYmJlY2Y2YzYwZDI1YiJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/view_models/home_controller.dart#L1-L18",
+          "version": "repo-lines-v1:sha256:7d60cf614249363437b2f810bf8d1e8c4b4fabdc47890e2e04b6d6d5b69e7ee2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMDUwNjkzZTI2ODQ3ZmFlMjAzZWFkOGUwM2FjZjNjY2ViM2E0NGI4YzQxNzIwMDNkMmE1MTRjYzM5MmVkNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OTRiY2Q5MzdiNDIyMmI4MjIyYzg3NTEwYWJlOWQwYzNkM2VjMGYwOGRjZTNiNzIxOTI1ZTJlOGFlZjczOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlOTE2NjA2MGFhMGIzNTZkNGY0YzAyNmI2ZjZhMmMyMGQ2NzY2NzZjOTMyMzEzMTY4M2VjNDZjYzljZjYyMzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b269defcf9546b7ac00abb6922ddc57",
+      "statement": "Each slice controller owns an immutable Freezed state and typed command methods, so widgets read state and call commands without transforming data in `build()`; `HomeController` pairs a sealed `HomeState` (loading, empty, data, error) with commands `pinDay`, `selectPrevDay` and `selectNextDay`, and holds the empty-versus-data decision in the controller rather than in the widget.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/home/view_models/home_controller.dart#L233-L265",
+          "version": "repo-lines-v1:sha256:fb409c303c99c3ff8fbdee1359fd81384e8086c8f0527ca7267668ca4dda8af7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MTViNmIwOWVkMmI1M2M5OTM5MGRmNDZhMjFjN2NhMTU1ZTM4ZjU5OGYxZWRjOGJkN2FiNWZmN2VkMGFiNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2MTEyNTQzMWMxMmE2N2E1MmUxMDM3NTViN2Q3MjFkYzFkNWQ5NzE5Njk5ZWJiNzNlY2FmNTBmNDI0ZmM0OWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5YmJjYzJkNGRhNGY1NDliZWIxOGUyMDc0ZjYxMDk4YWU1ZDY4MTllNTAxYWYxN2NlZDFiNGU0MDY1ZTJjNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0OTRmZmM1MTIyNzllN2RlYWUwZDNhODc4ZDA0OGY2NTIxMDFhNzg1YTE4NzY5NWI3ZTIzNGM1NTAwMjQ1NDcifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/view_models/home_controller.dart#L44-L100",
+          "version": "repo-lines-v1:sha256:6ca3ebb212ba2ebfdff8e25152fee1b94cabd91ef2ee3dda1cd25138316946fc:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0MzgwMTg5NjA4MmQ4NjkwMjIzOWNkYmZiZDQyYjZhOTE2OTBjYmFiNGQ3YzEwZGU2YTBjYzQ2M2EzYjgzOTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyMzY4NzE3ODJjOGYxYTJjODdkZjQ3MTk2YmM1YzkyZmM3ZWY5OWM1NWYwZmI2N2NjNDY1YjhiM2RmYzliMzcifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/view_models/home_state.dart#L12-L37",
+          "version": "repo-lines-v1:sha256:2e2920e366aa697dc1bee27f0d205727b3562e5755b8e67e90907e67f80bfd14:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlMTM5YmUzMmIxN2EwZGNhMzgyNmVkNjBhNDhmZTBiNTQ1ZjZiNDczNDlhZmExNmYyNzRmMTdiOTRlNTQ0NmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_27202bbe80974b4795d1e5d4e68fbec7",
+      "statement": "A controller's presentation state never crosses into the data layer: `HomeController` keeps the selected day, today anchor and calendar-day stepping bounds in a private `_Composer` that owns four repository subscriptions, so UI-only state and stream lifecycle are disposed deterministically with `ref.onDispose`.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/home/view_models/home_controller.dart#L108-L137",
+          "version": "repo-lines-v1:sha256:9b58ee742338c04c951fe31c27376f1a61112cef961627180ebd0cb0c98ec0c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0MmZjZTkxZTQyMGU5MDQzZDI2NzI4YjQyYWYwNDIzNGQ5ZTYyMGNmMGE5NjAxNGEwODM1NTNjMTkxYzBiYTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjMWM2NDJkNzlkZTU1MWRiODJjOTg2Yzg4Y2JlY2M1YmE4YjU1NzY1ZDg4MWUwZTMwZWY5YjUwNmJiYjBhOWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkZGRhYjJmNWNlODU0MGE4Y2E1YTUwMGU5YmM4OWEwYzNhYjYyNzYzZjRhNTI1YmIwYTc0YjI3OGU3OTk5MWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkMzM0ZjgxYzRlZTkyOWU0YTZhZmE1YWU2YzE3YWEwMWNlM2FmMjgzNDUxMDAxNDY3MTVmY2VmZDdkNWVmOTYifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/view_models/home_controller.dart#L39-L56",
+          "version": "repo-lines-v1:sha256:cea1f5673b5e5469adcc040094f77666364f59d8239396e7ef4db47009cc8f50:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MjRlNjkzNGRkY2NlOGQ4ODRkZDIwZGIzMTA5ZTUxNmY1ZjhmMzdmNzMyMTVhNWUwMjQ3YWYzMjAyMWMzOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ZWJiNzNjZTJkMTRhMTZmYmFmNzgyNWU5NWZkYmFkNjkwNDZlYTY1NTA0YWVhYWVlMDY5ZTgzM2E4MjE3NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjZmY2OTgwNzkzNjlmYTc2NDk2ZjNiNWE0NGZiNWE1OGY0OGVmZGM3MGY2NGI1MGQwOTQzM2YyYTg0ZWJiODAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ae95d3983144c41a9a16c9b6dc24d61",
+      "statement": "Features reach repositories through slice-local read-only providers in `view_models/*_providers.dart` rather than from views; `homeCategoriesByIdProvider`, `homeAccountsByIdProvider` and `homeCurrenciesByCodeProvider` exist so `home_screen.dart` compiles with no repository import, and they read with `includeArchived: true` so historical rows still resolve.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/home/view_models/home_providers.dart#L1-L52",
+          "version": "repo-lines-v1:sha256:1f395e49444cabf089d05702a03a4d71f7d812a248336119af39881fc3f9dfb6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NTIxN2YwY2U5ZjZmOWM0N2E3MGU3NTljMDJmNDJjYmJiYzgzZTIxMzM5MGY5MDE3NmQzNjY3YWU1YjQ0NDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiOWYzMWZlNjg2M2FiNmFiNTkzYzM2NWVjOWVhMzdlZmRiYWU3NzU3NThiYjFjMzk3ZWUzODdmNDBjNzk3MjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/views/home_screen.dart#L19-L45",
+          "version": "repo-lines-v1:sha256:e0c8b7b6aa08a6dfb69df6947f5f543072903363e20f3a5305b679be3e4cf6bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1N2I1OTRhOTA1YzdkNWY4N2QzMDE3M2NmNGFiYjVlZjI2OWQ1ZmNkOGI1YzM2NTBjYjVlN2I4MjAwZDUwOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4OTRhNDQzNmIyMzliNmRhMDNhYTBiZmIwNTZmZTkyZWVlYjgyMjJhMmUwZDU1NGRmOTY1ZjhhZjNmNzkwODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4Mzc3NzI1YTdlZWI2ZjEwNmZhOWE4ZjU4ZTcxMTMyOGY4Y2NkNDdiYWY1ZWU3NjdkZmJkYTRjN2U4M2VmYWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmY2Y5ZjRjZjEzMjg3NzkyNDk1ZDU3NjJjZWQwOTMzZmFkODM5ZTVjYmNhNjFiMGZjNTY5ZTg2ZGVhNTVkOGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0658eac20924c9a920ac8c224a9801a",
+      "statement": "Use cases exist only for work that coordinates several repositories (or repositories plus a file service); the codebase has exactly three — `recurring_generation_use_case.dart`, `csv_import_use_case.dart` and `csv_export_use_case.dart` — and single-repository work stays in the controller.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture/layers.md",
+          "version": "repo-file-v1:sha256:fd2184267719b8b5300e00dfa1ef0994f043b4c882c1469d85d10ded956b58e9"
+        },
+        {
+          "resource": "repo://lib/domain/use_cases/csv_export_use_case.dart#L1-L10",
+          "version": "repo-lines-v1:sha256:2f0aa3eeede840a1a6398f1b3e46e4a8bef17205325293b4a6806a941766865e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMGUwMmJiNTVjOGQ1ODYzMjI5ZjI5YTE4ZjU3MzZiMTRlN2RiOGFlY2I0ZGY5YTBiNTI3OTAwNzVmNTc2NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxMDkxMmY2MzRjNDU5NTI2MmU2OWU2NGM0MzYyOTdmMTZhMDlkYTc4YzZjZWZjNGEzMTZmYjE2NjUyZDFhYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyYTcyNGUxM2NlYjJlODM3ZWIzN2Q5MzE5ODJmZTQ3ZjExMmQ2ODU5YTJmNmNhOTc1NmIxMGMyNjRiNTNmZjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_acf54f511c0047c1b0b95a8f763f842a",
+      "statement": "A use case may import `data/database/app_database.dart` and nothing else under `data/database/`, letting it run one `db.transaction` across repositories without touching a DAO, table or Drift type; the direction is one-way, since `repositories_forbid_upstream` bans `domain/` outside `models/` inside `data/repositories/`.",
+      "evidence": [
+        {
+          "resource": "repo://import_analysis_options.yaml#L101-L136",
+          "version": "repo-lines-v1:sha256:b2a729f329553c771eb67a95ecd612df937660a1b0dfac92bd41a16edf020e6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MzZjYzQxOTM5Yzc3MTIwODA3N2QxMjAwN2MxMjI4MGE1MTk2ZTVkMjU4NzE4NDM5YjdmMGY1OTY5MGI4MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NjZjMDdiOGQ0NDJhMTIxNTdlMWRmNTJlYjdlYjJmMjNiZDM4NmE3NDBmOTYyNzFlMzI4ZmIyYTY4ZDg4ZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwNTdlZDQ4YmEzMjNlOTM2ZTk0M2Y2MTUzN2RjZWE1NTMwMTdjZWNmNWVlZjQyMzcwOGY0YTRjY2M5NTdkYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxMWYwMDY4YTAwNjMyYzQ1MDdkM2MyMDFjMTMwNWU3NTJiZDZmMDUwZjA0ZWFkMjAxNGM0YTM5NTFmODlmNWQifQ"
+        },
+        {
+          "resource": "repo://lib/domain/use_cases/recurring_generation_use_case.dart#L1-L16",
+          "version": "repo-lines-v1:sha256:2f7d2adf066afcc8ca7c3d0c47510cd96e9ad29182f05ed96fcbdec2459f2f16:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlODZiZGExNDBhNTQyYjkwOTRkOTA3NjllYTc2NWYwNDcxZjc4ZmQwY2U0NzQ4NWU5Yjk0NDNhMjhhOGJkYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NDQzMmM5MThmYWQ2NDAzMzRhNmEzMmY2YzE2MGI5YWEzZjE5MDI5Mzg5ODU3ZTE3NmVlNTc1YjMyOWI5Y2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwYmZkN2ExYzhhOGRjZDJmNGNjMjBiYmU0YjM2OGU2Yjk4NWU4ZDYxODg2OTUwZjNhZTQ2NDRmNDg3YTQxMjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e0290be59cd43f88dff237bacbc9df7",
+      "statement": "`RecurringGenerationUseCase` wraps a whole due-rule pass in one outer `db.transaction` and each rule in a nested `db.transaction` (a SAVEPOINT) so one failing rule rolls back only itself, records the failure defensively without escaping into the outer transaction, and caps per-rule catch-up at `catchUpCap = 12` generations.",
+      "evidence": [
+        {
+          "resource": "repo://lib/domain/use_cases/recurring_generation_use_case.dart#L22-L26",
+          "version": "repo-lines-v1:sha256:dc540cc143732f45a69f3b202d9fe1cac0908c08ba8e830b356c6a95772cdd78:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGJhYmJjMDNlMWVmZjhkN2ZlMGU0YTAxNDIwMWZmMjEyODgyZDc3OWUwODBmMjNiMmM4MGIxZGQzZGNkMjJmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODhmMmVlOTU0ZGQ5YmI1YjZjOGZlZGNiOTBlMWFkMTc3MGQwYzQwYzljNGE5YzZmNjA2MzU4Nzg5ODU3ZWNhMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWM5ODVhMGE2ZDQ3MzhiMDJjY2MwYmIzYzk5OTc3Mzk3YjVmZmExYjE1MzIzZmY5N2RhNTM3NDYwMzRkY2UyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2U3OWQxMDNiY2FkYjE2N2Q3YjdkMzEyOWJlNTVjM2VmMDQyYjBiMGVmZmVjZDgxN2UyMzg2ZGU5ODMzMTlhNyJ9"
+        },
+        {
+          "resource": "repo://lib/domain/use_cases/recurring_generation_use_case.dart#L34-L96",
+          "version": "repo-lines-v1:sha256:58bac2bbf47a7d61c50320af510dd852488c775ba47417952cadfa9af7f0c927:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMmExOGQ4ODM0ZTlhNDUyZGY5MTQwNjIwM2M5NTYwYWU2YjQ5N2ZlM2ZjZDMyMzgwMmNiNjZlMGZmMWU1YzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjZDNiNjVhZDI2MmMwNmQ1YTkyOWJmMmViMjdkNjQxOTBkOWFmNzhkNjQ4NTA4YjYyMzc0OWQwOGIyZGE4Y2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwODhlZTRmYzY2M2UwNmRlNDFjNDhlNTkwMmQ5ZmJhYzliOWQ4NWIxMDVmYzBiOTY0YjIyOGQ0ZmU1NGRjYmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_994bf49dd44749a682581eb15ef65d22",
+      "statement": "Services in `lib/data/services/` own external I/O and may import external SDKs only — never repositories, `data/database/`, domain models, use cases, UI or `app/` — so they return Dart records or SDK types (for example `typedef FetchedRate = ({String from, String to, double rate, DateTime fetchedAt})`), while the repository decides what is done with the result.",
+      "evidence": [
+        {
+          "resource": "repo://import_analysis_options.yaml#L138-L152",
+          "version": "repo-lines-v1:sha256:4cf1e9f7087b7cab2e427ee79a90511c8170f55651a0d015c483d6ad8f02fd65:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxZDA0ZTIxOTNhYTI1YWFjYjc5MzhjYjg1MTE1NjFmNjNiNDRjODNjNTUzMWIxZGJjODMzNGFjY2RiZDFhZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlNTI5NTk0YjUxNzU1NDUxOWEyOGZmZTFjZDMzYzU3MzAyODI2MWUwMDRiYjVlZWNiZDllZGVjMmVlODQzNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4OWVlZjFlN2QzMWEwOGFkY2EzZDQyOTViMmE4OTExNDZhYzA4Y2FiYzY2NDI5MDFhM2YzNDA3ODdiMjU5YjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlNTY0YjBkMDI3Y2JiZmQ5ZGI1MDcyNjhlNjQ3MzFiZWUxZmVlZTkzNDdhNDMxMTQ1ODkyMzU0OTVmMmZiMzIifQ"
+        },
+        {
+          "resource": "repo://lib/data/services/exchange_rate_service.dart#L4-L22",
+          "version": "repo-lines-v1:sha256:b5cb966b48931b016a589c35b9f62c12b493876c7774533e43e824ae5a28ddcd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3ZmNhNDFhZGU5N2NlZTliZGU2MjM0YWIzNzE4NmMwODEwZTM1YzgxOTRlM2FlNGEzMzc0MWU4ZDZjNzRkZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4NTM4MGNjYjk5OTVlZWUyZDM3OTAzNjYxOGY0MTM4ZTljNmI0ODNjNmQ3ZGFjNmI1MTQwYWUzYTM1NWNiZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlNzI2ZjQ0MWEzNGExZGQ5MmE3NjUzYTQxNzFhNGI0ODI1OGU4N2UzOTRkNTliOWQ1Mzg3ZDNmNWE5MTFiMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkNjE5ZWM0NGZiYjc2MTEzNTJhYTA3MzhmMDI3MDE5MDgzYzQzZGExOGQzNjhlMTUyZTBjZTZkMjgwZmNmYjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e6157f905c204094b314ab1f5d1dff29",
+      "statement": "App-layer construction is confined to two provider files: `lib/app/providers/repository_providers.dart` builds the concrete `Drift*Repository` implementations, `AppUpdateRepository`, `BackupRepository` and the use cases, while `lib/app/providers/service_providers.dart` builds the services and is importable only from `lib/app/providers/`.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/providers/repository_providers.dart#L120-L208",
+          "version": "repo-lines-v1:sha256:5dc1e4f43f3a2059a51b75935662e668238f1293124ae3a0afd83b5220da4b89:eyJzZWxlY3RlZExpbmVDb3VudCI6ODksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1ZWNkMjZiOWI0N2JhMjJmODY4MmM5ZWJlOWVmMDRkMTBiMWFmNDdhYmJhYmZjNzViMmE3NTI4MWZhZmI0NDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5MjFmMjZlOTgxYjk3NmYyNDJlZmZmNGNiZGM1NDQ0YjEyNGY2MmFlMGNlMTk4OWViNDkxNDFmNWQ3MGI4YzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/app/providers/repository_providers.dart#L34-L48",
+          "version": "repo-lines-v1:sha256:500f6571097a9d12592a14c5da81f3da9438c9d969c93da5e536f6568311be6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiZDg3OTdjODJmYjYzZDgzYmVkOWJjYmMxMjM3YWZlMjY1MzEzNGU4MjAyN2Q2ODY1OTNiMzU0N2ZhZjY3YWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljYmEwNzRiYzk1MTA2ZDI2MTMyN2ZmMTkxZDhjODU1NDM1MjUzMDBkYzI2NTJjOWU2ZGY5YmExYjJiZjFmODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4YzY3MzU4NjdmOTBmZjY2Y2Y5YzdkYjhiNmUxMmFkZjUxZmRlOThlODA0ZmE4OTJlYjVmMWQyYWE3YTA1NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmNmU4M2Q5MzY5MDBmZmE2OTdhNzU1YTI2MzQ2NzM5YWRmNjMzODA0NjhhYjljY2MxYzQ1N2JhNzcwOTE1M2UifQ"
+        },
+        {
+          "resource": "repo://lib/app/providers/service_providers.dart#L11-L14",
+          "version": "repo-lines-v1:sha256:3e4143e2fff0da41adadcf6239939abe68d9eefd828a0585d44ceea61de2eb9a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc4ZWFlOWQ0N2I5ZmM4NDA4M2Y0ZWI3M2YwMzcxMmZkMWQyNjZkN2JjOWMyNGQ0MGM5YmE1ODNmZjVhNzU2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTQ2ZTExZjBjYTYxMjk2ZGIyMDg0ZGFjM2NlNTAwNjA0ZWUyYzJmMmQxMDllYjQzMjk4OTMyZTAwMmM0ZDQ3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQ1ODg2NjRmZWQwY2IyNzllMTc1NjEwMGJiYzdmMGZjMzRlNmE5MmU0Yzk0MTdlZTYyMTIxNjQ3N2ZhMGQ3NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2ba58c0547545b1afc55a83cb07e7b9",
+      "statement": "Provider-level isolation backs up the import rules: under `lib/ui/` only `view_models/*_controller.dart` and `view_models/*_providers.dart` may import `repository_providers.dart`, no UI file may import `service_providers.dart` or `app_database_provider.dart`, and re-exporting repositories or `repository_providers.dart` from a controller is banned.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture/layers.md",
+          "version": "repo-file-v1:sha256:fd2184267719b8b5300e00dfa1ef0994f043b4c882c1469d85d10ded956b58e9"
+        },
+        {
+          "resource": "repo://import_analysis_options.yaml#L34-L100",
+          "version": "repo-lines-v1:sha256:f02b8f51413890e0e7a45ff3d5573803fe0864cff5f6830338b0bedc7d321289:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhYzc0Njk5OTc3MmM5ZmEyMTg0YTdkNGJlNmRjMTZiNzZhYjU4YTA5MWE1NzNmOTJjMTE4NzRhZDcwMzc0NzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5YzIxZGFkZGI1NzBlOGU0NjEzYTdlODJlOGQ3NGZiYmYyNWIwZWU1MmFhYjAxMWYzZDcyYTEzNDRhOTFkOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyMDcxZTljM2RmYjY0NWQ4NTg4NmFjYjI4YTAwMjRjZmI0YmI1MTBkNTExNTYxNmNmMmEzOGI1OWFlMDcyZWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a71ddb0a3fe9419c8178584eaa2f3f57",
+      "statement": "`appDatabaseProvider` has no default implementation and throws unless `bootstrap()` or a test harness overrides it, which is how the concrete database stays out of every other layer's reach.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L159-L170",
+          "version": "repo-lines-v1:sha256:c4d098c16c8b38a3866c5fe6bc1ce0db974004d1b647d25a853563b52f946dbf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0NzBjY2EzZWNiNzAwMmYzNTlmNDdkMDE3MzYzMDhmYmQ4OTYyYTRiM2RkNzU2YTQ4NTVmMDUwM2MyMGE3ODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NzNhNjUzN2UyODU3YjYzMjdiOGQ1MWIyNThlMmJlNjBmYjRmODE1MjY1ZDYwNGEyNmIyNTczNzk3ZDM5MTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwMmIzMGRhZGNmZjEyNDg1NzNhYWM4OGIzYjgxMDM1YjMzMTQ1MmZiYzcwY2YwOThiYmNlMTQ0NjkzMTg5MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlYWFiZWE0YzA5YTI5MzU4MjBiMjA3ZDllM2NjMjA3Nzk3NzlmMGJiMGRiNGYzYmY3ZWRiYTZkYzg3MTIxYjYifQ"
+        },
+        {
+          "resource": "repo://lib/app/providers/app_database_provider.dart#L11-L14",
+          "version": "repo-lines-v1:sha256:d3ab4902ebf305a383b2d1d599945905b85ddc854b7c7fa5645e19d80e129232:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGM4ZmEyOWY1NTFlZTUzY2RlOTk3NTA5MWU3MTc0ZmY0OWQ1ZmNiYmQyNTUwMmFkYmNiYTg0Zjk4MzAxMjU2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5NjdlYzFlZDM4MzZmOGViMTdhZmYxNzJiNWJmZWY3ZGU2MDQ4NWE0MzljNmNhMTFjNTkxZTE3NTU3MzlhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2FkZmM2YzYyMmUxMTZiMGUyM2U0MmE3ODM4NWQ1NjE1OTVmOTIwZTExYjYxZWUxODc5NzgyMjMxMzY2YzYxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2973e98d09c64ca898a5dfc0de69edab",
+      "statement": "Inside a UI feature slice, `view_models/` and `views/` are flat: there is no `widgets/` subfolder, so routed `*_screen.dart` files, section widgets, label helpers and pure view-model helpers all sit directly in their folder; sub-slices such as `analysis/charts/`, `analysis/search/` and `settings/csv_import/` nest under their parent with their own `view_models/` and `views/`.",
+      "evidence": [
+        {
+          "resource": "repo://PRD.md#L200-L260",
+          "version": "repo-lines-v1:sha256:5f2bffa3e1f7691202906c2fc69dd9a18005a34e96c866d9a21c8057b0fb1005:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0OThlY2JkZTc4ZTY3ZThiYzU5ZGE4YzViYTY5MGJhNjI1OWZlYzc3NzQxZWZhMjRiNTJiNTIzMGMxYjliMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlM2JkZTgzYjdiZmU4YjQxZDNkMTkzNDc1MjdkNWJmZGM5Y2RmNDliOWNjYjIwODJkYWRmMjc2MTVkNWZhZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzY2M2YjBhN2QzMTJhODg4NDc0M2ViMmIxNzA3OThkMjFjNDJhNjUwNzA4MDNkMjE1ODZkOWE1OTZkZWI0NjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhMjM1ODIzNDA0MDdjZWU3NzM5MmMzN2JmZDg0MmQ2MThkN2MyZWZlYzQ2ODliZWFjOTlmMDFlN2I0ZGFhMDYifQ"
+        },
+        {
+          "resource": "repo://docs/architecture/layers.md",
+          "version": "repo-file-v1:sha256:fd2184267719b8b5300e00dfa1ef0994f043b4c882c1469d85d10ded956b58e9"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/views/home_screen.dart#L42-L45",
+          "version": "repo-lines-v1:sha256:5ee197e56196cfd5e9951f0de8b070efbb1cf0a5ee7a483630ed71515c5ef1cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmE5ZTllNDkwNDMxYTE2OWE3Yzc3Y2ZiY2ZkODgwNWMwZGQ0YWQ4OGJhNzk2ZTIwZjg3ZTA3YWI2ZWJjMzY4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg5NGE0NDM2YjIzOWI2ZGEwM2FhMGJmYjA1NmZlOTJlZWViODIyMmEyZTBkNTU0ZGY5NjVmOGFmM2Y3OTA4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmUwM2YyODJmZWZhYjc2MDEyZWYxY2FhNWNhN2VjY2I1YTdhZjI5YTU2NWFjOTQxNDRiZjk1MjIzODQ2OWMzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGZjZjlmNGNmMTMyODc3OTI0OTVkNTc2MmNlZDA5MzNmYWQ4MzllNWNiY2E2MWIwZmM1NjllODZkZWE1NWQ4YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_288aecdb14a14fe480e6d106b93b6394",
+      "statement": "The flat folder-plus-suffix layout is what makes the boundary rules self-applying: `widgets_forbid_data_internals` and `controllers_forbid_db_and_services` split `lib/ui/` by path and file-name suffix, so a file is only allowed to reach repositories if it is named `*_controller.dart` or `*_providers.dart` and sits directly in a slice's or sub-slice's `view_models/`.",
+      "evidence": [
+        {
+          "resource": "repo://import_analysis_options.yaml#L30-L64",
+          "version": "repo-lines-v1:sha256:d2025b82c0820923632569ae96866ebb5d940aabdc5a1b0bdaa391e481f5bdaa:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwOGEzNmE4Y2E3Y2Q3N2ZiNTRlMjkzN2UwMzI1YjA5ZGMyODAyOWIyMzExYjI0ZjJiMWJlZWVmYjJkNDdmNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyNGM0Mzg0MmNkYWU3MjQwNTQ3OTM2ODA0N2I2ZDNiZGQ4N2IxZTUwM2I0MGQzZmU1ZWE5MmUxNmIxMGI2YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlN2EwNmRjYzI4NDQ5YTEzNWM3OWE3NzI1OTU2NTEwZTBkNWU0YzFjMTA4YWI5OGI3MGNhNGFhNGU2YTNiMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwMmRhZWFlOTA5ZjlkOGVjMGFiYWM2Zjk1MjVkYjUxMDRjNjBmOTk2ZTZmYTAzZDE0NWNlNDg3ZDI0MWJhOTgifQ"
+        },
+        {
+          "resource": "repo://test/unit/architecture/layer_boundaries_test.dart#L1-L25",
+          "version": "repo-lines-v1:sha256:ab599cf4c2072be3b24d1dd75bd3f5829fc3e85750a76028b1a50bc747ee8ba0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViOGJkNzNjZWQ1MTZlYmUxZjc4NzJkYTUxNzFjMGIxZGJhYWEzYmJkMWJhOWQ4NTM1MDRiZmM4NWE4ZmFlMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5ZWIzMmRlMzE3YjBiMzc2OGY5ZjgxMjBkYTk0MjRjZmVhYWIyN2NlMDhmYmIxNTNmNzhkOWI4ZDZlNDJkOTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3NzJjZDVjYjgwMGZjMDIxOGViYTgyNzFhY2EzZmJjZTIwM2JmYjA0MTBlMDUxMjM2ZWIyODZiMzZiZjFjNWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fff3e79a51744198b0aa3e06e4a55fcb",
+      "statement": "The Analysis chart drill-down demonstrates the seam: the selection identity is a UI-layer Freezed sealed `SelectedSlice` that `selectionFilters` translates into plain `(categoryId, accountId, currencyCode)` filter arguments before any repository call, so the data layer never sees a UI type.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_controller.dart#L1-L10",
+          "version": "repo-lines-v1:sha256:e5adcef41a1186371f3aaeb1e00bd14d5c897afb740ed3504854dd5c6d6f0b91:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMmE0ZjFkM2Q1YWEyYzI2ZjU4MDkwZDAyNjJiZWU1NmE3MDdhNWViYWZkY2RiZWZkMzQ2YjI2MWRjZWJmYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNDllM2QzMDI4Zjk0NGY1ZTkxODcxMDA5Y2FiYzZiYTNmMzI0NGNlOTYzOTA5NDMzYTI0YmFjODI0YjIyODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4ZDhmMjkzOGJjMzQ4MzY1MzhjZGVhY2Y5MDBiMDE0MzlkMTgzNDA0YmRmNWI1OGEwYjY0NDY2NDE3ZmQwOWQifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/selected_slice.dart#L6-L31",
+          "version": "repo-lines-v1:sha256:a237e0cfcc4231f1ae4793795bbb4d7866cc78697b2f366b8048feb7c1c5d848:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4MjVjNjYwYmE4MGYzMzA3YzlmMjY5ZDc4ZjU1NTlhMzEyMDRmOWU0MWFlYzVmZWI2MGY1YWY3ZTM3ZjA1ZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzOTgyZjcxNjQyZThmOTQ5ZjZmMTJjNTkwMWYwZGRmNTVmYWUwYThmYjIzMWZhM2E2MGRhYzY2YmEzYWQzODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5YjlhNDRjMDA1MzQxNzI0MTU2M2UxNmQ1ZWQ1MGVkYzgxZjhiZTlkYjZhOWVkNmE2NGFjNDUxODIxMDZhNWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwZDVkMGNmODljNDVjMGQ2YTA1MjRmMjBmNGY1MzFhZDRmODA5Yzg5YWY2N2VlNWYyNzRlOTY2OWNiMWQ4NGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba1cb2e7f9964089a47daf2de3170f4d",
+      "statement": "`lib/core/` holds no widgets and may import only Flutter/SDK packages and `domain/models/`; it is freely importable by every other layer, which is why it is banned from reaching into `data/`, use cases, `ui/` (the theme included) or `app/`.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture/layers.md",
+          "version": "repo-file-v1:sha256:fd2184267719b8b5300e00dfa1ef0994f043b4c882c1469d85d10ded956b58e9"
+        },
+        {
+          "resource": "repo://import_analysis_options.yaml#L167-L185",
+          "version": "repo-lines-v1:sha256:82ce8cc574781422d7eb44393638c854cf04b1c4b508b82c0368372631d8312b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNmMyYjRlMGUwOTJlYjQ2ZDg1ZWE0ODhkNGEwMWEyMmNmMjNjNmJjMzVhMGExZDA0M2M3NDAzZjExZGVlOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2YjdmNzdkNjYyN2U2MDZkOGViNmZjZmI2ZWRjNjc4YzljOWQ5ZGI4MGIwZmNmY2RlNmIzZTcxNzZhOTg4ZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyMjY3ODFlNjA0YTRmMDIwZjA0MjZiZDlhZDFhMjEwYjkwNWYxMWQ2M2JjNTc5MGE3YjM2ZGU5OTM0ODNlZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4N2MyNDNkODA0YWJkNDAzODlhMTQ1ZmUzOTcwMDYwYjNhZWI2MjdmMGM1YzBiMzk2OTY5N2E1NmRmNGRmNjAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.0",
+    "at": "2026-12-17T07:34:21.773Z"
+  }
+}

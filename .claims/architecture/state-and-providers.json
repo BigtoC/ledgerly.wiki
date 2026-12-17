@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ffd6b629248138f1d8e4a2eb8e009903eadcea712ea6dfea792d740160e3ad87",
+  "claims": [
+    {
+      "id": "claim_e852fb5e8a1b4093b0ccbd1073c85b0f",
+      "statement": "App-layer construction is split across two generated provider files: `service_providers.dart` builds the services (`dio`, `exchangeRateService`, `csvFileService`, `packageInfoService`, `googleAuthService`) and is imported only from `lib/app/providers/`, while `repository_providers.dart` builds every `Drift*Repository`, `AppUpdateRepository`, `BackupRepository` and the three use cases — the use-case providers living there so controllers can `ref.read` them without importing `data/services/` or `data/database/`.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/providers/repository_providers.dart#L82-L120",
+          "version": "repo-lines-v1:sha256:fe8fb9c3315b01f1fd0fa2793d4c9c674b653f0394e03851d96f5758d74bac56:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1ZWNkMjZiOWI0N2JhMjJmODY4MmM5ZWJlOWVmMDRkMTBiMWFmNDdhYmJhYmZjNzViMmE3NTI4MWZhZmI0NDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhNzQ2NTdjMWE5YmY4M2YzNjEyYzViYTM4OTdlYTYzNWM5ZDIyMjJmMDVmMTA3OTVhYWU3NDVkNWIxYWZlN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjYTAzN2ZjNWNiZTg1NWFkYTVhMDY1Y2U1NjgwNGE3MWZjODkzODIzMjIwMTM0Zjk0MWI1MGQ5ODdkMzIyMmMifQ"
+        },
+        {
+          "resource": "repo://lib/app/providers/service_providers.dart#L12-L16",
+          "version": "repo-lines-v1:sha256:4b15df03252e2b9c29f27240dd0b01ea46bc87862dc841f2c6cca33b80d6da87:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJjMjRiZTUxNGNlMmQ1MDFjMzBhNGI1YjIzNmY5MzAwMzdkNDVhY2U2Y2MwN2FlOGU5YmQ0NGM5ZWNlZmQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjljYmM2NjRmMTY4NDkxZjU1ZTE2NjBjYWI1MGVjYzFhYzlmNmM0NTk0ZDQxNGM5YTA5NDc5ZGUzODM1YjRiMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmE4MmIzMTk4MmJjMzZjZWQ1ZjJlNzQxNjk4OTJkYjI0NDYzZjEwYWFkOGUxOGE2ZWNmYjc3ZWVhMDc0YTk0MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec88eff5d11c4eacb52d6b6bbcdb8669",
+      "statement": "`exchangeRateRepositoryProvider` bridges Riverpod 3's removal of `defaultCurrencyProvider.stream` with a local `StreamController<String>` fed by `ref.listen`, and registers both `ref.onDispose(repo.dispose)` and `ref.onDispose(defaultCurrencies.close)`; simply reading the provider starts the rate cache pipeline, which `exchange_rate_repository_provider_test.dart` verifies by asserting each later default-currency value triggers a refresh.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/providers/repository_providers.dart#L144-L172",
+          "version": "repo-lines-v1:sha256:e437f11508546f4d4716b1735874b89f02d5888262ec3eb34913479d9671cbac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjOGUxNjQ4ZWU3YTNkMjEyMjdkMzZlYjgwNjExNzg5NGNmZGI0NWUyOTUwZDQyMWUyMzYxNWZjYTkyZTQ5MzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwYWEzMGM4NDU0ZjAyZjliZmZmNzYzOTdiNmIxYmUyMjg3Y2IzNjQyNTZhN2NhZGVmYmQ3YjU5YjA4M2Q0MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1MzllNDgzNjU0OTllMmY5MDYyZjQyODA3ZGY1M2I2ZDU2ZTE3M2JhYjA4ZmUxZDg2ZGFmODVkMDEzMzJlY2IifQ"
+        },
+        {
+          "resource": "repo://test/unit/providers/exchange_rate_repository_provider_test.dart#L28-L64",
+          "version": "repo-lines-v1:sha256:b148c6b03c21b86d8d796a1cc187b1673a946183ed9eb0bc3869941aee9e9adb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MWExMDM3NDhjYTY0NWZkNWYxMmRiNDVjYWMwN2Y5N2MxOGI4MDg4ZjU2MDYzZmU5NmQ4YTNjNGQ0MTNiZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzODlkNTQ4Y2IzNjc1YzdmYzEwYjU2YjZkZDU1ZGI3NmY4MzBkZTc4MjQyNjZmZThlYmNmNWJjNmMxMTFmZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_be7f8b6bc6ae4a8ebd60562bbcc26c6e",
+      "statement": "`appDatabaseProvider` and `appRestartProvider` are override slots whose bodies throw `UnimplementedError` and which declare `dependencies: []` so `scoped_providers_should_specify_dependencies` accepts every override site; `bootstrapFor` overrides both in the root `ProviderScope`, and the shared test harness supplies `appDatabaseProvider` directly (or goes through `bootstrapFor` to get both).",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L165-L195",
+          "version": "repo-lines-v1:sha256:3477a963b38ce561a3fc8a5014e7390472351671a54196ea3c32559354138c9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwZjJkMTdhYTAwZjkyMDQwY2QyY2RkMTEyNTVkODM0NzMwNDc4ZjNiMTgxZjY3ZjcyNWQ1ZGU4NGQ5NDZmNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxM2M2OTdmODU5MWE5NTlhMjEyMmQ2OTNiYWVmYWI5N2RiNzAzZTNlOWY0MzkwMmU5NTM5M2RiNDQ5MTc2MjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjZDYxZjVlZGQ1YmRmMmZlNGU0MDBhMjQwNTg4YjYwYzI4YjIyMmRkZWRkMzI2OGFlNTIyNWIzOTdlYzU0OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3ZWRlMmJjOTFhN2VhMzUzNGEyZDhjNTIwOGEzZTYwZDNlYjYwMWZmNDAzNmIxODY2NDY3YWM0ODU5M2Q2MjAifQ"
+        },
+        {
+          "resource": "repo://lib/app/providers/app_database_provider.dart#L8-L14",
+          "version": "repo-lines-v1:sha256:b8afbc7b803784df9068945c9f707f00bcc9e6a98fbc5f2f19a7d59759721c20:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRkYTU2NzcxNTNmYjdjYzQ1MjE5OGQyYjFkYjEwMmYxOWZkY2NkNDFkY2QwMGFmMjc5NWQ4ZTNhYzU4MTFkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5NjdlYzFlZDM4MzZmOGViMTdhZmYxNzJiNWJmZWY3ZGU2MDQ4NWE0MzljNmNhMTFjNTkxZTE3NTU3MzlhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjA0YjhlN2ViOGUzOTBlM2RkZTA0OTVhMGMxZDgyZWNjMzMyNTA2ZGIwMWI2NGE4NTY5NDc5MDdjYTFkZjE1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://lib/app/providers/app_restart_provider.dart#L1-L10",
+          "version": "repo-lines-v1:sha256:b59edca648bcb1c511f7a955cd60cac4a4f74f04bf74825e7fa3992d7e1ee139:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjZDBlMWYwODNhZjI0MjNlNmNjOWI2OGY3MzRkNWY1ZGQ0YmJiYjcxMDQ1NmYyNWI2MzJlNTg3YWJjYTU3NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/support/test_app.dart#L98-L140",
+          "version": "repo-lines-v1:sha256:c595e795059e1f1ba823e9878caefa0aa1093d557fd963771b3256aa188d9846:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhMzMwYjk0NzQ4MDY4MmIzNjA4YTVhZDNlODRiMjYxZTI3Y2JkMmVjNjllN2RkOWEwYzQzMTNiNWM1N2ZhNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMTNlN2ViMDBiNWQ1MTU2YTlkMmU0ZmRiNGNkMjliYWQ2OGMyOGQ3OGQ0MmRiY2E3ZWJiYzZhYjMxNDQ1ODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2NzRmYjAxZjU2MWFlNjM4MTY5YzRlMDhkM2MzMDBmZjNkYjlmNDAxZjJlNmZiYzAxOTY1NjgyNmJmMGVmYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxZDU2MjAxNDBhY2ZjZjRjN2RjNGIzOGJiY2JlMDg2MDAxOTQzMDczNzg3NTFhMTdmNDBhZWQwM2I0ZTA2MzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5b84dee360f4eedba8d8dd687bbc4e2",
+      "statement": "`noProviderRetry` returns null so Riverpod 3's default retry policy (exponential backoff, up to 10 attempts, reporting the provider as loading meanwhile) is disabled app-wide; it is passed as `retry:` to the root `ProviderScope` launched by `bootstrapFor` and to harness containers, while containers tests build directly keep Riverpod's default unless they pass it themselves.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L165-L168",
+          "version": "repo-lines-v1:sha256:23cb8e89d000dd803b26399b68a4e75bc9e407df1561e7004f51e459ef8c490e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBmMmQxN2FhMDBmOTIwNDBjZDJjZGQxMTI1NWQ4MzQ3MzA0NzhmM2IxODFmNjdmNzI1ZDVkZTg0ZDk0NmY2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZlNGYxNDBjZWM0NTI2Yjk5OTJlMWEwOTIwZDRhNzA4OWQ1NzYyMmVjMGI2M2E2YjA0NTg3MzczODUzZDVlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWNkNjFmNWVkZDViZGYyZmU0ZTQwMGEyNDA1ODhiNjBjMjhiMjIyZGRlZGQzMjY4YWU1MjI1YjM5N2VjNTQ5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDk0ZGFiNTE5YTk4YWNkNjA5MDM1YjEwN2M1ZWQ0ODVjOTI2YWMyNjI5NmIxYTAxMjFjZGYzNDZmYzQ5NmJiNSJ9"
+        },
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L46-L62",
+          "version": "repo-lines-v1:sha256:e74159051dcfa8047fc613888d747a3cf6dc6fe8427cd5cee02356100b4dd418:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NmExYTQ4MzUwNzc1OTM2MWFhOTk4ZDEyMzEzMmQ3ZWVlMDQyODA1NDVhNjEwM2ViZmYzMWE3NDlhMGVmZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZjIwYjg1YWVhZjhlZTM3ZWQzZDlhZDY0MDc1Y2QzYTYwYmI1ZWM2NDdlZWVlYmZmYTZhOGU2MjU2Yjg5YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3YTUzNWY2OWJjMmU2OTU3ZmM3MjY2ZWY3ZjU5NmIxM2E5YjM3ZWRlZjgyYTNhZDcyMDNlY2U1OTYyMWZkZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3MjI2N2QzMjMxN2MzN2Q0ZTViMDhjOWRhMzU2MTlkMjE3Yjc4Yjc0NWY5Y2Q1OWUxNWU1OGFjM2M3NWUxMTAifQ"
+        },
+        {
+          "resource": "repo://test/support/test_app.dart#L88-L110",
+          "version": "repo-lines-v1:sha256:ac779fc0c6cff2ea1dbd7e9ce89bc85e49d80419af8e6e7510232819af9a4162:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MGRiMTNkYjRlMDU3OTc3ZjRjMmJmZDk5ZTNiMGMyZTA4OGQ5MDcxNGUwMWEzZmNlNTU1ZDg0YWFlMWZkZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwMDJjZmVmZjQyOGE5ZjczODUzM2Y2ZGM3OWVhYzFmOWU0YjE4N2IyMGYxZmFiNmE0YTExZWNjZmFhZDJlN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxNjllMjIwNDdmNWE0Y2FkMzNlYzc2NjU1OThjNDYwZTE4OTNlODk1MTNhMzM0NjJjOTExOTIwNWRiNzIwNWMifQ"
+        },
+        {
+          "resource": "repo://test/unit/app/bootstrap_order_test.dart#L59-L76",
+          "version": "repo-lines-v1:sha256:6821e7064848c1c0f991727de9dffd36ee5b2075afeac967aeba16d83ebf825d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjZmU4ZGZiYmJkMGM2NTEzMWRkMTgzZDhlNWU3NDdhZmI2ZTNlYjg0NjljODQyZjY1ZjA1YjAxNTU3ZDVlMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5ZGQxODA1ZTZmZDQzNzE1ZmE3YWMxNzY5Y2M2Njg5Njg5Yzg2MDVmZThjNjU0NjRiYTY0YjgyNGM5YWExOTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5NjkyMWNjNTFkNmI4YTViMzVjZmQ2Y2RkYjM2NGQ1YTE0MGFiYzNjYTJjMTY5ZDJmNWU1NTYxZWQxNGNjYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkOWYxMmQ3ZTRjMjZiODk1ZTczOTg2ZDJiMTY0ZTFlNzNmNjFmMGQ3MWIwMjE2MmIyOTExNTk4MTQzNGJmNTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7c4b7070c3f4582942945b2bcf9f176",
+      "statement": "Slice controllers are `@Riverpod`-annotated stream-notifier classes whose `build()` returns `Stream<State>` over immutable Freezed state declared in the slice's `*_state.dart`, expose commands as methods, and delegate upstream subscriptions to a private `_Composer` that merges them into one broadcast `StreamController` so `ref.onDispose` cancels deterministically.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/home/view_models/home_controller.dart#L1-L50",
+          "version": "repo-lines-v1:sha256:5f9ad13b83222fca3088bcb5b760e37d04a55782a3f514c4c5ff899f0fbcee62:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMDUwNjkzZTI2ODQ3ZmFlMjAzZWFkOGUwM2FjZjNjY2ViM2E0NGI4YzQxNzIwMDNkMmE1MTRjYzM5MmVkNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmYTM3MGVhMGQ2YWI1ZDUzODI1ZTA4YzdiMDMxMjQxMGU2ZDEwYzQ4NjA5NDM2YTE4ZWFjMDI1YzJkYjA1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhN2FiYjhiZGY3MzAzMzI5Y2FkYmMzNjZkZDA1M2YxMjgzMjQwYzIwMDk4ZmNhYWFlYTkxOTExNGYwYWQ4ZGIifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/view_models/home_state.dart#L1-L37",
+          "version": "repo-lines-v1:sha256:95937235a7178121fdf5e44fb2c488e25a768f08536d4f774229c378bb0278b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjODAyNTE2MDhiMzE1MjkwNWNiOTAyYTE4MzRlNjFlYTQ3NWVkZDQ2ZDBmMTJjNGJmNzcwNWJjYjViMWQ4MWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/view_models/pending_controller.dart#L41-L60",
+          "version": "repo-lines-v1:sha256:d02c3377b6ede259b76aa1c9d77bd7769878ae0f378cdf69f4978db2a7d84c33:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViYzAzYWY2NzMzYmQ2NTA0Y2VkMGY5NzA1NWU2YjRhYzc3YzY3NWJjYjc0MjE1NGJiNmZjOGVjMGViZThmMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlZTNmNTRhNTg1MmVkODI1YWExOTBlZjc3M2QxZDJhNzNlMzc3NjJmNTk3MGU4OGVlNzQwYjBiMzlhNjA0OTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjZmY2OTgwNzkzNjlmYTc2NDk2ZjNiNWE0NGZiNWE1OGY0OGVmZGM3MGY2NGI1MGQwOTQzM2YyYTg0ZWJiODAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ade0f75ba6146549bb6bad4ce02131a",
+      "statement": "Because a `keepAlive` provider still rebuilds on `ref.invalidate`, dependency churn or hot reload, controllers close the previous emitter and subscriptions at the top of `build()` and use generation counters so emissions or callbacks from a superseded selection are discarded.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_controller.dart#L80-L100",
+          "version": "repo-lines-v1:sha256:7c32df2bbdf9bb6a5289684828c5f3b7863d02d2f021a12070c3ec3838479e9f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiN2UwMzljYjhlMTcwYjI1MzJmNTA2NmY0MWFmYTQyODhlMTM4MDMzNWUwNDhjMTQyMTJjYTM4NWYzYjc4NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2MTFjOTNiOTYyODg5YWZjZTA4OTY1YzI0NTM4ZmM0Y2ZhNzI4OGIzYjUxNzE5N2IwZDZmYmU0ODQ0OGJkNWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5YWVkMTI4NWE3YzBiZTExYzdkYmM5YjE0MDNjNTM1ZWNiYzVhZWM2OGVhODI1ODE3N2JhYWE2MzBmMzY3MTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmZWI3MjI2Njk0ZGQzNTBmM2U5ZGM1OWQxM2QxZjI2NDhiZTY3YjBiYmMwNjE5NjJlNzRhYWE4OTJiZjExYjgifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/search/view_models/analysis_controller.dart#L52-L64",
+          "version": "repo-lines-v1:sha256:024dc8141215f0fd9e6841b01b473c0af19c5cb8b49daf154eee2b89d5d0e9f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZTlkNDYwMTRhMTFkYWRlMWY0YWUxNWY5NTQ2NzI2ZTY0MzgyNmFlZDI0M2Y5MjMxYjMwOGJjOTNiYTJjOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0Y2VmM2E3ZjY4NmNjMTcxMzY0NTBhZTNkYWNkYzg5MWI3MDJkYjE1NjM2YjgxODE1M2M4OTM1OGEzNmQyNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2M2M0ZmQ4ZGFlNDIzYTAwZGFjMGM4Njc4ZmQ4OTI2ZmIzOWY5MTFiYzMzODQ5NzA3NTM5YmVjMzJlNzI2YzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyYjBjZDE2NDUwM2I0MDNmOTRhMzVhNmIwNDZhMmY2OGZjZDIzMGY4ZmFkZTI2ZDhjYjk1YzAxMWE0OTU0MDcifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/search/view_models/category_search_detail_controller.dart#L60-L80",
+          "version": "repo-lines-v1:sha256:24411eba828e7b1503a9be4e049b7f4eebb0c22521b9631043168fd6126eb2c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5ZDhlZDFkYzUwN2RhYWNmNWI3YTJiZTA0YTM3MThjYTkyMjYwMTJiNzI2MDJjYWVlMjBmZGNmMjBmYjEwYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxOWZkZjE4YjdiMGI4NmFiZDZiOWJiYjQwZTEyMjA3MmJhZjQ1MTU3MDA1ZDMzZmZiMWRjOGY0ZDYyNTM5ZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4ZWUyY2Y2MDdkYjA1MGFhYzI2ZmM1NWVkNGQwZWYzZDkzOThlZDNhOTdkNzk1MjFlNmIwNzA2N2YxODUzZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c37ad5fd8be94e03a78efd1c18a4921f",
+      "statement": "`keepAlive: true` must never be put on a Riverpod family, because every argument tuple would retain its notifier, cached rows and Drift subscription for the rest of the session; `categoriesByTypeProvider` states the ban in its doc comment, and the search-detail family's `keepAlive` was removed after exactly that leak.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L132-L137",
+          "version": "repo-lines-v1:sha256:2dffc57bace07b3847b8b4dcaf6c10d5062d83353a9652848bc19032d805b8b6:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQ5NzBkYTIxYjgyYTU0MjZkMzIzZjI2MzQyMjg4YjEzNDJiNmE3NGIxMGY5M2UxMWQwZDBhOGJhZThjZGNkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYxZTg3YjA1ZTgxYzUxODQ3N2RjNDFlMzVkNDFkZGIxYmY2NjA1N2I4MTI5NzYyMWM0ZDAyOWU0MGM0MTJlZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDM5NmIwZmU5OWMyZmJhN2Q0NGVlMDNiOTcxOTk1NzExZGFkYWE3OTQyNjUzOTJkMTBkYjgzMDY3YWEwY2E4MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDZkOGI5ZDU1MTVlZjZjOTM0ZWMzNjNkNjkxZGQ5MjI4NTQwYzE3NTZlNjk4MGM1MjEzNDk2NGM5Y2UzZTdlNyJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/search/view_models/category_search_detail_controller.dart#L1-L20",
+          "version": "repo-lines-v1:sha256:acf0b69053b0ab6e8a0311257d4d54d70bb679e2dd0d1128a43fec411576a71a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1ZTMwNWY0ODIxNzAzZjFmZDZiOWI1ODVjODlmMTRlMzA3MjI5MjY2MjMwNjYyMjc3NmE2MDgzNWI0ZjljM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmMmJhN2NhMDllNTEzNjJiYmU3NTEyZjNlYzI5Y2IyYWJjMWExMjYzZjM1ZTYzODgwNjYzYjljNzlmODg5NTQifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/categories/view_models/categories_controller.dart#L1-L38",
+          "version": "repo-lines-v1:sha256:356317c3730562e776cd6687d9452f1aca62193af75e43f9f23f5bbc2edf0ec0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmYTBlZWRhMzUyMzYyYjc4Y2MxYTFlNGFjYzBkZDJhZjUzMTMyYjE3MWM5YTdmZmJkODZlOTMxMGE0MWUxMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZGRmYjkzNzFlZWE0MTk4MzEyNjA3MTNmNjQ3MWJiOTg3YTMwYjllMmYzMjY3MDA0MmMwNDQ4Zjk0ZWNhMWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxNzJhOWVkOGRjZjEyYzg5YmQ2M2Y4MTcyNjRmZDRiZjk2MDk1MTkwMjM1OGZhZDJkYTRhNzVhMjVmNzBlMGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cab28202d515428e96c97dba283668c8",
+      "statement": "`CategorySearchDetailController` keeps its autoDispose family instance alive only while an undo is pending: `deleteTransaction` takes a `KeepAliveLink` via `ref.keepAlive()` (`??=`), the link is closed on undo and on both commit outcomes, and `onDispose` nulls the emitter only behind an `identical(_emitter, controller)` check so a late `undoDelete` or in-flight commit becomes a no-op instead of adding to a closed controller.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/search/view_models/category_search_detail_controller.dart#L139-L167",
+          "version": "repo-lines-v1:sha256:35a36e23914bf31f23bc4d114c1eab7212c44a9aa89364073c37ee54d4adfe55:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwZjU2MjVjNDhkYWRhZmY3MWViOGE1MDc3NzZiMTYyYzM2MjE4NDQ3NDNiYTE4MGIyZTA5Y2JjYTEyNmQzMzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlOGJlZDk2ZjQ0MzMyODVlMjU5NTdmMDcyN2UwYzAyNzA3ZmJmNmUzZmVhODQ0ZjhkNGViNjMwNzVhYTEzZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjZmY2OTgwNzkzNjlmYTc2NDk2ZjNiNWE0NGZiNWE1OGY0OGVmZGM3MGY2NGI1MGQwOTQzM2YyYTg0ZWJiODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4MDZlOWJkMmQyOThkZmY5MDhhMzFlNGQwNzM1YmQ4MDUyODE2NGEyYTMxN2E4OTgyNTQ3NjdkMGJhZGFmYmIifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/search/view_models/category_search_detail_controller.dart#L178-L186",
+          "version": "repo-lines-v1:sha256:3beb8026299add00721b2da1e4e138d316d609babd2fed945af066b8d83be7d2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmZmOTlkYzYzZDU1ZDU4ZmIyMWRhYWMwNTA5MTRiMzkwMmZmNTVjMWJlZWE4ZDVmNWE2MmE5MWI1NjA4MTI2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGNlYzI4YWQ1OThiMjVmY2NmNmE5NTM1Yjc5ZjgxMTc0ZmY4Njk5Y2UyODA3MTcwN2Y2OTJlNGY2YzNjNmIwNiJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/search/view_models/category_search_detail_controller.dart#L82-L98",
+          "version": "repo-lines-v1:sha256:d321f04623db57737e0a38ed641670f6c4b327712370caddea15de7a826e33b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjNThmNGFiNTYyMTM4M2YxMTViMjMxYWFkNWQxNGEwZjZiNWQ4ZTJmNzczOTNlOWRlODY1ZTAwMjZmMzIxYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkNWY3YjY3NWUxZGJmNDZiMjEyZDA2Y2U5NmNjZDNhYWY4ZGMyN2Q1NmE1NWE3YzNlZjc1YjRmMTgwNmNkODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmYjcwNjM3YmRkMjhhM2RhODVmNTgyODBlMjllMzdhMDdiZWQyZWNjZjg3ZGMzNDg2ODkyNmY3ZjIyM2Q5YzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1bfe9e7fc5e6430387898dd1c0934391",
+      "statement": "The undo window is a shared 4-second (`kUndoWindow`) pattern: the pending row is hidden optimistically with the repository untouched, a second command commits the prior pending item before starting a fresh timer, undo cancels the timer without a repository call, and a failed commit clears the pending field so the row reappears and reports the failure through the effect listener.",
+      "evidence": [
+        {
+          "resource": "repo://lib/core/constants.dart#L5-L7",
+          "version": "repo-lines-v1:sha256:3e603396aff41fa60bd0c84ba5c4df78c9413f28c6ebed88ea1661636c9be1dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYThmZGQyMmM4MmU3ZTc3N2NkMGUwNmZmYWY3NTkzM2FmY2FiZjgyOWJjYzQxMjA2MTcwODZjMzMyNmU1YjZmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWZhZDk3MmZjNjU2MDQ2YTE1MTE4YzcyNjE2M2ZkYzgxY2FkZGRiMjE3N2QxNzM1OGQ0MWRhYWVmZTk0ZDYzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGU0MTJiYWI0NDk3NTE2NzljOTNjZWNhMjdkNDdjNTQ1NmQ3YzIzN2MxYzE5NzJjOWIyNWQ1ZTE1YTUzN2FkYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/view_models/pending_controller.dart#L78-L125",
+          "version": "repo-lines-v1:sha256:c371e1c11aaa7baf6e4cc5f241f17efe474229eac9b4455cbfaa7762fc7c3ef9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlYTgyMmUzMzU4ZTIyZGI5MGM2NWNiYzI5N2NjYzQ1ODViOTg3M2E4Y2NhYzY0NDBhYTE1ZjdjZDk3YzhhZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwYWI4ZDMyYjBjMjMxMDVhYmMzNGQwMmJjYTU2YTEwNmM2MzgxNWRkMGUxMjhmNWVhMjBkYmY1ZTQxNzZkM2UifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/shopping_list/view_models/shopping_list_controller.dart#L65-L100",
+          "version": "repo-lines-v1:sha256:c732c7efd2e7eb9b5d47df3a7eed7818811d3ce3ee66c9189c3ec507c44902a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyNDAzZTJmOTg2Y2YzMjk1ZmU4NjJmMDIyYjg1MTQ3ZjEwYWU1NTE3MmJmMjJlMDEyMzYyOTQyNGQ1OTVlNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3MGQ4YTkwN2JlMWZkZjFjMzFkODc1Y2E5NTVkNDFiNWQ4MDBlYzA5OTQwMGIzNDExZjAxNGU1YTAxNDc1ZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhNDc5Y2I4Nzc4YmVlMzA3ZjY3MjVlZWY0MjFjOWQ2ZTliMmI5Mjg2NTUyNzAxZWU2OTBlMDhkYWVkYWYwYWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_249c7a545573455a8e43dd4b8498fa70",
+      "statement": "`PendingController` is not a family and is therefore `keepAlive: true`, matching provider lifetime to its timer-backed skip workflow so a skip still commits after the screen unmounts; its `ref.onDispose` cancels `_undoTimer` and nulls `_skippingId` so no timer survives container disposal.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/home/view_models/pending_controller.dart#L41-L58",
+          "version": "repo-lines-v1:sha256:be63c5ddf0131d0364952eae63bde649cb30ada9b67d490e8ca16cd4d5c1b7ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViYzAzYWY2NzMzYmQ2NTA0Y2VkMGY5NzA1NWU2YjRhYzc3YzY3NWJjYjc0MjE1NGJiNmZjOGVjMGViZThmMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlZTNmNTRhNTg1MmVkODI1YWExOTBlZjc3M2QxZDJhNzNlMzc3NjJmNTk3MGU4OGVlNzQwYjBiMzlhNjA0OTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3MGQ4YTkwN2JlMWZkZjFjMzFkODc1Y2E5NTVkNDFiNWQ4MDBlYzA5OTQwMGIzNDExZjAxNGU1YTAxNDc1ZWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e07c826d88a04a8ba4b29f885ca76cff",
+      "statement": "The `dependencies:` list on a `@Riverpod` declaration is the scoping contract, enforced by Riverpod's debug assertion plus riverpod_lint's `provider_dependencies` rule (which CI enforces via `dart analyze --fatal-infos`); an omitted entry throws inside `build()` and surfaces as an `AsyncError` that renders the screen's error branch with nothing printed to the console.",
+      "evidence": [
+        {
+          "resource": "repo://analysis_options.yaml#L44-L62",
+          "version": "repo-lines-v1:sha256:2d21aa5779e5bef45788ef3f75d0f3984d4a46951b37dce9f90286b788c45c50:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiNzg1ZDk4ZDRjN2NhNjUyMTYxNDZhNWMxODEwZjk2MzZjNjk4MzRlODBmODU5MTNlMzY1YjdjYWRjZDBlMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MTkxMDBhMTdjZmY3NDI4OGFjY2NmODA4ZWE2YjllMzAyZTYyOGJjNWZjYjJlYmVkMDU2Mjk0OWU4OGZmZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhOTJhYzQyZTE4NzUxOTg4ZmRkM2EzYjY2NmY3ZTc0OGI3Njk1YmU1OWMwYjkzOTVmNDRmOTBkYmEwYzY3YTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwMzQ0YzhmZTA0OGI4ZTI3NjhhMTgyMzJhZDA2MDUxMTBiYmJlMTcyY2IwZTk4Y2JlYzVhMDc0ODMxNDEwYmMifQ"
+        },
+        {
+          "resource": "repo://docs/solutions/runtime-errors/riverpod-cross-provider-dependencies-assertion-2026-05-10.md#L83-L100",
+          "version": "repo-lines-v1:sha256:fd643ea5c5f6185d0dc5a301fb45e6a697946a722e46604cd7543ac0fe075623:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MzgyZTAzMDQxMWU2M2YyY2M3ZjYxYTgwNDIyNWVlZThmNTZhNTMzYWRjMDAzY2ZhYjE5ZDI0YmMyODE4YmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhMTA1NTQxZDY3ZGFmMDU5NTgyZGFiMjE1NWJkNDYzMTY5ZWI5NjhlZWZhODkwMmI5N2Y2ZTE4MGU4YzNmNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzMGU2MDEyZGJhMWE0NTM5N2RkMWMzYjEzYWNlYzQxNWI3MDIzNDMwZWFmYmZkODU0NGM2ZGYzZmY3YjU4MWYifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/search/view_models/category_search_detail_controller.dart#L47-L48",
+          "version": "repo-lines-v1:sha256:3a09c066948289c6d159ceb0a4c79da9968a138b4dafd7160311182218cce1d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjgxOTgzYjUwMGYxMzRkZGFmODg1ZjY0MzE5NTM2OWZkMzU3MDhlMmI5MjhlMzkxMDA3OTA2MGY4MTdkMTk1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNiNDY0YWNmYWZlNDE5NWY5ZWM5NGYwMjljZDhlOWZkM2RlMjNhOGU3MjhjZmViYTA0ZmZkM2Y2M2QxMWFmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTI3NGI2NTRlMDk4MTc2M2I5NzhkOTYxNGM0YzE4OGRhODg0MjBhODUwYWIyNjQ4ZDgzY2M3M2ExMDhjYzE1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzlkNTc3ZmM5ZjNmNWQ4ZWEwNWIxZGJmYzQ3NDE3YWY4MDBhMjM2YzhmYTAwMmMwMGIzYjRlZTA3ZmYzNTYxYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_307befd71ed3489e8d9f0aa3490fd9f0",
+      "statement": "Adding a scoped provider to a controller cascades into `@Dependencies([...])` on widgets and test `main()`/helpers and into the router's `dependencies:` list (requiring regenerated `router.g.dart`); `@Dependencies`, from `package:riverpod_annotation/experimental/scope.dart`, is lint metadata only, with `ProviderContainer` plus `UncontrolledProviderScope` as the alternative when a test cannot carry the annotation.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture/testing.md#L22-L22",
+          "version": "repo-lines-v1:sha256:fda1b37ca012e6f009fa069e1c7cfab741a7b392176dbcb44cbc520de33ab82c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmRhMWIzN2NhMDEyZTZmMDA5ZmEwNjllMWM3Y2ZhYjc0MWE3YjM5MjE3NmRiY2I0NGNiYzUyMGRlMzNhYjgyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmRhMWIzN2NhMDEyZTZmMDA5ZmEwNjllMWM3Y2ZhYjc0MWE3YjM5MjE3NmRiY2I0NGNiYzUyMGRlMzNhYjgyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWE1ZDdjM2JkYjhjYTFjNmUxYWNiZWJhNmZiYjhjZDkxMzYyYWIxNGY4MDg4NTM3YzJiNzdkNmI5OGE1YTQ4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTRjOGZjMDQxZDU2NWJhZWZlMWQ5MWMyMWVjYTY1MGNkOTIwNDlhNWEyMTg3NjVlNWMxNTc2NGMzNTAzMjRjNyJ9"
+        },
+        {
+          "resource": "repo://lib/app/router.dart#L58-L62",
+          "version": "repo-lines-v1:sha256:75df6ef83b0bd36f08adfbd254055be0a83064cefc6fca4323e6ba6282209d80:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmJiNWQ1MTJkNjUzNzRjMmY3OTQxN2EyNDQ3M2FiZDk5OWI0MmQ3NTViZjFmOTBiZjNmOTE2MDA3NDViNzlkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTc0ODY0OTYwZWNjZjgxMjQ1N2Q4M2EyYjcyNDc5OGI4YTI3YmJjYzY5YzlhZjg0NjMyMGI5ZjY4ZTgyMTZiOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWQwNmI0NTYzNzJkY2I5MDJkNmE5N2YzMjUyYWU1ODEyM2YzMWRiNjZlNWM5NjlhYzU0NmM1NGY1YTZkODAxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWYzYzc1NzJiZTUzZDVmYzVmZDYzMWUyN2Q5ZWZlMDcxMzZjOTg1M2RhYTY0MDQ4OTA0ZDhiNDUyM2IyNjE3MyJ9"
+        },
+        {
+          "resource": "repo://test/support/test_app.dart#L78-L84",
+          "version": "repo-lines-v1:sha256:86b77d47040b591d1df03785e08fff79fb9ad36e11f8d264ad5bd22464de6815:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjgyN2YzM2Y2ZGM1NWU4ZjJjOTQ2MDE1ZjNhZmRjODliYmExNGJkZmQ5YTUwOTA1MWEyM2U4ZjkyNTBlZWIwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFlNDZjMjg4YzkwMTJjNGQ2Njk2ZGI4MjNmZDM4YjQ3MWFhMzM1MjFhYTNkNjY5MWI4MGFmMjNjNWZhYTE2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDBlNzY4Y2RmYzczOTAyODQ0M2NiMGFlMzJmYmZlZDg0MWM1MDM2YWVhYWQ5YmE2ZTVkZTA3ZDM1ODU1NTY0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDAwMmNmZWZmNDI4YTlmNzM4NTMzZjZkYzc5ZWFjMWY5ZTRiMTg3YjIwZjFmYWI2YTRhMTFlY2NmYWFkMmU3ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5141d42ae16c41b0ba7fbe96f7d9c0ee",
+      "statement": "`build()` and controller emit paths stay free of I/O, side effects, logging and per-row formatter construction, and a recompute path must record what it has already requested because the fetch or write it triggers can re-emit the invoking stream: `ChartsController._emitIfReady` tracks requested currencies in `_refreshRequested` scoped to `_refreshRequestedFor`, cleared in `build()` and `retry()`, which stops a currency the service never returns from re-firing `refreshAll` on every FX emission.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L130-L130",
+          "version": "repo-lines-v1:sha256:ae22d24cd9f608a8112b581a80a1358029342e19d987054ce07668118aadd720:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWUyMmQyNGNkOWY2MDhhODExMmI1ODFhODBhMTM1ODAyOTM0MmUxOWQ5ODcwNTRjZTA3NjY4MTE4YWFkZDcyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWUyMmQyNGNkOWY2MDhhODExMmI1ODFhODBhMTM1ODAyOTM0MmUxOWQ5ODcwNTRjZTA3NjY4MTE4YWFkZDcyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWVjYjEzNGUwZDgxMWVlYTRiZDkwYTgzZjMwM2FlZTIxYzg5ZWMwMDczYWUwOGE0YzRkNDI1NGRkNjYwYzQ1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2RjYjhhNjBiYThjOTVmYzBlNTJkMzBhZjc3Y2E4N2MxYmI5YThhOTRhNDhlYmM1MWI0MWUwNjVkNzg3YzJjYSJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_controller.dart#L265-L278",
+          "version": "repo-lines-v1:sha256:8be140db86839d6f25f821db07660464664e00199d4b77c1f71fd476f346cd85:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNzk1NzE3YjkzNGI2ODg3OWNlZDg1OGE1MjZjODdhMjY2OGE4ODRmMjk4ZGJlMzVkM2U0MmRmNjIyNWE1MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiOTIzOTgyNGJjYTI3MWJjMmYyZjUxNTljODU5ZGRjMzMzMGJlZGE2ZGY0YTc3YWY2ZWU0YTA3YjdiMzVlNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiNjRiOGMzMjE2NDhjYmFiZGMyNDYxYzZmODRiZThkM2VjZDUzZWM2N2Y2NWUzZjg4ZTNkZGQ2ZjllNzE2YmYifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_controller.dart#L68-L75",
+          "version": "repo-lines-v1:sha256:16a4f479279fa1c62084e9423c115e15548946c994578b0569ed2e99233f3723:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRlNWE4ZTIyMzgzOWZmZDQ2ZjQ3YzAwMTM4ODBjNTQzN2EwNjg4OTEwMzI1MjkwODgyOGI1MzE4N2UzNGNkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNmY2RjNGI2MTgzZTg2NDJhYjhkNDUzYzJlODljMTk0MDBlM2NkMDBlODgzYmEwZDBjM2U5YWQ4YzJjOGY5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGQwM2FiZTA1MDQ5ZDViOTAwOTA4NDQ1OWYxYjk5MmVjMDlhM2RjYjExNTRkNmZlNWM2ZjI3ZGUyYTVmMjUzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmVjOWY5NDZlZTYyZGI5NDYzMjdhMjZjZTkyZGM4NWM0OGMwZjIwMzE2MzJjNjM1ZDdhNWU0NDViNGRiMDE3YyJ9"
+        },
+        {
+          "resource": "repo://test/unit/controllers/charts_controller_test.dart#L676-L676",
+          "version": "repo-lines-v1:sha256:ed0d94a1545410f7c7df169f0f67793951eaf1e76e6a7d597353990ea36c49b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQwZDk0YTE1NDU0MTBmN2M3ZGYxNjlmMGY2Nzc5Mzk1MWVhZjFlNzZlNmE3ZDU5NzM1Mzk5MGVhMzZjNDliNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQwZDk0YTE1NDU0MTBmN2M3ZGYxNjlmMGY2Nzc5Mzk1MWVhZjFlNzZlNmE3ZDU5NzM1Mzk5MGVhMzZjNDliNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDA5MjViYTE3YzU3NDcyNTQxNWUzODI0NTI4ZGQzYmMzMGU2MTFhZmFlNGE1NjI1NmU4YzA2ZmVmN2JkZmUzNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWFjODZlMjRhMTUwZjY3ZmJlMzk1MTBiMjRkMTQ1NjE4NTdlZGY2MTE0NjgzNjkxYjIxN2M4OWM2N2VmYmM3OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d570c497008b409fba5d0d782c7e7dd6",
+      "statement": "A keepAlive provider that listens to another provider requires that dependency to stay alive as well, which is why `chartsFxStatusProvider` and `chartsCurrenciesByCodeProvider` are declared keepAlive for the keepAlive `ChartsController` that listens to them.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_providers.dart#L118-L127",
+          "version": "repo-lines-v1:sha256:42603f3dd2d6e4b3dad36871224ceb9a4da58bea3f525ed80085edb0f388aa37:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkMDdjYjJkNDU4NmNmMTdhZWVhMWRkZjkzMDEzNmZmZTE1NTQzMTU0OTE5YTI1YjU5MDU0YWQ0NmFiMWNiNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0Mzg5OGIwYzcxNGRhNTA4N2RjNDRkYmVmZmFmZTkxNDgzZDAzMzE5YjkwZGJiNzk2MThjZGNlOGRjMWFmNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_providers.dart#L62-L70",
+          "version": "repo-lines-v1:sha256:3738007838df6bc04085c225e212bf61feeb41f64f1a7b33aeb2fdf832647184:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjNTMxNTBlZWQ5MjAwMzIxZDFhMDI2YTQwNTZlMmY1YzYyMzJiZDdiOWY2M2YzZTU3MTM1NzkxYWJkMWRjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJlYjk3ZGFmYTViYWIyZjA1MmMzNzFjN2U2NzQzYmY2ZTQwODNhODc2NjE0NmZjYWQyOWVjOGY5MWRmZmY1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjlmNDkxZTRhNTJlZjgzNTNkN2JjZWMwYTU3NWZmZjkyMjNlODQzN2ZkNWYxZDkzNjg5MTAyMTc1ZGE0NTc2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTViNTFmMzFhMjM3MmNhODc5OGYyODYwYzc2MzNiY2RjMWY5YWEwMzI4ZWIzZjY4MWMwMGZjZDhjYzQ3MGYzZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6377f7a27b644b29c9bade93f3ae7c9",
+      "statement": "`riverpod_generator` embeds a hash of each annotated provider's source (comments excluded), so any edit to a file with a generated part requires `dart run build_runner build --delete-conflicting-outputs`; a stale `.g.dart` still compiles but makes the runtime diverge from the source (for example keeping a provider autoDispose or retaining an old `dependencies` list), and the CI Analyse job fails when committed generated files change.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/check.yml#L27-L55",
+          "version": "repo-lines-v1:sha256:49631703c4e8c8dd4d05926e17eeb8e6390d921c3bf4946a1cd1c1d3bf756f3a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNGQ0Njc5NGY2YTZmNmU2NTZlZGQ1NGEzYWU1ZWYwZDkzYWRkNDEzODk2ODQyNmNiNmI5ZTQ5ZTJlYTdlNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmZTAzYTRjYTBjMGU3YjdhYmY4YTJjMzQ5YmFhNDQ5ZDUzYjM1M2M0ODUxODM4ZTllZjZmYzhjMGEyMTQ3NDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2NTQyOTAwMGIzNmUyZDQ3NjlmYmNiMDcxZTczMzlmMjZjMWI2ZTVlYzMzYTEyZDc5NGQ2NThjYmFmMjViYWYifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L109-L109",
+          "version": "repo-lines-v1:sha256:a530e781f88ed0712fd6576000aa388e6892bdb21aeaea0dbd65a2553a713db4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTUzMGU3ODFmODhlZDA3MTJmZDY1NzYwMDBhYTM4OGU2ODkyYmRiMjFhZWFlYTBkYmQ2NWEyNTUzYTcxM2RiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTUzMGU3ODFmODhlZDA3MTJmZDY1NzYwMDBhYTM4OGU2ODkyYmRiMjFhZWFlYTBkYmQ2NWEyNTUzYTcxM2RiNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGU5NzNjOTU2MzNmNjQ5MGM5YzlhMGJkYjZjNzAyYmUyMjllMzkyMmQ5NzU4NzA4YTM4MTIzNTU0YjhhZjkyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWZjOTMyMjM4OGZlZDQxMTg0ZDEwMzI1OTkyNTJjZjA3OGI4MWVjYmI2NjhhNjc2MmNkNWVkMGJlZGQ3ZTk5OCJ9"
+        },
+        {
+          "resource": "repo://docs/solutions/performance-issues/flutter-performance-audit-riverpod-lifecycle-and-emit-path-fixes.md#L96-L112",
+          "version": "repo-lines-v1:sha256:981d18a10c1ed36b5d0ed804d29e7a4e1618a018eb2f75488945011ea59e1304:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZjRjYzliZGYzZGE4N2YxZjkxMDE0MzI3MWEwM2IyZGVlNDk4ZDcwYjg5MzI4YWU1NzdjYTVhOTgzZWI1MDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlMjBiY2U4MDI1OWZkNjc2MDg1ODM5ODJhNmJlZWM5MDBkZjgzZWRkZjc4ZjhkNDJiNWFiZWNkMThmMWZkZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5N2ViMTRhMGE3ZThhNTE1ZmE0NzM2MDNjMTM5NTE3YTZkNWU3ZDI4MzQ1Njc5NDZlZmU1ODcwYTUxMWNkMzEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.0",
+    "at": "2026-12-17T07:34:21.773Z"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:5b38da2659a3471e84668c052ec44973f63e3d4a7a71ef2bb8342caca8e83f4d",
+  "claims": [
+    {
+      "id": "claim_522661a9651f49988c0c3a830e67cba4",
+      "statement": "Ledgerly is a local-first Flutter expense tracker for Android (iOS supported) with no bank sync, sign-in or required cloud; data lives on the device and backup to the user's own Google Drive is optional and off by default.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L3-L5",
+          "version": "repo-lines-v1:sha256:57d42f95f76a8d9429d35866b03e7197adf37968ccc8a60fe5b628c96baa22e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmJlNWQ0MTc2MjQwZjI1ZDRhYmQ4ZTkwYmFiODY2YzkwOTEyNDM0NjVlMTQzNTcxOTE4MThiYjVlOWNmYzIzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdmN2Q1N2YzOWNiMWNmYWYwODc3YmVlNTRkZDIyZGRmMDRlMmRhN2FlNzQ0NTQ2NWUyN2NiMWU3MmYzYWRjYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWRhNjkzMzg0NWZkNGQxZGQ0NGM1MWIxNGYyZTIwZDVkNWRkMzkyZGE2ZWY4YjcxNmE0YWI5OTk3NzM5ODU2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjljM2JjOGYzOTVlNDA1MThlMzI0NjliMzgxNjIxZTgxMDdjMzhmMTU3NmVlODA2MGMxNWJhM2JiODk3NzgzYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fef80283361041b6be8f8f1412349a78",
+      "statement": "The app is built on Flutter with Riverpod codegen (flutter_riverpod + riverpod_annotation), Drift, go_router and Freezed, with build_runner, drift_dev, freezed and riverpod_generator producing committed generated files, so codegen is a required and repeated contributor step rather than a one-off.",
+      "evidence": [
+        {
+          "resource": "repo://pubspec.yaml#L20-L34",
+          "version": "repo-lines-v1:sha256:1f60def39b2214dec5bda205e628450556c90ee985ae80c9692a37620fa3cc29:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljYzMzYWVjMDRjOGFhZmZkNWE1YzVmNzYyNzc0OGRjNzNmNDU0NzQ0ODUyZGU3MzJhYmQ5NjkwM2Y1YjlhMzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjNTYyNmU3ZjNlYTcxNjk5N2M3MDI0YWYxMjIyY2I0ZjNjODc5NGQ5ZGJlNTIxYmZkYmM4MzhhYTE2YTNmZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0ZjRhOTAxYzBiOWY0MTI5ZTgzMWUwNGNlNWU1ZjFjNzRjZWQwODdhN2JiZjgzZjY4ZmE3OGQ0NzU4MjJjZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiY2YxNDg1YzcyYjE4NzM0YjBkZTQ5MDE0NWVkZjYwNGQzMDcyY2M0YzA5NzI1NGFiYTAyYjkwMGExZTA4MjEifQ"
+        },
+        {
+          "resource": "repo://pubspec.yaml#L82-L86",
+          "version": "repo-lines-v1:sha256:4be00f91912b3b667ffd3ddb21bcc6e029b90889462c0038840111977f54cb63:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUzODhlYWU5YzM0YWNlZThlZWQ0MzFiZWVhNmZjZTYwNzBkZjUzYjYzYmRkOTNmZDgyNWEwNzE2ZmRjYWYxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjVmMTBmM2IyNTYwODExMmFmY2YwMGE0NmU3MzU5N2RkOWQ3OTg0M2NkMWMyNDQ3ZDZhYTE2MjIxOGQ1NzM3YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTUwZDUzYTdmNTJhNGQ0YjAwNmJiN2JhM2IzZmZiZDc2YWQwYTM2ZWI3MGE5NzcxYWM4Nzg1OWNiMDU1ZGJkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTJiNDAyYmQwNTFjYTRjZTE4NmI3ZmExNjVjYzg1NWIwZTJmODRmOTRhMTY4ZDRhYzY5ODRkMTc2NzcwMmI3MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e5d5a58419ee4ba2b86ad8c7d1a6edc7",
+      "statement": "PRD.md is authoritative for architecture, schema, routing, layout, bootstrap order and dependencies; docs/architecture/ summarises it by topic; README.md and PRD's Project Status block can lag and the checked-in code is trusted when they differ.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L79-L83",
+          "version": "repo-lines-v1:sha256:cd94daa1e5ed3e2e17985cb14bbd3cb64d55d9a4f63909d1260c3fc345a46a47:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NjYWM5MWUwMDhkYWQ5NThkNDhlMGI2N2VkMThhZmVhOTBlNjk3MWM0NGZhZmZiYWIwMTVlZWJhZWZkYzVlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA1YjUxNmU1OTFkZjAxNDliNDMzYTE0ZDEzMDNmNTcyNzU1MzAxMWY4NTA3YWFiZDViMzllNmUxYjEyMDU0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjk2M2Y3Y2YwM2Q2MjJlY2NhOGNhNjM4NTk1MGUzOTdlZWQ4NTNkMjQ1NTIxN2JjMDU1ZDgxZjIzMmZkMWI3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGY3YTg2OGQ2NmQ5OWU4MDMyNjk1MzJkMGU5NThlNTIyZjQ2ODQ2YWMwZjBlMzI5NDBmZjhiYmI2ODhjNjQ4NyJ9"
+        },
+        {
+          "resource": "repo://docs/architecture/README.md#L16-L20",
+          "version": "repo-lines-v1:sha256:67033e4228fe752600b1ea9ea32f06ce082d37092f7fb25fe6251bfc83a01bf2:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NjYWM5MWUwMDhkYWQ5NThkNDhlMGI2N2VkMThhZmVhOTBlNjk3MWM0NGZhZmZiYWIwMTVlZWJhZWZkYzVlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTI5ZTY5Y2NiODdhZmQxZmI0NTc5OTY4YzVkMTliODhjMGFiMGU0MmJmMjY5ZGU4NDJmMjNkODI2ZDUzYTFjMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWVlMGRjMDc0ZGY0NmRjNzljZmIxMThhNTkxOGJlMmE0MzBkMDMzZTY5YjdhYjU1NTI4NzE3NDNhZGQ1MjhhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzU4OTAyYTlmYzAxYjVmMmM5NDA0Yzg1OTgzYWNhZjgyNGNlZWM1ZWM3N2Q3NDJlZTczN2JhZmU3MTk5M2Y3OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ddbaa6a625e4cc49a8a6b6ea9170919",
+      "statement": "Layer boundaries are enforced mechanically: test/unit/architecture/layer_boundaries_test.dart scans every lib/**/*.dart import and export against the regex rules and baseline in import_analysis_options.yaml, and a baseline entry that no longer occurs fails the test, so the known-violation list can only shrink.",
+      "evidence": [
+        {
+          "resource": "repo://test/unit/architecture/layer_boundaries_test.dart#L1-L23",
+          "version": "repo-lines-v1:sha256:4761bfbbc2cdde897993748cae62bf934f1e777abd776bb86fba8f2cbcb87008:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViOGJkNzNjZWQ1MTZlYmUxZjc4NzJkYTUxNzFjMGIxZGJhYWEzYmJkMWJhOWQ4NTM1MDRiZmM4NWE4ZmFlMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5Y2JiMDQ0NGViMzRmMjZkNmJkZDIyYzlhYzlmNzg1NDU5MTg3Y2YwYjIyYTc4NTU3NTc2MzU0YTU2Yjg4MTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkMGVhZjQwNmZlYWI3OTE4NzgwMTliZWFmNjJiNGVmNDcwOTM3MDMyOTc2NjdiMjFiNjQ3YTg5NzA2ZTU2NWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_530b80c5191c4b01aa17b089b5f6873f",
+      "statement": "The CI check workflow runs the architecture test suite before the full Flutter test run, so a boundary violation fails a pull request earlier than the rest of the suite.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/check.yml#L103-L108",
+          "version": "repo-lines-v1:sha256:5b025942baf917fab8b19328cc6c7d6dd1bb7c9cf4fdef425f7faca7cf498150:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODNlYWRiNmU4MWQxMjE2OGZkY2FiMzg5MGI5OTRjZTRmMWIzNzE4ZjkzMDRhMGRjNDE2ODc2NDU2N2RlMmUyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ3ZmIyN2E2ZmJhZWRiNGY3NmU1MjRlZmYyMTE2NDVjZDQ1MWI0MGZhMWJkNWQzZWZjNGUwMmNiZDgwODg4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2IxMzdjY2Q3YTczZjYyNzYxMTU0ZTRlNGJlY2U3YTMxZTk0NjBjMTMxZGU3Yjc1MzdkZTExZTZhMWU5M2Y0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGI0MzI2NGYyNTU4ZDg1NDNjYzFiZjc0ZWI5ZGE3MjVmMjU0YzE3YmZlZmU3YTAzZTgxZjg3ZDVkMzgzNDA1ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_52629aa8b9754bf0ac059867d0b4f710",
+      "statement": "The current Drift schema version is 8.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/database/app_database.dart#L76-L76",
+          "version": "repo-lines-v1:sha256:763ad8f427a2608b1f7775044726637d4333447114e0bf00d652b021e93daf87:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzYzYWQ4ZjQyN2EyNjA4YjFmNzc3NTA0NDcyNjYzN2Q0MzMzNDQ3MTE0ZTBiZjAwZDY1MmIwMjFlOTNkYWY4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzYzYWQ4ZjQyN2EyNjA4YjFmNzc3NTA0NDcyNjYzN2Q0MzMzNDQ3MTE0ZTBiZjAwZDY1MmIwMjFlOTNkYWY4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDMyOWJjOGQ5Y2VhMjA3N2YwZmI5MmQxYzAxNzNkOTIwZDUyMDYyY2EwMzc2YjkxODU3OTMxYTJiOGM5ZTExYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDFiYWRkZDlkMDVjNTU1YzBhZmViY2JhOWI4YzU4ZWVmOWZiZTk1NTgxZGQwM2U4MTcyNTBiZWE2M2FhOTJkMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_07b7294ef83b49e0b13f858ce2593373",
+      "statement": "Backup snapshots record the schema version they were taken at; the restore path compares it with the app's schemaVersion, treats a snapshot newer than the app as not restorable, and separately handles an older version during the restore.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L150-L200",
+          "version": "repo-lines-v1:sha256:5dea351a2fb673f9d7d48f1ce6efa22b898659764d3d0956404ad7568d042038:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZGY4N2E0NzMxNmM3MDhjNTUwMjA5OGU5YWY2YzQ0NTM0ZWI4MGJlYWRjZjYwNjMwMjhlZmNhODU5MzdhYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxNTY1MGFhNmNhZjRmYzM3Yzc4YTZmMTE1OTIxMzE2ZjA5MWFkODI0MTM0Yjc1MjRmZjNjMDUxOWVmMzI4NjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwNGI4NTFjYjcxNTliMmJiYzI2ZTgzNjNjNTcyNDIxZjgxYmY0ZTE3NzQwNjVhOWVjMzNhMmUzMTU4NzIxMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNjUxNjc0YmY1YjNjODE4MWNjMjkwMDIxOWI1NmJhMTc5MmI5NTAyODY4YzUxM2U3ZjFlYTY3MjEyY2Q2YjUifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L370-L375",
+          "version": "repo-lines-v1:sha256:8de529730d91818d77b4c39d3f941c5952795d0c90100fa978628ec2631dc5bc:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRmZmVlZDMxYTBlNWM2YjdkY2EyNDYzYzU0ZTUxN2JmODA0NWU3YjlhYjJlMDg3OTE3NDE4YTA5YTg2Yzc3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY1ZGIwM2VkNmQzYTBmMzMzNjZiM2EwMTA2ZjUxZGI0MjhkNWFjNWZiOGJjZGYxZjYxNTYxNWEzMTU1M2Y4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzJjY2EwNDczN2ZjNDgzYjE0ODQ4NGViN2NjZjgzOTNhZDE4YzMxYzEwOTIwNjI5OTdmZjM3NDc1NjE5ZGQ0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjkwODRkODNjMjA3NWI4MzlmNjY1ODA5ZDI2Y2I1OWE2M2U1Y2JhZTg4YjA3MGYxMGQ3MWRlNmJmNTJjOWYyMyJ9"
+        },
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L99-L110",
+          "version": "repo-lines-v1:sha256:f8afe67ab639e0f7b2cfd22c029f8675f7d1a4644ecf37a8ae78b8fbfe7e7ad6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNmNiN2M1YTI5NjZlNDk0ODIyMzM3Y2ExNjc1YjMwZjJlOWJmOWM1YTQ0MDI4NDI1MDMwNmYwY2NmMDg4YTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2MDcyNjdlZTQxZDQwN2QwMTE3OTJhNzRhOGUxMGE0YjU5OWM3NWVhZDczZjA4NDdkZjU1N2M1MDNmM2FkNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkZmE5ODE0MGNhMjI3OTdkMDVkZWY2ZDg0MTJmZGMyZTlmNjEzYjhlNTNkMzBkMDJhMTk4NDFmMzBhZGJkMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmNTZlYzI2OGRjM2YxZTZiMzJiYzY3YzNmMTYwZjAwZmZjNzgxN2YzMjhlYzgwMGYwNDgxNGMxMGE0OWI1OGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a0022b78d6414692b2671ca1671b2b89",
+      "statement": "A downloaded restore file is staged beside the database and swapped in during bootstrap before the database is opened, with the previous file kept as a .old copy.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/bootstrap.dart#L122-L122",
+          "version": "repo-lines-v1:sha256:f51788571712c8b48f166bb653142c9f547596b716d3cebdbfe063dabced5edd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUxNzg4NTcxNzEyYzhiNDhmMTY2YmI2NTMxNDJjOWY1NDc1OTZiNzE2ZDNjZWJkYmZlMDYzZGFiY2VkNWVkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUxNzg4NTcxNzEyYzhiNDhmMTY2YmI2NTMxNDJjOWY1NDc1OTZiNzE2ZDNjZWJkYmZlMDYzZGFiY2VkNWVkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTgwODZiZmJhYTUyN2I0ZmMwMDMyZjgyYmEwMGY1YWNjMGZjOTBhNmE1OGI3MDJkZGFhNTMzZWMxYjk0YWQ2NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGI2YzYwNmY5MDBlOGMyYzM4NGE4NjIxZDNlMWY4NTRjYjA5YWI2ZWYwZGZkODVhMTc4MWIxMWVhZWE0ZTVlNyJ9"
+        },
+        {
+          "resource": "repo://lib/data/services/database_file_service.dart#L23-L55",
+          "version": "repo-lines-v1:sha256:a29c39f9311bf2620a9568ec4b4ceb51b35a2a0a08b99f81ed42582350ce4739:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzZWEwMDY3YWNhNTMyNDg5ZWU5MTIyNjM5YjIwNGNlMzg2YjE5ZGQ2N2M4NTgzMDk3YWNiNTIxMzY1MTZmMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkNDk1YjkyMjBkNTcxMDNmZDA3NjljODdiMDIyYzI5YTczY2I1Y2NkNjU0MGNiYWY1NzU0ZmJiZjM4NmFmZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiNDlkNWQ1ZDE4NjJkN2RkMjhiZWViOWRlNDI3Yzc4ZmI1Yzg3NmY2YTRkODIzOTZlNGNlZjg2NGRjNTI3ZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0059b5cb8cb741cab38c09e60a994f0b",
+      "statement": "Localizations are generated from l10n/*.arb with app_en.arb as the template into lib/l10n/app_localizations.dart, and the bare app_zh.arb file is an intentional fallback shim that codegen requires and that must not be deleted.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L111-L111",
+          "version": "repo-lines-v1:sha256:b64c69c42fc1f78b3561e4016b0af0d49c67214abb5dbeadf4e9c2bfd140a948:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY0YzY5YzQyZmMxZjc4YjM1NjFlNDAxNmIwYWYwZDQ5YzY3MjE0YWJiNWRiZWFkZjRlOWMyYmZkMTQwYTk0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY0YzY5YzQyZmMxZjc4YjM1NjFlNDAxNmIwYWYwZDQ5YzY3MjE0YWJiNWRiZWFkZjRlOWMyYmZkMTQwYTk0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQyYTUzZmM0NDUxODcxYjI3YzQ4NDM2OTA4OTM3Y2IxMmEyNzdiOTI2ZGRiYmZhYTI3Y2JmZTY0ODI4ZDQyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTUyMDUzODRhMzljYmU2OTIzYjZmYjU0NTUzZmYxNGVmNmFiMjU5Mzg0Yzg5Yzg4NzE2M2VkODlkYWE3ODg1OSJ9"
+        },
+        {
+          "resource": "repo://l10n.yaml#L11-L18",
+          "version": "repo-lines-v1:sha256:6d584f9a54460d6211338bca74e41261c50c1b025a6965d4b98259331569d63a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWIyMTkzNWMzYzk0YzViNjJhYzI0ZGYxOGU1ZDMzZTUwMmY4YTBkOWRhMjU3YjRlZWZiNjE1ZjE1ZTU2MjJjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDc2ZDAxZWYwOGY2ODk2NWZkZWNmMzVjOWVjMTU3ZDYzN2NkNzA3MDcwOTQzMzE0NTRiODhkMDAzMjJiZGJjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWFjZGNkYTVmNDg0MmZiNWNiYzBiMjBlMTJjOTNhNjEzNmFjYzgzZWQzMjQwZGUxMTAyYmY0Y2E4YWNmMmEyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmRkZTdkMzNlYmM4YmRmYjI1NjNkMDkzMTRkYjIwYzM5ZTQzZTI3MmYyNGY3NWZkMWRkODRhMzViYTIxYjFkYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_93b0081fca1d4b97b3a0a6d9ad5416c1",
+      "statement": "Every edit to a file with a generated part (@freezed, @riverpod, Drift) requires rerunning `dart run build_runner build --delete-conflicting-outputs` and committing the result in the same commit, because riverpod_generator hashes the provider's source and any code edit leaves the committed .g.dart stale.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L109-L109",
+          "version": "repo-lines-v1:sha256:a530e781f88ed0712fd6576000aa388e6892bdb21aeaea0dbd65a2553a713db4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTUzMGU3ODFmODhlZDA3MTJmZDY1NzYwMDBhYTM4OGU2ODkyYmRiMjFhZWFlYTBkYmQ2NWEyNTUzYTcxM2RiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTUzMGU3ODFmODhlZDA3MTJmZDY1NzYwMDBhYTM4OGU2ODkyYmRiMjFhZWFlYTBkYmQ2NWEyNTUzYTcxM2RiNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGU5NzNjOTU2MzNmNjQ5MGM5YzlhMGJkYjZjNzAyYmUyMjllMzkyMmQ5NzU4NzA4YTM4MTIzNTU0YjhhZjkyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWZjOTMyMjM4OGZlZDQxMTg0ZDEwMzI1OTkyNTJjZjA3OGI4MWVjYmI2NjhhNjc2MmNkNWVkMGJlZGQ3ZTk5OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8d617d5d9062477f919e01beea2d6673",
+      "statement": "Financial data must never be logged (error logs carry only the exception runtime type), and the exchange-rate endpoint URL is supplied through the FOREX_API_URL dart-define rather than hardcoded.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L162-L165",
+          "version": "repo-lines-v1:sha256:77e14f5f010722020cc5933c85ce798c842c5e6a8fc51a90a6c42bc10eb58d12:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTliZWI2YzdlODNjNDM2ZDQxOGI5ODczNGExYWJmOTljZTU1YWIyYzY1NDc4NzAwNGZmYmEzMGMwNmZlMWY0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTZhNDgyNThmYzk1MWEyNTIzNjc5ZjAwOTdlMDNjYjI1MjhlNGQzZTY5OWVjNzY5ODYzM2RmNTBmNTA2MzZkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDAwOGE1NjExYTc2NTY3ODdmMWE3NzQyYTMyYzRlODBjYWUwMWMzOGFiOWZlMmQ1ZDI5ZDNhYmI5NTA4YjkwMiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.0",
+    "at": "2026-12-17T07:34:21.773Z"
+  }
+}

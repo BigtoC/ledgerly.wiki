@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:5fe03be866a2273a0c05d27b72cc664f2c584e041974b767d17cebe259ad567f",
+  "claims": [
+    {
+      "id": "claim_e9c357196abc4115820e2c9ac8e4aa3f",
+      "statement": "Repositories throw typed exceptions rather than returning a generic Result wrapper because Drift rolls back a db.transaction only when an exception escapes it; multi-row writes such as CategoryRepository.reorder, TransactionRepository.insertImported and CsvImportUseCase.commit rely on that escape for atomicity.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L178-L181",
+          "version": "repo-lines-v1:sha256:1398c56ca4d8db857c36ef9ca9837afdf51563ec4d415632c6a7e711ee944971:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQ4ODI1NmMyOGZmZGNlM2QyYzc1MTRlMTc0ZTliNDk1NzZiZDQ1NDkzY2E4M2YzMGVhMWE4ZDFjYmJkZDdkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDBiOTUxZWE5ZDU3OTFmMzBiN2EyOTljNDk1ZDU3YTM5ZGVhNTJkOWUzZWI1N2IzNjFkNzE4ZWZlMDRhYzVlMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGVkNWYxM2M5MWFlYjVhOGM0YmJmNmQ1Y2U2M2MzODZhYWQ2MDMyNWZmMjBkMDZkM2ZjZTA5YzEwNmI3YTAzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTUxN2ZhZjMzNTQwMmU5NzliOTA5MzhjY2Q5N2EwYjZjNjRmM2ExZDIzZGQxOTdhNzc3NDc5OGYyN2I4MmVlMiJ9"
+        },
+        {
+          "resource": "repo://PRD.md#L1373-L1373",
+          "version": "repo-lines-v1:sha256:b8749f781b9ea1c5479ef227cbe20fe160916141e1a1e4381cb97bc17cc1d4c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg3NDlmNzgxYjllYTFjNTQ3OWVmMjI3Y2JlMjBmZTE2MDkxNjE0MWUxYTFlNDM4MWNiOTdiYzE3Y2MxZDRjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg3NDlmNzgxYjllYTFjNTQ3OWVmMjI3Y2JlMjBmZTE2MDkxNjE0MWUxYTFlNDM4MWNiOTdiYzE3Y2MxZDRjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGNlM2YxMGFkN2ZmOTE4YWQ5YzlkMmMzNDcxY2IwYzUwY2E4NWE3ZDI0NmM4NjM5MTcxYWI3ZjhkN2NiZWNhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjAxNGJjNjUwMWJlZjc3OTI0OGNlNmIxZDk3ZGIwMWVlZTFlNzIxZjc2NGNjN2ZmMTA1Nzk2ZjNiM2FmYTdjMiJ9"
+        },
+        {
+          "resource": "repo://lib/data/repositories/category_repository.dart#L311-L319",
+          "version": "repo-lines-v1:sha256:3e919ba005f20f81adaafa139fb138a44600deb6823e817aa3db7fa63d9777a2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJkMTFjYWY0M2U5N2VmMzY5ZTZiZWVkMWEyNjhiZDA1ODM4ZjI5YjlkZDI1NGJmNjliYTY0ODg0MTQ3MjM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTQ2YzE2M2JhYzM1ZmU0OWI1NWFjODA1NWIyYmZjNWViOTNjNWQ5YjY0OGNjMDU2MmYxNmFiMzYzYWIxNDRiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjAxN2FhOWU5Y2Q4Y2U3ZTlmYzY0OTk3OTJmNTQ4YjM3MDFmNDA4MzNiNTQyZDZhZjkzMThkNjJlYzc4OGRkMCJ9"
+        },
+        {
+          "resource": "repo://lib/data/repositories/transaction_repository.dart#L527-L549",
+          "version": "repo-lines-v1:sha256:3a1844fb0e140d4321c6b07ffb299031c439f55ee561fd8a02e90d770f4e6012:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMWYzMzQ5MTFiOTlmZDg2MmI5YjViMTc1ZTIxNzc3ZDQzYzk0OTc2MzM3NGY3NGE1MjBkNmYwNzhjN2YzOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlYWI0N2VhYjVmNzVhMDhkYmYyMmY1ZDY4NTQ4MjUwNTRhMmM3ZjUyNTI1ZjViMTc3NTM4NWNlN2FmZjlhNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYTk2OGVlNWRhMzg0NDMzNzFiYTk5Nzk5OGVjOWEwMzYwMzFlZjY5ZTFkNzE2MjdiNzQ3YzJiYzMxNWU0ODEifQ"
+        },
+        {
+          "resource": "repo://lib/domain/use_cases/csv_import_use_case.dart#L164-L184",
+          "version": "repo-lines-v1:sha256:8cb038d6dee0a2363a2490b80554c6e18a48df084893570e13ec4ca5658e7c18:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmNWE5YjA5Y2VhYTAzMzBmMDVmZGNjMDY3Y2I4MDU4Yzk1NDE0MDk4MTYxYjY2N2RmNjIyZTk5ZTRlMTFiODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2ZGQzMmM4MGIyZGM3MjgzN2U2OWY3NWYyN2E4ZjY0OTA4N2VkNDAxZDg4ZThkMmE0NDQwNjRkZDI5ODgxMjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2MGZlMzE3M2RlYThmZmE1YzNkYzk1NzBjZTcwYjI2MTBjOTMwM2MzNDA2M2VlODFiNDhlNmUxZWZkNzVmMjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3ZjkxNmMyYWMzNTBmYTQ0OTBkYWRkMGJiNmFiYWU0ZTBhNzRhMjEzODQ0MjI3ZTJkYTk4NzUwMjc2YWM0OTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d71cc6709cc345868a14ce4696504858",
+      "statement": "RecurringGenerationUseCase nests db.transaction per rule (a Drift SAVEPOINT), catches per-rule failures and guards its own failure-recording write so a failed rule rolls back only itself and cannot roll back the outer bootstrap transaction.",
+      "evidence": [
+        {
+          "resource": "repo://lib/domain/use_cases/recurring_generation_use_case.dart#L69-L95",
+          "version": "repo-lines-v1:sha256:1e41dfde3fe7014e7729d759db6ab7f01f875b27154e73833952f3f6747bbab3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlOTE1Yjg0MjU1MGJiN2U5ODFkN2RjNjczYzA1YTZkZDQxOTE5NDJmOWFlZTJmMjI5M2I3ZTU2OWQyZGVhY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1YzU4ODg1OGVjN2M4NjBkZjJjYTNlZTA4OWQ5ZTAzN2RhNzI2YjkyMjNmOGJlMDJkYzQ3MDYyYTFhMDRlNmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5MGI1NGE3ZWYwN2FjNzNhZGFlNmM3Y2JjNzM4NjlkYzk5ZTY2NjQwMDRkNmI1NGIyYzA4N2MxYTVjOTI3MzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ef1a2eb6a88941a38ad5650472fb8563",
+      "statement": "Every repository exception extends the shared abstract RepositoryException, which is const-constructible, has toString() of '<runtimeType>: <message>', treats message as developer-log and test-assertion text while controllers assemble user-facing copy, and keeps only cross-repository exceptions in repository_exceptions.dart while each repository holds its own local types.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/account_repository.dart#L39-L48",
+          "version": "repo-lines-v1:sha256:1ee350f20373b0968ef506043b083fccded552a2f2602c310b29ec8741b4b604:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjYjAzMTUyMWRhZDFkYWQ2ODUzNTUyMGIyMzRmYmYwZGYyM2E0MmQ0Mzg1OTE0M2NkMDc5NzMyZjM5YzQ5NTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlYTZmZjg3MDIzZTdmYzBlMWM3ODIyMWIyYzViMzFjZmU3ZWRmM2I5Y2UyNTRhOTBhZWEwZDg3YjM5NjM1NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwZTY5NDA3Njc1ZWNlZmU3NGI1ZjRmNzYyMmVhNGFjNmRjOGE1YjI2MGRkMzQ5ZGE4NDdiMGU0MGU5M2Y4MmUifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/category_repository.dart#L26-L32",
+          "version": "repo-lines-v1:sha256:7021edbd04945fb7de3b35eb5a6ebe054d7e489ea9c188f963598a20bb5b705f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWY2NWRkNzg2MzJiYjhiMzlmNjIxZTZjY2M5MGNjZDIyM2MyMWI0YTdhNmMzYWQ2OWU0ODA5NjdmYzRlMjg3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdmZDliOWRiOTNkYjdmYzgwYmRlMDM5NTZlMmNiMGRhZTUxZTk0ZTA3OTlhN2JmNTZkZmZkODU2MjI1ZGY2MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjhkZGViYjEwNjk3ZGY0OTk4NDNkZjJkZDNmOGFlNjFiMDI5Mzg3MDhmMWZlZWU2OTBlOGYzNWUwYjExYTgyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDUyYjZmYjYwNjMwNGUyNGU3NTg1MDQ2YWE0MTlkYjI0MzllMjUzODM2YzFhZDBjNjdiYmEzM2FjMzJkYjRjYiJ9"
+        },
+        {
+          "resource": "repo://lib/data/repositories/repository_exceptions.dart#L1-L37",
+          "version": "repo-lines-v1:sha256:27af69e0c30a17d70fb7861209b9b52e8510c52d51edbd704341efafd787c5d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1NDdhNDdhYjAxN2UwYWRhYjZkZTI5N2UzZWExODg5NmRhMmIyMWRmM2JiY2I0NGY4NzVkOThlYzE2MGI0ZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1YWVhM2U5ODU5MWE5NzFjMzBjMjA1YWFlMTI3MDkzMmIwZDExZTQ2YTgzZDcxMWJiMTFlNWQ5YmRiZGIyODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyZDFhZGVkZDAxZjk1MThkMzZkYTVjMGFlNjlkZDkzODJhZGY2MzQ1ODMwNDdhNzM3NmY2NmE0ZDZkNmM0YTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_72bbef07b7724d7c80a7a81fb08a4971",
+      "statement": "Write paths pre-check foreign keys with CurrencyNotFoundException and AccountTypeNotFoundException so Drift never surfaces an opaque SqliteException, and CurrencyDecimalsMismatchException refuses an upsert that would change a currency's decimals and silently invalidate stored amounts.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/account_repository.dart#L5-L20",
+          "version": "repo-lines-v1:sha256:b2ac054a2c7d61de41b1bb44074d16ba312cd393f255cf46d8df1518de215098:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMWVhZDkzNmEyMjgxZDUzZGNjMDY0YjdlMmEyYWIwZDUzYjkyZWYzZWY3YjM0YjY2ODY3MzAwNzg5NWM4NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljYmVmZTA5OTUxZTZhOWZlY2M4ZDg0Zjk5MzY0MDEzMjQ4OTdhZDMxOWRmYWY2NTY3ZmZlZmRkMmM0OGE3NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlOTRiODUxM2VhZGQ5ZDJlYzU4YmE2M2FkNTAzYTE4MTIzY2Q4YjMyOTEzY2M1M2UxY2JmZGE1ODQ0MDAxMGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhMDUzMWM3ZjQzMjFjYTA1MDZhMDI1NDMwMjNlMDJkNDc1NmNlMmE5MGUyODAxYjc2MjM3ZTQ3N2YxMGQ1N2YifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/repository_exceptions.dart#L38-L80",
+          "version": "repo-lines-v1:sha256:59fd752a444a0b5602432fd1c61ecd1a6fafd9eaaaa1a8ac6d9009a73385d12a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5NGMwZTgxOTJjZmQ0ODQ5NWMxMDUwYmVlNTE4NzJmYTk3ZjU4YzZhNGY5MWU4NWI3ZWQxMDFmMDI2NDU0OGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5YmZmMGFiNzRjYTFiNTQyYWZiOTc0OGJkNjJlZjI3ZDk1MWQ1MzI2MjgzODcyN2ZmZjg2ZGE1ODM0MGQ1YzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1ODA5NDg5NDEyOTAwOTE0NTg1ODNlNTNkMTkwZWNmZGY2OWJhYTlmNWRkZGRhY2MxZGE4ZDJhNzUwZDVhM2EifQ"
+        },
+        {
+          "resource": "repo://lib/data/repositories/transaction_repository.dart#L497-L505",
+          "version": "repo-lines-v1:sha256:29c2216caa907612f12e06a160d5f5d55eb667066a4150412c204f12caf025f2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTY3NWNlODY5MmQ3MjBlMGUxNDU0YjA2Y2U2YTRmMzNiYmMzNjRkNzhhOGIzZmJlNWQ3NGFhMjAyYTM4NjY4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDliNmZiOTc5NjEzMjk4MTEyNWRhZjUxMjgwMDA4MjgyNTQ3YzQ0YjFhMjA5YjYxOTgwNTg4Yjg2ZWIyM2RkZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGU3N2NmZmY3ZjQ5M2Q4YzM1ZTEwYjFiYTIxNjJiOTBlNzUzYTgzMDdhZDIyZDcxMzY2NTM5M2FjMWJiODIwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmY3YjU3NDE4N2VlMDA2NDBlNWQxN2EyNGExYTdhOWQ1N2I4ZTE0YThiNDMyZTBiZjE0ZDUwMjY4NTc0ZTRkOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dadbb13db0824ee8b9806a810ebdb6b8",
+      "statement": "Exceptions for user-visible blocks get their own command outcome variants — AccountHasRecurringRuleException and CategoryHasRecurringRuleException map to ArchiveAccountOutcome.hasActiveRecurringRule and ArchiveCategoryOutcome.hasActiveRecurringRule, CategoryInUseException to DeleteCategoryOutcome.inUse and AccountCurrencyLockedException to SaveAccountOutcome.currencyLocked — while unmapped repository exceptions fall through to a generic failed variant.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/repository_exceptions.dart#L82-L110",
+          "version": "repo-lines-v1:sha256:52f69e4c163172293765478c2bb1a4b1a02f5b16dc4f3820e46bbe792b7e8f12:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0YWExMmQ0NmEyNmI1OTEwYTU5ZDhkOTA1ZTJlNTMwMjU0NTEzOTAwMzVkMWNiNTUyMmZlY2I2NjcxODdiNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmODdhODhkMjlmYWQ0MmQwYmY5ZWU4MjBiZGNlZWM1NDA3NjA2NDEzMDE2MmQ1MzgyMWQxNTBhNjk4ZGYxYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/accounts/view_models/accounts_controller.dart#L79-L104",
+          "version": "repo-lines-v1:sha256:8b955b8893ff569b2b43b5f2a685a7927108f3e81ebd6b7fbe63580c8f0c70f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNjkzMTkzMzE0OTVkZDQ5NTM3MjQzZGZlMWMxMWQ5ZTU5ZDQyNTc5OTg4Y2RiN2Y1ZjhmMzkzNTgzNTM0ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1MGJhZDgyMjFjYTdmYmZkOGExNThlZDQ1OGE4ZjY0YTAzNTY0YjViYzQyMDViMmFmYjJmODc5ZjI5Yzk0NzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyZGZlNjE1ZTdjNTY0Nzc4YWVkZGU5YWUwNjFiOWFmZmY4MWIzYzkzMTA2YjkxMjhmN2RkNDBlN2I2MjBkNWEifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/categories/view_models/categories_controller.dart#L118-L176",
+          "version": "repo-lines-v1:sha256:a2d370c44bc51554659542aa46a016330add54ea8b66ea97654dc9b6a27be2e4:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzM2FmODk1OGMxMGEwMzIwYTVmYmVlYmRlZTkwYTcwM2FhNjI2Nzc5NWNkMmJjZDM1YzdhYWVlODA0ZTJhYTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzMTdhZTcwNDA3MjI0ZTYwYzU4YjM0OGRmMTNkMWIyYzEzM2VkYjc1MWQ1NWRkYjkzZjE4M2U3ZmEzMGUwNTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d79b5a39003f4637bfde2162135ae58a",
+      "statement": "A corrupted user_preferences cell raises PreferenceDecodeException, which reaches the user as a read failure: the Settings state's error(Object, StackTrace) variant rather than a command outcome.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/user_preferences_repository.dart#L47-L62",
+          "version": "repo-lines-v1:sha256:956937c8fa52d3cd44bf91c3014150eb8e23129f971a1372fdc041905ad4b4e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwMzEyZGZhNjk0M2RmNDc2NzgzMDljMjhiOGI0NWYwNmI5OTI4ZDA4ODQ1ODEzMDAyNDgyZDc4ZWUwMjI4NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyNWRhMzk1MzFiMjI3ZDA5YjRmOGNiYTM2ZWU4MDhkMjhiN2Q0N2NiOGRmYWUzOTIzNWQ5YjUyYjI4OTYxODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3MWVjMjJiNDZkOTRkNTIwZWMwMmMyYTIwYzMxMTI0OWRlZDUzMmQ1Yzg0MDhiM2ZjYTJiZTAwNmZiNGNjNDAifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/view_models/settings_state.dart#L26-L36",
+          "version": "repo-lines-v1:sha256:5417668cf7e016cfa70d118999eaf4c91894d0528de224af7759a7771d0e294d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMzJhYWI5ZGU3MzI4MDg1NTMwNDgwOWYwZWFmMmI4MmE4NDBmMjBiMDk2ZGRmODM2MTExNzFlOTRjMGU5ZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhMzI3ZWZlYTNhN2M1MTRkMDZlYjI4NWIyMTVjMTE3NDUyZGY4YjJhYWEzOWI3ZTU1NGQ1NjEwZDdkZThhMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjZWFkYWJlYTgwNTJlZjVmOTM2YTBkNzE1YjdhN2VhY2E3YTE4MGJlNzc3NDI3ODY3OGU1YTBlNDBkYTRhZmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d550cf67ba5849659f07e600aad14b88",
+      "statement": "Controllers report a failure through one of four channels chosen by when the user must see it: AsyncValue for reads, a Freezed sealed outcome for an awaited command, a sealed effect via setEffectListener for failures that arrive after the command returned, and a state variant for a long-running flow that renders its own progress.",
+      "evidence": [
+        {
+          "resource": "repo://PRD.md#L1375-L1379",
+          "version": "repo-lines-v1:sha256:da9f150691a4374150ca4559264fcfbd4244e6a0f590e382fd6cb3ebfcd7b4d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjVlY2I3ZDNmOGZhYzNhYTE5YzliNmRmYTAwNjdjN2E4ZWY2OWY0NzgwMjMzNmYxNDE1YWM2M2FhYmZiMmVmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjgzNjYzNTViYTRmYWZkNjMzMzBjMzdkMmYxMGIwZjg0MWRjMGNmZTAzNzBkNzlmMzQ0NmM3NWUxM2VlNmNkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDA4ZTVjNDQ4MzhmZWM4OTRmMTFiNDc5MmU4Yjk5YzJiZmQzNzZmZWUyMTdmOTRlNDU2NmU0NDViYTJhODdiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjE3NmY3MjU4N2E3YzcxOTczMzU4MmNiMTVlYzA5ZmFiM2FlZGEzZDIyNjI0ZWZmNmUyN2I0NDZjYzU4YzVlNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_536459d4f1a74fae8ef00db8a066f2d2",
+      "statement": "A controller command never throws: it maps the typed repository exceptions the user must see to variants, logs anything else as ${e.runtimeType} and returns a failed variant; outcome unions are declared in the slice's *_state.dart partly because the layer rule widgets_forbid_data_internals stops state files from importing repositories, so an outcome cannot carry a repository exception type.",
+      "evidence": [
+        {
+          "resource": "repo://docs/solutions/architecture-patterns/controller-command-outcomes-and-snackbar-actions-outliving-widgets.md#L67-L92",
+          "version": "repo-lines-v1:sha256:27f8037b7afac912a6027650dd058e5979e2d89823893ee2adec0ae56a02cf62:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4ZWRiNWU4NWFhNzE0NzBlZjlkMTcxNmQ2ZTE5N2NiMmZmYWRmNzQ0MmY4ZWZhOWEwZWYzYTcwYmQ1MjU4MmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMjE0N2JjYzcyOTA0NmRmOWNlMWEyMjQ4YmFkZGQ3ZDYzMzc1ZDMyYjBmOTM3YWQwZTI4NDEyNmVjNjBiOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4MzA0ZGViMzM1MWIyZjVhMWM1NDc4ODQyZTI2NmQ4ZTY5ODVjMTRmNmNiZjY1Nzk2ZGQ1YWIzYzAzZThkMTUifQ"
+        },
+        {
+          "resource": "repo://import_analysis_options.yaml#L50-L70",
+          "version": "repo-lines-v1:sha256:6814ea4670787571b28a7e1d47b583ca1dfa1d6cd8e6920ef2e3d2560f43ee1b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5MTk1NTU0ZjdmMGRlOWE2OGMwMjczODEyYmUxMjY4Y2UyMzhkYzg1ODFlYTVmZjdhNTMzZmIzZDZjODk2MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NjFmMzg5NzQ2YTVlOTk0YTZlM2EwMDNmNTM4OGI0ZTNlMGU3YTkyMmYxYTIzZDVkYmUwMThlNTAzNmU5YTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4ZWJjMzU5YTEwNTAyMDNhMDM4ZGU3MzZiZGMzYjc5YTQyMzM5NmM0OGI1OWIwZDM1MTAzY2E2YjllOWI0ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5NmM5YmZjYzAwMmE2ZDM5NjVkM2NmMTAwNmQ3Y2UxZjFmYTdiNzRlZWIyYmFjYzEwZjVmMzA1ZTYwOWNiZWEifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/view_models/settings_controller.dart#L86-L97",
+          "version": "repo-lines-v1:sha256:ae981c40c0ab9cce185ba564ddce2de2d86734c41e796a728bd8dce227cbcb0b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZGY4N2E0NzMxNmM3MDhjNTUwMjA5OGU5YWY2YzQ0NTM0ZWI4MGJlYWRjZjYwNjMwMjhlZmNhODU5MzdhYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5ZGYyZWZkZjdjM2U3NWRlZjY3YzIzMGRiMzFmMmViMGFjMTk3OWJhNzgxNzljZGUzYjEzMzVmY2U4MWMyMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiNTliMWYxODM4MTlhNjYzYzcwNWYwM2U2ZjBhZjgzMmNkYWZkZTlhYzBiMjJkNzk2YzNjNzcxNTU0ZDE4NTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwZDdmZmZlYmVmMmMzNGQ2MTRmOWJjZTY5ZjEwNGFjZDcxMGVhZjhmMjNmZDkwZDIxYWY0MWRlYzI5MWVmOTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6fd5782305964d3fb0f1f20ffdb61163",
+      "statement": "A post-commit step runs in its own try so a committed write cannot become a retryable failure: RecurringRuleFormController.save returns SaveRecurringRuleOutcome.saved(savedId, generationFailed) when generation fails after the insert, and resumeRule returns ok(null) when the re-read fails.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/recurring/view_models/recurring_rule_form_controller.dart#L233-L254",
+          "version": "repo-lines-v1:sha256:39a9060ea55433ce4d0e46ec6f565d2ccc0ec7541e74f3e999cbdc84ec8b9686:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYWFhYTkxOGFhNTE4OTk0NzAyYjM1MTE2MDJlOGU1MDFiM2YzNDllMWM2Njk3Mjg4MzRlZjQ1OGRkYTNjMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0OGQ0OWZlZmE0ZTJlYmExOWM4M2I2YWM3ZjE3MTc5MGRmYjBkN2E0OWMzMGMwZWFlOWMxM2I0OGNhYjE2OTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjODIyZDFhZDQ4ZmE2NjFjNjJkNGJhOTg1NWFkMjk5MDI3OGFhZDU0OTA4ZjdiNWEwNjg0NjJkZWQxMTdkNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjNTNkMzBhMjdlODE4M2FjOTM0MjllYmRmNjk5ODU1YWI5MTdhNTk3MzFmNjg2OTRiMWQ5MGZiZjEzY2FhMTIifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/recurring/view_models/recurring_rules_controller.dart#L82-L105",
+          "version": "repo-lines-v1:sha256:cbe741942f77684e8823ac3eb84450ba2aa84b369788a683946538054bb65da5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MTA1MjMxZTlhNzcyZWMzNDE5ZDU0OWY4ZDIwNjMxOGMyMWM4NzE0NTEyNGM0NjYzNTAyZjBjZTY1OGQ4NTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiMTJjNDc2MGJhNjFlNTI1ODAzZTVmZDQ1MjYxZGRiZDg5OGEyMzc5Y2VlYTIwM2E1NDc3ZGExYzM2OGJmM2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f233b17346384c07a1a029b7963e83e9",
+      "statement": "Widgets never catch command failures: they await the command, check mounted or context.mounted, then switch exhaustively over the outcome subclasses, and use unawaited only on a command that cannot throw; every catch of a repository or controller failure lives in view models, repositories or use cases.",
+      "evidence": [
+        {
+          "resource": "repo://PRD.md#L1381-L1381",
+          "version": "repo-lines-v1:sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDA1NTY3MzE2NTBjYzc1ZTNhMDgyMjNhYTZlODI2ZjlmYjlkM2NiMTkyNDk5YjJjMGY5ODAzNWZkZTQxNTg4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzAyMDJmMTRhNjQzY2E3NjJmOWU4ODUxOTAwZWUxYTIyNDQ0Y2UwOWZmMGViZGU4Y2QyOWExYTIyZDczNTkxMCJ9"
+        },
+        {
+          "resource": "repo://docs/architecture/layers.md#L42-L42",
+          "version": "repo-lines-v1:sha256:974b2b96b7370ca9bea6f36a21a29c82eb218f40ecadbb337ab43d57f7f47a41:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc0YjJiOTZiNzM3MGNhOWJlYTZmMzZhMjFhMjljODJlYjIxOGY0MGVjYWRiYjMzN2FiNDNkNTdmN2Y0N2E0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc0YjJiOTZiNzM3MGNhOWJlYTZmMzZhMjFhMjljODJlYjIxOGY0MGVjYWRiYjMzN2FiNDNkNTdmN2Y0N2E0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDM3MDY3MmQxMDk5MmUyNDQ0ODg1YjAyNDQ2Y2ZmMGJmNDQ3N2VmNjY1MWM4ZDNjOWMxMTkzMzk1NzE5MDNjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDY3NTVkZGY1NGJkMTdkN2NkYzk4ZjZjNDA5N2IzM2E5MGUwMWYwOTMyOTNmYTgwNjdhN2UyNDgzMWY2MjE5OSJ9"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/views/transaction_form_screen.dart#L440-L458",
+          "version": "repo-lines-v1:sha256:1a1538e16967d7191066f335843ffc4a908f99585ac944a02f142b43f76839a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZTM2ZTZjMTA5ZDQ0ZjNmMzY3YzY2MjA1OTVhOTIyMWQ0NGI5MGIxYWNhNGJlYzgwOTdlYTRhYWIzZTg3NTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhOGJiZjcwZWZiZjJlNDVjYmU2NTg0NTBkYjYyMDIxNzc3NzUxNDdlMmY2NzRjZDNlZjUzMDdmMjAwMzk4OGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhMjhmNWJkYzBjMDUxNzViOThmZGZjZDdkNjllYzgwY2U0ZDZjNzc1ZjgzNzAzNGMyMzcxZTcyYTVhZmIyYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmNzIzZTQ5MDIzMmVlOTRhN2MyMjIzNDA1MjM5NjM2ZWJmZjczMmYyNjBkNDNiOTU2YjlmM2I0MmVhNmM3ZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7129341623c24c93bad3505f33d80de7",
+      "statement": "Failures that arrive after a command has returned travel as a sealed *Effect through setEffectListener, used by RecurringRulesController's undo-window commit, PendingController's approve and skip commits, and the SliceDrilldown and CategorySearchDetail delete commits; the host binds a listener capturing only the messenger and the message and unbinds it only if it still holds it, so a late dispose cannot clear a replacement binding.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/slice_drilldown_controller.dart#L181-L202",
+          "version": "repo-lines-v1:sha256:eb9b0106fb61439c1de3e33f8f60340d8eaf8d7bd01d99fa4376c8969c23e21e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljMzk5MWNiN2ZmMjkwYjAwNjlhZjM0NjBhZTZiYzJhNDEzNzc2NmNlN2Y3MjY0OGIxMDYwZjVhNTk4NjQ5YzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzYmU4ZjczZWExNTNiM2I5ZGNjOTc3YTZlNDYyZGI1NDMwZTNkZDEzNDQ3ZWY4NTZmNDIyNTRjYTk5MTFjYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkOWQzMzZiYTE1ZWFmY2Y0NWI1YjBlZWJkNjc3NDAwM2JjNzlhZjZiNTc3MTRmN2ViNTY2MzdmOWYwYTBjNWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjY2I1NzkxOWExNDRmYjAyOWZhNDYwODg1ODA3OWU5NzViNjhkZmQyOTdmNjA2MDFlMDdmMmIxODJhNjdlOGIifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/view_models/pending_controller.dart#L112-L123",
+          "version": "repo-lines-v1:sha256:001cb288c8711192f1f3deb30bca4e60fa76da0524972b21fd4f945eb51953e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjYmU0YjZhN2Q4NjJiY2M2MDE1NGYxYjM2ZTcwMjkxOWJlMjYzMGU0OTBjY2IwYTk0MDkwZDljMjZhYjY4MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MjQzMmI3ZjM2ODg2NjdhNDFiYzU4NTFiOTEyN2MzNWQzM2E1YzI1ZDI0NjllMGI0YjViNTZlZjVjYjA0OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwZmIxOTc1NjI0ZDNhNjIzOGVmNWQwNDNhMmEwYjU5MTgzZGNlODMyY2U2OTk3ZWNiNmEzOTg0MjVjMmMwMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0YWMyZWQwNDMyMjk0NmJkYTgxMDljMThiYmU1MDZjNWU2ZDAyNWFhMGU4OGZhNWYzZjVhMjgxYmFiMjJlNTEifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/view_models/pending_controller.dart#L19-L35",
+          "version": "repo-lines-v1:sha256:108eb2255944d8ea46cd64bafb4fc1220da519bcdb69d6cc52495bb4c9818a7e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0MDZiNTA2NjVlOWRiZWMzY2U0YTljZjIxYzA2ZDNmY2FmZjM3MjYzOGQ0OTlhODdiYmUxN2I0OGVlYTk1OTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjZmVjYWZjZDFkMDJkOTdjMzAyODc1NjU3YTI5ZTgyZTcyNWEyOWU4NzhmZjQ0NzhjMDExNWU5Nzc0ODM4MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzMmVkN2U2MDM2ZThkYmJmMWFkYTJiZjU0OGI5Y2RiY2QyMjA5ZWEyMjk4YTgyN2I4Njc3ODZhNWI5YmE3ZWQifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/home/views/pending_snack_bars.dart#L29-L72",
+          "version": "repo-lines-v1:sha256:e04759f83b3fe8a454ac43e194c05525e3986a131d9bff8d8589c69152d31ea8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5NzUxMjlmMmZjYjllZjRkNzNmNDZiNWExNmIyZTAwM2M5MjYxMzdmZGFiOTFjODg2NDg5MTYyMjdiMWQwYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYWU2M2RiMTJkZWFkMDZiODU0MDBlNzViZmMyZDFmZWQ2OTJjZDljYjcwY2JjM2ZhOGM5OThkYjkyMGVmOTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2YWM1Yzk4ZTMwYmMyYzBhNmZmZGQ4NGM0MmNjZjE0ZmY3ODIxYjk4NGM4NDBhMWVjZjRiMWE5MGE1ZjUxMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2ZDc1N2I3N2I4Yjc2OWFmMzhjZTZkNDBiMWYwMGQ4MjY5MGZlMTM0YWRmZTY3ZDllODkxNGE2YzI4YjA1YjQifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/recurring/view_models/recurring_rules_controller.dart#L29-L40",
+          "version": "repo-lines-v1:sha256:407d78105cbf93c1895496ab1bb9c7df2bc64e3fdb2cdc45fc0518dc49f7ec5c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4NjJjNzI0YjY5ODZjYTIzMTFmNjc1MDRiMzg4NjZhMGEwM2QwNTQ1YWMzN2U3ODBiMjBiNmE3MGIzZjdkYzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiOTFkMjM1ZWEyYzZmNDFmMzVjMDBmMDk4MDY1NDIyZDNiYjVhZTc5YjM2MWIyNzg0YzhhY2EzNzEwMDFkZWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_81a37f1ff3c94ca38c5c6160c8119a5a",
+      "statement": "Long-running flows put the failure in their own state: CsvImportController maps CsvFileException to CsvImportState.failure(kind, missingColumns), AppUpdateController maps UpdateChecksumException and UpdateStorageException to UpdateFailure.checksum and .storage and everything else to .network in AppUpdateState.failed, and TransactionFormState.error is reserved for hydration failures, never command failures.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ui/features/settings/csv_import/view_models/csv_import_controller.dart#L92-L106",
+          "version": "repo-lines-v1:sha256:74519837e8204ed3a1d922173015df3328ac6f9e8b3a95a4cad26aa4625c7d48:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YTAwMjJjNjBlMzllYjQxMWY2ODA1N2E2ZjgwNTYwOTNmMTU4M2U0NGE5NGE0MzEwNzU1YjY1YzM0MDczMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3OTJmODQ3YmIyMWNiMjkyZGQwOWY3ZmE2ZTdjYWM0YThjMTRkOTdkMzg5NjMzYjNkMTUyMGVhMTRiNWIxZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0ZmM3NWZjNWE4OTE5OGUxMzNiMWJhYzk1MDI0MTkxYTE2OTAzMDk4YmVhNDAyZmM0Y2MzOWI2MzIwMzc4MWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNzEyMDdmNTUyNjQxNWJmYTlkYjIzMzJhNWM1NjE2YTQxZTkzNmY4ZTE3ODViYTkwMjAyMzhjNDYyNTM0YTcifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/view_models/app_update_controller.dart#L33-L46",
+          "version": "repo-lines-v1:sha256:98f321866ed0679a7791f02758901a03c7492d88dbfcce25e8767aa62292d39d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4NzhhMDdmNWU3MGFhMjU1NTZlYTAwYWVkZmVhNGRmOWVmOTllZTg2ZDI3NDI3NWUwM2I3ZTk3YjRmY2FkNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzZmE1MmNiYjM4YzcwNDI4YzgzYTQ4ZTk0YTNkYWViMTc5NzljYzM3MTk1N2ZiNjA2YmZhY2EwYmQwZDhmNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViOGExOWQ5YTgyZDViNGE2Yzc2Y2M4MjE4OWQ3ZTJiMjZjM2NiYjM2ZTAxNjQxN2Q5MDg5NDIyZTBmZWU5NjAifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/transactions/view_models/transaction_form_state.dart#L1-L22",
+          "version": "repo-lines-v1:sha256:9800ea290511d2b1ede4ea178f475254e3200513ce57ca1613479a64d1d6e71b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3MGE2OGNjNzU2ODZhMTBlMTVhZGNhMWI4MWY1NzA1YjUzYzdlNGM3N2Q2ODc1OWMzMmUxMTQyMDM3YWI2M2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyMzA0MGIxYjgyZDJiMjAxOGYyZDRkZDY0NjJmNWU2MTcyMmJmNTk4N2EwMzI3ZDVmYTY3ZTA3MzcxYTIxYzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c764eb58a480477ab84f14b9dde51881",
+      "statement": "Backup failures are one exception carrying an enum, BackupException(BackupFailure), whose noNetwork, storageFull, notAuthorized, newerSchema and corrupt values are mapped in BackupRepository._mapDio; BackupController copies e.failure into BackupState.failed and reports anything else as unknown.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/backup_repository.dart#L274-L306",
+          "version": "repo-lines-v1:sha256:05aec59b7fcd26189c49d4c1cfeb712c4a406ae14a66f6496d3be205292c6294:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1Mzg0NzdjZDAxMTgzZWMyYThhMjU0ZTI5ZjRkMWMzY2RjYTA5OWM5YmNjMDYyNWY5YWUzNDM4MDgzM2EyM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNDBiY2ZmYWEwZmNmNTNkMTMxZjVmZDhhZjgwYjE5MTNiNDZhNzZkODlmNzM3N2Q4N2EyMThmOTUzNGNkNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5NjUwNGM3ZTdmMWIwMDFiYjAwYzg4ODcyNmMxN2Q0MTcyN2VhMjIwYzc5MGYzY2U1NjgyYmU0MGZlZDE0NzYifQ"
+        },
+        {
+          "resource": "repo://lib/domain/models/drive_backup.dart#L3-L14",
+          "version": "repo-lines-v1:sha256:c7d733d8268e49461c9acaa2023a20c206bedc936681a9d38c3e4661ac0d6f84:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4MzE5MTZlZjcyZjQ1Mjg0ZTU4ZjMyMDZhZGU0OGFjZjdhODkyMjlmNjZiZGIyZDcyN2M4YThkNzkwNDQ1ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjMWFmMWRlNGRlZWNiNmNlOWExNjBjMzJlYmMwNjBiZTBjZjkwMmE4OTNkMTdjMGFmY2VmZWEwNDE1ZmE4YmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5MzhkNDU0MzM3ZTBjZDJlOGI2Nzg2NzRlMDhiYmZhMmU1NGU0OTI5ZDNlZjY3YTNmOTU3ZTg4OTM5MWI5N2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViN2VjM2FmZDgyZWY5ZTkwYzZiNmE0M2E1OWJmYWE3YzQ0MWNkZTY3NWYxZTRlYTQwZjdmZmU4YTI2NTlkYzUifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/backup/view_models/backup_controller.dart#L104-L124",
+          "version": "repo-lines-v1:sha256:1209fa3b1531403436e1d134450017f877984e53087278cd6400d63c24dc6e7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxNzBjMWU5NjZhMjM1ZTZlYTI0ODI5MTI3ODk5ODMyY2M2ODM1NGQyMWFkYTM5OGRlMjUzZTgxM2M5OWEwZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYmRiMzY1YmMwYjU3OWE3NzI2OGE2YTY3YjYwZTQwYzAwYWYxMDM3ODBlYzFlNzU2MjNhMTRlZGYzN2ZmYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkZGU2OWI5ZTBkYWEzZWMwMjcxZmJkOWQ5MjU4MWU0ZjI5M2E0M2FhNmFiMTRiOWNhNTFlZGI0Y2I2NDZlYzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzM5YTA2YzFjYmIxMjQ0ZTMzNjNkMzhiY2Y5ZmE1MGNlODRmZWQzOTljMjE5M2EzYzdmMDhkNTk5MThiMmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5316f79b6121485e8d4f55ca90c1e7f6",
+      "statement": "Logging rule: transactions, amounts, totals, balances, currency sets, wallet data, memos, request payloads, DioException messages and file names are never logged; error logs carry ${e.runtimeType} only; and because debugPrint is not compiled out of release builds there are no trace logs in shipped code.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L131-L131",
+          "version": "repo-lines-v1:sha256:1f5a1d954b25bed08d6d7fbf55d883d53abf5b9e3d3bdf1d994707473dfcdbdf:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWY1YTFkOTU0YjI1YmVkMDhkNmQ3ZmJmNTVkODgzZDUzYWJmNWI5ZTNkM2JkZjFkOTk0NzA3NDczZGZjZGJkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWY1YTFkOTU0YjI1YmVkMDhkNmQ3ZmJmNTVkODgzZDUzYWJmNWI5ZTNkM2JkZjFkOTk0NzA3NDczZGZjZGJkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjY5MTc2MzMyYTljZGNhY2VjNWRlMmRmY2Q2MDYyZDgxYzc4ZDk3MzNmNmE0ZWUyMTU5ZWM1OWYyMTExNTQ3MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjM5N2NlY2ZlNTU2NTRkMDg1ZjU2NTkzOTAxYWVhNWQ1ZGVlMzFhYmFhNTYzNThmZGVjMjM5OGFiNjFlYTdhNCJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md#L162-L162",
+          "version": "repo-lines-v1:sha256:a9beb6c7e83c436d418b98734a1abf99ce55ab2c654787004ffba30c06fe1f40:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTliZWI2YzdlODNjNDM2ZDQxOGI5ODczNGExYWJmOTljZTU1YWIyYzY1NDc4NzAwNGZmYmEzMGMwNmZlMWY0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTliZWI2YzdlODNjNDM2ZDQxOGI5ODczNGExYWJmOTljZTU1YWIyYzY1NDc4NzAwNGZmYmEzMGMwNmZlMWY0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTZhNDgyNThmYzk1MWEyNTIzNjc5ZjAwOTdlMDNjYjI1MjhlNGQzZTY5OWVjNzY5ODYzM2RmNTBmNTA2MzZkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODJkYjY2NjAzNzU3MjcxMjk5MDU1ODQwNzNjNTgyNmE2Zjc0YjgyZGY0ZjJlMmE2MTgyMDcyNTI3Y2MzODRkOCJ9"
+        },
+        {
+          "resource": "repo://PRD.md#L1069-L1069",
+          "version": "repo-lines-v1:sha256:c2fed2ed3e87cbfe769bbe87e7ecdf158596e78e1e237ad00e37f8ac4a9b00e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzJmZWQyZWQzZTg3Y2JmZTc2OWJiZTg3ZTdlY2RmMTU4NTk2ZTc4ZTFlMjM3YWQwMGUzN2Y4YWM0YTliMDBlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzJmZWQyZWQzZTg3Y2JmZTc2OWJiZTg3ZTdlY2RmMTU4NTk2ZTc4ZTFlMjM3YWQwMGUzN2Y4YWM0YTliMDBlNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjhkZDIxOWFmMWY1MTEzNmExMzYyNWU4MzQ2YjIxOWMxZTM5ODYxM2ZjZDRhYjliZTM2OTUzN2EyMmRlMGUxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzAzYzEzMzRlOTdlMmNkM2Y1OWJjNWMwYzhkNjFmNDNmNzZlZTczNDczYzQ4ODBhOTM4NTZkY2MzYzdjZDdiYSJ9"
+        },
+        {
+          "resource": "repo://docs/solutions/performance-issues/flutter-performance-audit-riverpod-lifecycle-and-emit-path-fixes.md#L152-L152",
+          "version": "repo-lines-v1:sha256:7c6837378a733ee59c88427538f7782a5916bf82349e259f118a075e7c00692f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M2ODM3Mzc4YTczM2VlNTljODg0Mjc1MzhmNzc4MmE1OTE2YmY4MjM0OWUyNTlmMTE4YTA3NWU3YzAwNjkyZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M2ODM3Mzc4YTczM2VlNTljODg0Mjc1MzhmNzc4MmE1OTE2YmY4MjM0OWUyNTlmMTE4YTA3NWU3YzAwNjkyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDg1YTM1MWYyNDAwMGI1MTM4ZTFiNmQ1MWQyMjc5NmUwZDE0NzIzODI4MzIwYTVjYTY5MjliMTBkN2Q3YWViYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTFiMTNmZjAzMzhkYzFlM2E1NTA3Y2U2OTQ2YTI2YWJkODFmYmYzYWVhZjc4NDc2YThjMTc1ZDA2NDEwYmEyMiJ9"
+        },
+        {
+          "resource": "repo://lib/data/repositories/exchange_rate_repository.dart#L197-L203",
+          "version": "repo-lines-v1:sha256:75ee37b26ad74577f606838b1b94ca73db1fb752ffe9d54f00a4feee189b76d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2RkMDRjODM0YTczNGVmM2E5YjM1MDE5MDY2MzRmNjAwN2Y1MmFmYjhhODA1Y2U4Y2IxYjNhODliZWZlY2E4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZhYzRlNDM2MzBhYmY2OGMzYTRhNzU3M2ZkNGM0MzAwOGJhNzk4ZGQ3NmMzNzU5ZWVlZjUzZTZjZmY4ZDJlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2JkOTYzMTJmYjYxM2ZlNjc2ZDc3NWQ2ZDBkZGM4MTcyNGJlMjhmMDM5MGMyNjIxMmRjZjNhNjZiYTlmMWY2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTc3NTdiNDgwZmQ0ZmI0MjRlNDEyOWM2ZTgwYTFkYzFhNjFlZjg3NWI4MjdlYTJjNjRhYWJkNWQ2NTYwMWRjNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b85ccc4f97e496aa503c4ca69ed9ad0",
+      "statement": "Exchange-rate fetch failures are swallowed with type-only logging because an opportunistic rate fetch must not disturb a save flow; a missing rate is data, surfacing as ChartsState.blockedByMissingRates with the previous chart visible rather than as ChartsState.error.",
+      "evidence": [
+        {
+          "resource": "repo://lib/data/repositories/exchange_rate_repository.dart#L146-L172",
+          "version": "repo-lines-v1:sha256:8b516a24bc9a9f13490a50518f4588cfbc9b77339ac2744303da20fc27c8f8ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5Mjc5ODc5Y2U1ODM0YWVjMTVhYTY5NTZmNjdjZGQ1NTBkM2JjZTRmNmI4YzE0Yjg3YjI1MWFjNGE1NjY2YzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZjY5MDA3YTdlNzVjY2RiMmMxOWVmYTlkOTVjNDNiZjc4N2YzM2EyYjljODI2NWM0YTVjZTY0MmZlNmRiZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiOTI3OTdhMzU3NTdhMWU4MDg4NTc5ZTE2MGZhZWQ0ZDU1MDg3MmJiYTNjYWRhY2NjZDgxMzE2NjBjODU3ZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/analysis/charts/view_models/charts_state.dart#L40-L45",
+          "version": "repo-lines-v1:sha256:4ec8a36fe3705ee6749cce7a39efe5e692cc335c9936047a2e0f9ab373fb32fa:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjcyMWUzMWZmYjc1NzhiMmU2NjA4ZWE0MjA3N2M2ZjU3MDU4ZGU5YmI2NmZkZTc0ZWU1NWNiODk5M2MxMTI4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2U5YTk0MDlmMTI4ODA1YzA1OTQxNGIwYWNiZDU2ZDNiYzM5NDE5YjM4M2NlYjdhM2E0MDc0OWQ1YWQxOGFhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjI1ZmNkZDcyZWJhYTYzMDQ3Yjg5YjdmYWFmZTJkNjU2YjlmMGM4MmRhZGVmZjZjYjZmYWVkNTRlNjc0YWM5MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c2ff5ef7ed5849e78b1622c7e643ec1d",
+      "statement": "Background work whose caller does not await it swallows its failures so no uncaught zone error occurs: AvailableAppUpdate.checkAfter catches Object, logs the runtimeType and returns, and BackupController.backUpIfDue and _isDue treat a throw as false or as unknown state.",
+      "evidence": [
+        {
+          "resource": "repo://lib/app/providers/app_update_provider.dart#L26-L40",
+          "version": "repo-lines-v1:sha256:f1609c02249b5b494db3db9072cd0e1c3ba87a4b03fe35a9d175da4750fcf3d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1MDJjODNlNTY3ZGNhMGU4Y2NiMTNjN2E4NjQ4ZDEyNGUxOTE4ZWUwY2NiZDMyYjIxOWQzYzRlMWE4ZjJmZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlZTdmYzQ2NGM3MjFhZTljNTFhNWY0N2Q3YWIwNTE0YjcwNDA4YWVkYThmMzBjNThjZTc2NGIyOTE5YjI5ZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2YTU2ZjJkOTMyOWFkMGJhOTczNjhlZWUwNzAyNDFmY2I0NTQ3ODYwZjE5ODJjNTY1ZjVjODg4MzVkZTUzYzYifQ"
+        },
+        {
+          "resource": "repo://lib/ui/features/settings/backup/view_models/backup_controller.dart#L75-L95",
+          "version": "repo-lines-v1:sha256:27ed33b6e0276091bc90efd43aa25de4cddc0c7f61080f1a4f8c1d6522cb3847:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzZmFhMDMwNTQyMjgyNjVmZmNjNmZlOGFmMmVmNWRhNjIwMTRmZjRmODY1MjM0ZTYyZDBiMjUxZmY5N2ZiOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhZThmNTIzYWE5ZjNmNzM4NzM2OTk4OTY0YTQxZThhOTI1ZGQ3MjY5ODVlNjdiMGQyYTVkNThlMjNiMDcwZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzNjM0N2EzZjFjNDI3MDJkOWZiOWUyNzcxMGQ0NDZjYzE1YmQyM2FjODI4NmQ4YTk3MGZiOGFhZjliYjIxNDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d6b4f6b29104ca7b63927bda242cc93",
+      "statement": "A restore that fails during startup is rolled back by bootstrapFor (restored file deleted, previous database renamed back) and the app then shows 'Restore failed. Your previous data was kept.' over splash or Home.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture/bootstrap.md#L18-L18",
+          "version": "repo-lines-v1:sha256:28394ff1231ec62343eedfe17d31994184a81390247d5d026cfa53a650778ee7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjgzOTRmZjEyMzFlYzYyMzQzZWVkZmUxN2QzMTk5NDE4NGE4MTM5MDI0N2Q1ZDAyNmNmYTUzYTY1MDc3OGVlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjgzOTRmZjEyMzFlYzYyMzQzZWVkZmUxN2QzMTk5NDE4NGE4MTM5MDI0N2Q1ZDAyNmNmYTUzYTY1MDc3OGVlNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2IwYzdhZTlmZTQ4ZmUzZWJlMWE1MmRiMmY1ZjllYTUyYmM3NzJiZjRlZGEyMTgwMDI3YmFjZWEyZTA0N2FiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmVlZWYzYzljYWEyNGRhZTNjNGJlMmIzNGZkNzQ1MmQ5ZTgyY2RkMDlhMTcwODRiNTg1NmRiNDQ3YzIxY2IyMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bcdf878b1afa4aaeaceac0ae72bf1752",
+      "statement": "The pattern is covered by one controller test per outcome variant using mocktail thenThrow with Freezed value equality, by widget tests that close the screen mid-command with a Completer and assert think takeException is null, and by test/unit/architecture/layer_boundaries_test.dart enforcing the import rules that keep outcomes free of repository types.",
+      "evidence": [
+        {
+          "resource": "repo://docs/solutions/architecture-patterns/controller-command-outcomes-and-snackbar-actions-outliving-widgets.md#L318-L355",
+          "version": "repo-lines-v1:sha256:a520df1ced6ee7d0af11ba35da847af6c15e714d0bf0e92360f31aa35746f301:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwZTI5Y2Q2NjYwNThmOTE4ZWMxOTkyM2FmNDBmMGQwNzE4OThlN2VlYzJkY2JmM2U4ZTc5NmQ4OGVmNmRiZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4NWU4NjY5M2YwNzBmM2YyZWY5YmQwMTY3YzQzNmJiMWNmNTE1ZTFkZDZhMDYyNGMzYzZjY2Q2ZTI0NWIzZTIifQ"
+        },
+        {
+          "resource": "repo://import_analysis_options.yaml#L1-L10",
+          "version": "repo-lines-v1:sha256:334e3cdaaabfd1d57071a648f2286fcab2d5e7cb3c796b7a0530e562e55917ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMjMxNzUyNTAzMGE5YWVlZThjNmNjZmViZWM0YTg3NDI3MzMzMzU1ZjI4OTRkN2Y5ODcxN2NlMzc5YzA1YTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkMWE4NWI2ZjdkODc3NTI3ZDMzOGMwZTUxOGFmNjgzMmE2MDQxNGIyYjdlOGE4ZmRmYmJhZTNjYjU1NjhkYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmZjY0ZjdlMmFlY2RmYzE1Y2M3ODY2YmIyNTA1MjM3ZmFmZmI3NTY1ZmM4MzY3YjQxZDkxYzhhMmM0NWIyN2EifQ"
+        },
+        {
+          "resource": "repo://test/unit/controllers/accounts_controller_test.dart#L341-L351",
+          "version": "repo-lines-v1:sha256:bc219b78c7ba49e301de2b09e1f3fc89bd8f12948d4c6282035df53d4cbfdc64:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0YTY3ZjIzNWNkNGMzN2M1N2IyN2RmODc2Y2VmYjhmMTc1MzIxNzU5MGY3NWM4NDIyNGRjMTExZTYxZWRiNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmYzI3MzQzZThhMDdjNTA5YzI0OTU4NWY1MWZkZTAzZTJjODc3OGFiYjYyMWYyZTNiMDI1YWUwNGVlZWQ4MGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2NjgxOGNhNzgwZTBmZDZiMWMyODkwNzdjMzdiY2MyMDE2OTk5YWQ0M2VmMTM5NWI2MTA2OTg1ZjdjNDAyYzAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.0",
+    "at": "2026-12-17T07:34:21.773Z"
+  }
+}
