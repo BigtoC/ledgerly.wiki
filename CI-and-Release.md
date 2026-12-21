@@ -320,10 +320,29 @@ It treats the GitHub wiki as a publishing target, not the repository:
   a PR on branch `openwiki/update` from
   `peter-evans/create-pull-request`. Page edits are already published by then.
 
+### Optional LangSmith tracing
+
+The `openwiki code --update` run can be traced with LangSmith. Tracing is off unless
+a repository configures it:
+
+- **Tracing is gated on the secret existing.** `LANGSMITH_TRACING` is set from the
+  expression `secrets.OPENWIKI_LANGSMITH_API_KEY != ''`, so a repository with no
+  `OPENWIKI_LANGSMITH_API_KEY` never turns tracing on. The gate is what keeps a
+  missing key from filling the log with upload errors, because tracing without a
+  key fails every upload with a 401.
+- **The trace target is fixed.** When the key is present it is passed as
+  `LANGSMITH_API_KEY` and the run is traced to the project `ledgerly-openwiki`, a
+  literal in the workflow's `env:` block rather than a configurable setting.
+- **A non-US region is opt-in.** The optional `OPENWIKI_LANGSMITH_ENDPOINT`
+  repository variable selects a non-US LangSmith region; unset means US. It is
+  exported as `LANGSMITH_ENDPOINT` only when non-empty, because the LangSmith SDK
+  takes an empty `LANGSMITH_ENDPOINT` as the API URL.
+
 See [Wiki publishing](Wiki-Publishing) for the pipeline's internals: the
 `.github/scripts/openwiki_to_github_wiki.mjs` flattening and link-rewriting rules,
-the skip check against `.last-update.json`, and the model and endpoint settings the
-`openwiki code --update` run needs.
+the skip check against `.last-update.json`, and the full settings table for the
+`openwiki code --update` run — its model, endpoint and tracing variables and
+secrets.
 
 ## Reproducing CI locally
 
@@ -353,24 +372,25 @@ For the site, `corepack enable` then `yarn --cwd site install --immutable`,
 
 
 <details>
-<summary>Sources (17 files at <code>bb75480</code>)</summary>
+<summary>Sources (18 files at <code>35466e5</code>)</summary>
 
-- [`.github/workflows/android-release.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/android-release.yml)
-- [`.github/workflows/check.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/check.yml)
-- [`.github/workflows/github-pages.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/github-pages.yml)
-- [`.github/workflows/ios-nightly.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/ios-nightly.yml)
-- [`.github/workflows/openwiki-update.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/openwiki-update.yml)
-- [`.github/workflows/site-check.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/site-check.yml)
-- [`.gitignore`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.gitignore)
-- [`analysis_options.yaml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/analysis_options.yaml)
-- [`docs/architecture/dependencies.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/docs/architecture/dependencies.md)
-- [`lib/data/repositories/app_update_repository.dart`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/lib/data/repositories/app_update_repository.dart)
-- [`site/astro.config.mjs`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/site/astro.config.mjs)
-- [`site/package.json`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/site/package.json)
-- [`site/src/components/ApkDownloadCard.astro`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/site/src/components/ApkDownloadCard.astro)
-- [`site/src/lib/apk-release.ts`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/site/src/lib/apk-release.ts)
-- [`site/src/lib/site-config.test.ts`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/site/src/lib/site-config.test.ts)
-- [`test/unit/app/android_release_signing_test.dart`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/test/unit/app/android_release_signing_test.dart)
-- [`tool/check_riverpod_lint.sh`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/tool/check_riverpod_lint.sh)
+- [`.github/workflows/android-release.yml`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/.github/workflows/android-release.yml)
+- [`.github/workflows/check.yml`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/.github/workflows/check.yml)
+- [`.github/workflows/github-pages.yml`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/.github/workflows/github-pages.yml)
+- [`.github/workflows/ios-nightly.yml`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/.github/workflows/ios-nightly.yml)
+- [`.github/workflows/openwiki-update.yml`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/.github/workflows/openwiki-update.yml)
+- [`.github/workflows/site-check.yml`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/.github/workflows/site-check.yml)
+- [`.gitignore`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/.gitignore)
+- [`AGENTS.md`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/AGENTS.md)
+- [`analysis_options.yaml`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/analysis_options.yaml)
+- [`docs/architecture/dependencies.md`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/docs/architecture/dependencies.md)
+- [`lib/data/repositories/app_update_repository.dart`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/lib/data/repositories/app_update_repository.dart)
+- [`site/astro.config.mjs`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/site/astro.config.mjs)
+- [`site/package.json`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/site/package.json)
+- [`site/src/components/ApkDownloadCard.astro`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/site/src/components/ApkDownloadCard.astro)
+- [`site/src/lib/apk-release.ts`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/site/src/lib/apk-release.ts)
+- [`site/src/lib/site-config.test.ts`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/site/src/lib/site-config.test.ts)
+- [`test/unit/app/android_release_signing_test.dart`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/test/unit/app/android_release_signing_test.dart)
+- [`tool/check_riverpod_lint.sh`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/tool/check_riverpod_lint.sh)
 
 </details>

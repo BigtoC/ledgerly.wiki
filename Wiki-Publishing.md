@@ -19,6 +19,10 @@ flowchart LR
     WF -->|"pull request on branch openwiki/update"| AGENTS["AGENTS.md, plus CLAUDE.md when OpenWiki rewrites it"]
 ```
 
+The three commit paths one run can write: the updated source tree to the wiki's
+`openwiki-source` branch, the rendered pages to the wiki's `master` branch, and
+the managed agent-instruction block to a pull request in this repository.
+
 The two wiki branches are a raw tree and a rendered wiki: `openwiki-source` holds
 the nested OpenWiki pages with their OKF frontmatter, `master` is the flat branch
 GitHub serves as the wiki.
@@ -26,7 +30,7 @@ GitHub serves as the wiki.
 ## Where the source lives
 
 `openwiki/` is gitignored (`/openwiki/` at the end of
-[`.gitignore`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.gitignore)), because it is a checkout of the wiki
+[`.gitignore`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/.gitignore)), because it is a checkout of the wiki
 repository's `openwiki-source` branch, not part of this repository. A contributor
 works with it as:
 
@@ -46,7 +50,7 @@ Two files there matter to the machinery:
   documents, plus its `sourceFingerprint` and `pageVersion`.
 
 There is deliberately no `.openwikiignore`: per
-[`AGENTS.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/AGENTS.md), in OpenWiki 0.10.0 any rule there also hides every
+[`AGENTS.md`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/AGENTS.md), in OpenWiki 0.10.0 any rule there also hides every
 commit message from the update planner.
 
 ## The `update` job
@@ -98,22 +102,38 @@ optional, and add high-fidelity validation of the diagram fences), and runs:
 
 ```bash
 : "${OPENWIKI_MODEL_ID:?Set the OPENWIKI_MODEL_ID repository variable}"
+if [ -n "$OPENWIKI_LANGSMITH_ENDPOINT" ]; then export LANGSMITH_ENDPOINT="$OPENWIKI_LANGSMITH_ENDPOINT"; fi
 openwiki code --update --print
 ```
 
 The `: "${OPENWIKI_MODEL_ID:?...}"` expansion is a hard gate: when the variable is
 unset the step fails loudly instead of letting OpenWiki fall back to its own
 default model. The step is `continue-on-error: true`, so this failure does not stop
-the pipeline (see *Failure handling*).
+the pipeline (see *Failure handling*). The `export` line is the one setting the
+step does not pass as an `env:` entry: `LANGSMITH_ENDPOINT` is exported only when
+`OPENWIKI_LANGSMITH_ENDPOINT` is non-empty, because the LangSmith SDK treats an
+empty `LANGSMITH_ENDPOINT` as the API URL — leaving it unset means the US
+endpoint.
 
 | Setting | Kind | Passed to the CLI as |
 | --- | --- | --- |
+| **Model and endpoint** | | |
 | `OPENWIKI_MODEL_ID` | repository variable | `OPENWIKI_MODEL_ID` |
 | `OPENWIKI_OPENAI_COMPATIBLE_BASE_URL` | repository variable | `OPENAI_COMPATIBLE_BASE_URL` |
 | `OPENWIKI_OPENAI_COMPATIBLE_API_KEY` | repository secret | `OPENAI_COMPATIBLE_API_KEY` |
+| **LangSmith tracing** | | |
+| `OPENWIKI_LANGSMITH_API_KEY` | repository secret, optional | `LANGSMITH_API_KEY`, and its presence sets `LANGSMITH_TRACING` |
+| `OPENWIKI_LANGSMITH_ENDPOINT` | repository variable, optional | `LANGSMITH_ENDPOINT`, exported only when non-empty |
+| `LANGSMITH_PROJECT` | hard-coded literal | `ledgerly-openwiki` |
 
 `OPENWIKI_PROVIDER` is hard-coded to `openai-compatible` in the workflow's `env:`
 block; it is not a configurable setting.
+
+Tracing is opt-in through the secret: `LANGSMITH_TRACING` is the expression
+`secrets.OPENWIKI_LANGSMITH_API_KEY != ''`, so tracing is enabled only when the key
+secret exists, because tracing without a key fails every upload with a `401`. With
+neither LangSmith setting configured the run is simply untraced and nothing else
+changes; the project name is not configurable and is always `ledgerly-openwiki`.
 
 ### Pushing the source branch
 
@@ -153,7 +173,7 @@ The step's condition is `!cancelled() && steps.push.outcome != 'failure'`, not
 
 OpenWiki rewrites its managed block in `AGENTS.md` — the
 `<!-- OPENWIKI:START -->` … `<!-- OPENWIKI:END -->` region of
-[`AGENTS.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/AGENTS.md) — on every run. A step with id `paths` builds the
+[`AGENTS.md`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/AGENTS.md) — on every run. A step with id `paths` builds the
 list of paths to stage, `AGENTS.md` plus `CLAUDE.md` only when the file exists
 (`git add` fails on a missing path and would then stage nothing), and
 `peter-evans/create-pull-request` opens or updates a pull request on branch
@@ -162,6 +182,15 @@ that actually changed are committed, so a run that rewrote nothing opens no pull
 request. The PR body states that the wiki itself is already published and links to
 it. `CLAUDE.md` is a one-line `@AGENTS.md` import, so this repository's PR usually
 carries `AGENTS.md` alone.
+
+Outside that managed block, [`AGENTS.md`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/AGENTS.md) also documents this
+workflow for contributors in its *CI workflows* section: the schedule and
+`workflow_dispatch`, the `openwiki-source` branch and the clone/pull commands for
+`openwiki/`, the skip rule, the model and endpoint variables together with the
+optional LangSmith tracing (project `ledgerly-openwiki`, enabled only when the
+`OPENWIKI_LANGSMITH_API_KEY` secret exists, with `OPENWIKI_LANGSMITH_ENDPOINT` for
+a non-US region), the always-republish rule for the rendered pages, and the fact
+that a pull request is opened only when the managed block changes.
 
 Because `check.yml` ignores `**/*.md`, this pull request triggers no Flutter gate —
 see [CI, release and documentation site](CI-and-Release).
@@ -190,6 +219,9 @@ flowchart TD
     K -->|"yes"| L["last step exits 1"]
 ```
 
+Step gates and failure propagation: the model run is the only
+`continue-on-error` step, and its failure is re-raised by the last step.
+
 What each failure costs:
 
 | Failure | Effect |
@@ -201,7 +233,7 @@ What each failure costs:
 
 ## What the converter guarantees
 
-[`openwiki_to_github_wiki.mjs`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/scripts/openwiki_to_github_wiki.mjs)
+[`openwiki_to_github_wiki.mjs`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/.github/scripts/openwiki_to_github_wiki.mjs)
 takes one argument, an output directory, and reads the tree under `openwiki/`.
 GitHub names a wiki page after its file name alone, so the converter flattens the
 tree, rewrites links between pages into page names, and pins links into the
@@ -360,7 +392,7 @@ how the page gets published — the page is published because its file exists.
   overwrites and deletes them from the source tree on the next run.
 - **Do not expect CI to catch a converter change.** `check.yml` ignores
   `.github/scripts/**`, so a change to
-  [`openwiki_to_github_wiki.mjs`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/scripts/openwiki_to_github_wiki.mjs) is
+  [`openwiki_to_github_wiki.mjs`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/.github/scripts/openwiki_to_github_wiki.mjs) is
   first exercised by the next `openwiki-update.yml` run.
 - **An unset `OPENWIKI_MODEL_ID` fails the run** rather than falling back to
   OpenWiki's default model.
@@ -383,6 +415,25 @@ refresh the source tree itself, run `openwiki code --update` inside `openwiki/`
 with the same environment the workflow passes, commit, and push to
 `openwiki-source`; a manual `workflow_dispatch` then publishes it.
 
+### Reading the wiki source locally
+
+The `Code wiki` section of [`README.md`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/README.md) carries the contributor
+commands for the same checkout:
+
+```bash
+git clone -b openwiki-source https://github.com/BigtoC/ledgerly.wiki.git openwiki  # once
+git -C openwiki pull                                # fetch the latest CI update
+openwiki visualize                                  # graph + reader on 127.0.0.1:4321
+openwiki visualize openwiki --export /tmp/openwiki-viz  # static copy, kept outside the repo
+```
+
+`git -C openwiki pull` fetches the latest CI update from the wiki repository, so a
+local read sees the same tree the converter does; `openwiki visualize` serves the
+page graph and a reader on `127.0.0.1:4321`, and `openwiki visualize openwiki
+--export <dir>` writes a static copy of that graph. The static copy is kept
+outside the repository (`.gitignore` ignores `openwiki/` only), so an export
+directory is never part of a commit.
+
 ## Related pages
 
 - [CI, release and documentation site](CI-and-Release) — the other workflows, and why `.github/scripts/**` and `**/*.md` changes skip the Flutter gates.
@@ -391,13 +442,14 @@ with the same environment the workflow passes, commit, and push to
 
 
 <details>
-<summary>Sources (6 files at <code>bb75480</code>)</summary>
+<summary>Sources (7 files at <code>35466e5</code>)</summary>
 
-- [`.github/scripts/openwiki_to_github_wiki.mjs`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/scripts/openwiki_to_github_wiki.mjs)
-- [`.github/workflows/check.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/check.yml)
-- [`.github/workflows/openwiki-update.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/openwiki-update.yml)
-- [`.gitignore`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.gitignore)
-- [`AGENTS.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/AGENTS.md)
-- [`CLAUDE.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/CLAUDE.md)
+- [`.github/scripts/openwiki_to_github_wiki.mjs`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/.github/scripts/openwiki_to_github_wiki.mjs)
+- [`.github/workflows/check.yml`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/.github/workflows/check.yml)
+- [`.github/workflows/openwiki-update.yml`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/.github/workflows/openwiki-update.yml)
+- [`.gitignore`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/.gitignore)
+- [`AGENTS.md`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/AGENTS.md)
+- [`CLAUDE.md`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/CLAUDE.md)
+- [`README.md`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/README.md)
 
 </details>

@@ -8,10 +8,22 @@ Ledgerly is a local-first Flutter expense tracker for Android (iOS supported): n
 
 This wiki is a reading guide, not the spec. The repository wins, in this order:
 
-1. [`PRD.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/PRD.md) — authoritative for architecture, schema, routing, layout, bootstrap order and dependencies.
-2. [`docs/architecture/`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/docs/architecture/README.md) — agent-facing summaries of the PRD by topic; when they conflict, `PRD.md` wins.
-3. [`AGENTS.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/AGENTS.md) — quick reference (`CLAUDE.md` only imports it). It ends with a managed `<!-- OPENWIKI:START -->` … `<!-- OPENWIKI:END -->` block that the OpenWiki Update workflow rewrites on every run and proposes as a pull request: that block is the only thing in this repository the wiki pipeline touches. The wiki pages themselves are generated on the wiki repository's `openwiki-source` and `master` branches, not in `openwiki/`, which is a gitignored clone; see [Wiki publishing](Wiki-Publishing).
-4. [`README.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/README.md) and the PRD's *Project Status* block can lag the tree. **Trust the checked-in code when they differ.**
+1. [`PRD.md`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/PRD.md) — authoritative for architecture, schema, routing, layout, bootstrap order and dependencies.
+2. [`docs/architecture/`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/docs/architecture/README.md) — agent-facing summaries of the PRD by topic; when they conflict, `PRD.md` wins.
+3. [`AGENTS.md`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/AGENTS.md) — quick reference (`CLAUDE.md` only imports it). It ends with a managed `<!-- OPENWIKI:START -->` … `<!-- OPENWIKI:END -->` block that the OpenWiki Update workflow rewrites on every run and proposes as a pull request: that block is the only thing in this repository the wiki pipeline touches. The wiki pages themselves are generated on the wiki repository's `openwiki-source` and `master` branches, not in `openwiki/`, which is a gitignored clone; see [Wiki publishing](Wiki-Publishing).
+4. [`README.md`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/README.md) and the PRD's *Project Status* block can lag the tree. **Trust the checked-in code when they differ.** Where the README does carry contributor commands — the `Code wiki` section — they are the canonical ones, but the branch and the pipeline behind them are documented in [Wiki publishing](Wiki-Publishing), not here.
+
+### Reading the generated wiki locally
+
+The wiki source is not checked in; it lives on the wiki repository's `openwiki-source` branch, which `.github/workflows/openwiki-update.yml` refreshes every Sunday at 22:00 UTC. If you want that source on your machine — to grep it, or to read it in the graph viewer — replicate the `Code wiki` section of [`README.md`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/README.md):
+
+```bash
+git clone -b openwiki-source https://github.com/BigtoC/ledgerly.wiki.git openwiki  # once
+git -C openwiki pull                                # fetch the latest CI update
+openwiki visualize                                  # graph + reader on 127.0.0.1:4321
+```
+
+`openwiki/` is gitignored, so this clone never enters a commit; `git -C openwiki pull` brings in the latest CI update, and `openwiki visualize` serves the page graph and a reader on `127.0.0.1:4321`. The static export form, what the weekly run does, and how the branches are published are all in [Wiki publishing](Wiki-Publishing).
 
 ## Start here
 
@@ -89,20 +101,21 @@ This wiki is a reading guide, not the spec. The repository wins, in this order:
 
 
 <details>
-<summary>Sources (13 files at <code>bb75480</code>)</summary>
+<summary>Sources (14 files at <code>35466e5</code>)</summary>
 
-- [`.github/scripts/openwiki_to_github_wiki.mjs`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/scripts/openwiki_to_github_wiki.mjs)
-- [`.github/workflows/check.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/check.yml)
-- [`.github/workflows/openwiki-update.yml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/.github/workflows/openwiki-update.yml)
-- [`AGENTS.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/AGENTS.md)
-- [`docs/architecture/README.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/docs/architecture/README.md)
-- [`l10n.yaml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/l10n.yaml)
-- [`lib/app/bootstrap.dart`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/lib/app/bootstrap.dart)
-- [`lib/data/database/app_database.dart`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/lib/data/database/app_database.dart)
-- [`lib/data/repositories/backup_repository.dart`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/lib/data/repositories/backup_repository.dart)
-- [`lib/data/services/database_file_service.dart`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/lib/data/services/database_file_service.dart)
-- [`pubspec.yaml`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/pubspec.yaml)
-- [`README.md`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/README.md)
-- [`test/unit/architecture/layer_boundaries_test.dart`](https://github.com/BigtoC/ledgerly/blob/bb75480275662e757a3f1b6e52d279b6968603bd/test/unit/architecture/layer_boundaries_test.dart)
+- [`.github/scripts/openwiki_to_github_wiki.mjs`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/.github/scripts/openwiki_to_github_wiki.mjs)
+- [`.github/workflows/check.yml`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/.github/workflows/check.yml)
+- [`.github/workflows/openwiki-update.yml`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/.github/workflows/openwiki-update.yml)
+- [`.gitignore`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/.gitignore)
+- [`AGENTS.md`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/AGENTS.md)
+- [`docs/architecture/README.md`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/docs/architecture/README.md)
+- [`l10n.yaml`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/l10n.yaml)
+- [`lib/app/bootstrap.dart`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/lib/app/bootstrap.dart)
+- [`lib/data/database/app_database.dart`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/lib/data/database/app_database.dart)
+- [`lib/data/repositories/backup_repository.dart`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/lib/data/repositories/backup_repository.dart)
+- [`lib/data/services/database_file_service.dart`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/lib/data/services/database_file_service.dart)
+- [`pubspec.yaml`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/pubspec.yaml)
+- [`README.md`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/README.md)
+- [`test/unit/architecture/layer_boundaries_test.dart`](https://github.com/BigtoC/ledgerly/blob/35466e5a5c7319f8198408f0489e1b20d8dd3251/test/unit/architecture/layer_boundaries_test.dart)
 
 </details>
