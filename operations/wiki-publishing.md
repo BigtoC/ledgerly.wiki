@@ -1,11 +1,11 @@
 ---
 type: operational-guide
 title: OpenWiki publishing pipeline
-description: How Ledgerly generates this wiki — the OpenWiki Update workflow (Sunday 22:00 UTC schedule and manual dispatch, the main-only guard, the no-new-commits skip, the model variables and secret), the two-branch topology of the wiki repository, and the naming, link, staleness and idempotence rules enforced by the page converter.
+description: How Ledgerly generates this wiki — the OpenWiki Update workflow (Sunday 22:00 UTC schedule and manual dispatch, the main-only guard, the no-new-commits skip, the model and endpoint variables and secret, and the optional LangSmith tracing settings), the two-branch topology of the wiki repository, the contributor commands for reading the source locally, and the naming, link, staleness and idempotence rules enforced by the page converter.
 tags: [openwiki, github-actions, github-wiki, documentation, publishing, mermaid]
 verified:
   - by: openwiki/0.10.0
-    at: 2026-12-17T09:50:55.933Z
+    at: 2026-12-21T00:55:57.583Z
 sources:
   - id: openwiki-source-3bbb0b89eb0466d15a8b3559
     resource: repo://.github/scripts/openwiki_to_github_wiki.mjs
@@ -19,7 +19,9 @@ sources:
     resource: repo://AGENTS.md
   - id: openwiki-source-a2371d6362e5db4bc834ad03
     resource: repo://CLAUDE.md
-generated: { by: "openwiki/0.10.0", at: "2026-12-17T09:50:55.933Z" }
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
+generated: { by: "openwiki/0.10.0", at: "2026-12-21T00:55:57.583Z" }
 ---
 
 # OpenWiki publishing pipeline
@@ -42,6 +44,10 @@ flowchart LR
     CONV -->|"flat page names, rewritten links, repo links pinned per page"| MASTER["wiki repo branch master: Home.md, Architecture-Overview.md, _Sidebar.md, _Footer.md"]
     WF -->|"pull request on branch openwiki/update"| AGENTS["AGENTS.md, plus CLAUDE.md when OpenWiki rewrites it"]
 ```
+
+The three commit paths one run can write: the updated source tree to the wiki's
+`openwiki-source` branch, the rendered pages to the wiki's `master` branch, and
+the managed agent-instruction block to a pull request in this repository.
 
 The two wiki branches are a raw tree and a rendered wiki: `openwiki-source` holds
 the nested OpenWiki pages with their OKF frontmatter, `master` is the flat branch
@@ -122,22 +128,38 @@ optional, and add high-fidelity validation of the diagram fences), and runs:
 
 ```bash
 : "${OPENWIKI_MODEL_ID:?Set the OPENWIKI_MODEL_ID repository variable}"
+if [ -n "$OPENWIKI_LANGSMITH_ENDPOINT" ]; then export LANGSMITH_ENDPOINT="$OPENWIKI_LANGSMITH_ENDPOINT"; fi
 openwiki code --update --print
 ```
 
 The `: "${OPENWIKI_MODEL_ID:?...}"` expansion is a hard gate: when the variable is
 unset the step fails loudly instead of letting OpenWiki fall back to its own
 default model. The step is `continue-on-error: true`, so this failure does not stop
-the pipeline (see *Failure handling*).
+the pipeline (see *Failure handling*). The `export` line is the one setting the
+step does not pass as an `env:` entry: `LANGSMITH_ENDPOINT` is exported only when
+`OPENWIKI_LANGSMITH_ENDPOINT` is non-empty, because the LangSmith SDK treats an
+empty `LANGSMITH_ENDPOINT` as the API URL — leaving it unset means the US
+endpoint.
 
 | Setting | Kind | Passed to the CLI as |
 | --- | --- | --- |
+| **Model and endpoint** | | |
 | `OPENWIKI_MODEL_ID` | repository variable | `OPENWIKI_MODEL_ID` |
 | `OPENWIKI_OPENAI_COMPATIBLE_BASE_URL` | repository variable | `OPENAI_COMPATIBLE_BASE_URL` |
 | `OPENWIKI_OPENAI_COMPATIBLE_API_KEY` | repository secret | `OPENAI_COMPATIBLE_API_KEY` |
+| **LangSmith tracing** | | |
+| `OPENWIKI_LANGSMITH_API_KEY` | repository secret, optional | `LANGSMITH_API_KEY`, and its presence sets `LANGSMITH_TRACING` |
+| `OPENWIKI_LANGSMITH_ENDPOINT` | repository variable, optional | `LANGSMITH_ENDPOINT`, exported only when non-empty |
+| `LANGSMITH_PROJECT` | hard-coded literal | `ledgerly-openwiki` |
 
 `OPENWIKI_PROVIDER` is hard-coded to `openai-compatible` in the workflow's `env:`
 block; it is not a configurable setting.
+
+Tracing is opt-in through the secret: `LANGSMITH_TRACING` is the expression
+`secrets.OPENWIKI_LANGSMITH_API_KEY != ''`, so tracing is enabled only when the key
+secret exists, because tracing without a key fails every upload with a `401`. With
+neither LangSmith setting configured the run is simply untraced and nothing else
+changes; the project name is not configurable and is always `ledgerly-openwiki`.
 
 ### Pushing the source branch
 
@@ -187,6 +209,15 @@ request. The PR body states that the wiki itself is already published and links 
 it. `CLAUDE.md` is a one-line `@AGENTS.md` import, so this repository's PR usually
 carries `AGENTS.md` alone.
 
+Outside that managed block, [`AGENTS.md`](../../AGENTS.md) also documents this
+workflow for contributors in its *CI workflows* section: the schedule and
+`workflow_dispatch`, the `openwiki-source` branch and the clone/pull commands for
+`openwiki/`, the skip rule, the model and endpoint variables together with the
+optional LangSmith tracing (project `ledgerly-openwiki`, enabled only when the
+`OPENWIKI_LANGSMITH_API_KEY` secret exists, with `OPENWIKI_LANGSMITH_ENDPOINT` for
+a non-US region), the always-republish rule for the rendered pages, and the fact
+that a pull request is opened only when the managed block changes.
+
 Because `check.yml` ignores `**/*.md`, this pull request triggers no Flutter gate —
 see [CI, release and documentation site](ci-and-release.md).
 
@@ -213,6 +244,9 @@ flowchart TD
     J --> K{"openwiki step outcome is failure"}
     K -->|"yes"| L["last step exits 1"]
 ```
+
+Step gates and failure propagation: the model run is the only
+`continue-on-error` step, and its failure is re-raised by the last step.
 
 What each failure costs:
 
@@ -406,6 +440,25 @@ It prints `N pages converted into <out_dir>`, plus any
 refresh the source tree itself, run `openwiki code --update` inside `openwiki/`
 with the same environment the workflow passes, commit, and push to
 `openwiki-source`; a manual `workflow_dispatch` then publishes it.
+
+### Reading the wiki source locally
+
+The `Code wiki` section of [`README.md`](../../README.md) carries the contributor
+commands for the same checkout:
+
+```bash
+git clone -b openwiki-source https://github.com/BigtoC/ledgerly.wiki.git openwiki  # once
+git -C openwiki pull                                # fetch the latest CI update
+openwiki visualize                                  # graph + reader on 127.0.0.1:4321
+openwiki visualize openwiki --export /tmp/openwiki-viz  # static copy, kept outside the repo
+```
+
+`git -C openwiki pull` fetches the latest CI update from the wiki repository, so a
+local read sees the same tree the converter does; `openwiki visualize` serves the
+page graph and a reader on `127.0.0.1:4321`, and `openwiki visualize openwiki
+--export <dir>` writes a static copy of that graph. The static copy is kept
+outside the repository (`.gitignore` ignores `openwiki/` only), so an export
+directory is never part of a commit.
 
 ## Related pages
 

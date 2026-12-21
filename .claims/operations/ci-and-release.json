@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:911aeb587a69c9a3e5f41ca930090a52374efc8d90c27a55bae4a51ac2cb14bc",
+  "pageVersion": "sha256:36c9287f654e3c27f1aaf289ead208237fe2bee83b8cdef07eee1a8af2fdd28b",
   "claims": [
     {
       "id": "claim_6a4f3ddd1d444885b008aed6f3848cd4",
@@ -259,7 +259,7 @@
           "version": "repo-lines-v1:sha256:a8361e99e922a49ca7dafa254f68cfb818639b869574468a147afd4b12f61a33:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWI5OWVkZjlhN2Q1N2NmN2U1MjFhZmJlYzQ4OGI2Njg3ZTA4MTQwMGYwYTkyMDM4YTk0ZTQ0YTU5MjA1MmU4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWFkNWVjYjk0MjUwZmU2MWNhYmFhMmJlNDMwZjIyNzZhODE5YzU5ZTAwMWY3M2YwYjc1MWVmYzVlOTIwZmNhMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjI5M2U5ZmNkZTAzYjMyZDI1OTMwODA5YjQ4NjUwMjkzZjlmNGFlYTIwMGVhNTRmMTIwOTE0ODI5MWUyZDM0ZSJ9"
         },
         {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L80-L113",
+          "resource": "repo://.github/workflows/openwiki-update.yml#L89-L122",
           "version": "repo-lines-v1:sha256:7feaa4baa4996aba7a81153fb474db2a802c54eb88d804a1b3a499ce56c19460:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlOTM1NmJlMThjNzc4M2YwYjg2MjgzYjA2ODJjOGY4Y2JlYzkyOTE1OTI5MzgyZWMwMmQ4OGRlMzBkOWZmNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjNzA1ZWRlNjQ3NjJmN2JkNmRhY2IyZmI4NjRiNDQxZGZhZTk3NGU0Yjc5MDk3NmE2ZDdhODFlNjgwNjE4MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4YzhjZTBjOTk5ZjFlYmQ3Njg1MGM0ODEzYTRmMmZkZTllNzZmYTI2NzNjOWJjZjM4ZjNlMTJlY2QxMWQxYmEifQ"
         },
         {
@@ -273,14 +273,46 @@
       "statement": "The only pull request openwiki-update.yml opens covers the managed block OpenWiki rewrites in AGENTS.md (and CLAUDE.md when present), on branch `openwiki/update` via peter-evans/create-pull-request; rendered wiki pages are never staged in this repository, because they have already been pushed to the wiki's master.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L114-L137",
+          "resource": "repo://.github/workflows/openwiki-update.yml#L123-L146",
           "version": "repo-lines-v1:sha256:6288663b0d23ed789688a10594435aafa0c217dd61506f332f93602a93e3b5ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4Mjc0MjY4ZmU3OTk4Y2NjMWUzYzUxN2RkNWVlYjUwMjRkMTVhZWY1MmQ3Nzg3M2QxNjM1YzQyZTU2YzM0NTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYTgyZjc4MGNmMGEzNGNjNTllN2QyM2FiMjhkZTRlMzIwNjdjMjQ1OTFjMmQwMmMyOGQ5ZmM1ZTFlNmQ5NjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkMjNlMjAxZTk5YzUwNDI3ZmJiMjMxMjExMjVlZjYyY2NhYTE4NzBmMzlkZWRlYjIxOGY0NWQ0NThkNmU3N2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_38f6eedc19e5487998cb5fd3cd9e0e3a",
+      "statement": "The `openwiki-update.yml` model run is traced with LangSmith only when the `OPENWIKI_LANGSMITH_API_KEY` secret is non-empty — `LANGSMITH_TRACING` is set from the expression `secrets.OPENWIKI_LANGSMITH_API_KEY != ''` — and when enabled it passes the key as `LANGSMITH_API_KEY` and traces to the fixed project name `ledgerly-openwiki`; the gate exists because tracing without a key fails every upload with a 401.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L69-L87",
+          "version": "repo-lines-v1:sha256:16f092dd46c03018a6851d740c913681908de4087e7d684046d975d56a9e5a1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmNTUwYzliMzNjZjM4YWYyYzNiYzFhOTRkNGZhYTYxNjdlMTE2OTk2MTY4YmEyYjM3MGEwZjY0MTdkYmIzZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NWJkMjQ3N2RmMzI2NzQzOGU2N2IyN2EyMzkwZDZiNzYzNjk5ZjQxM2FjZjdjZTRhYjAwMWNlYWI3YTdjYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0NjVlMjg3YzQ2OGIyOWMzYjg1YjFiMDFmMWI1OTM5ZWJiOTJjMDBiNGNlMzUyZTMxYjE2MTViZmY5YjgxNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2MjFjNzk2NzljMDUzNjIxY2JhN2Q2MjRkZmFlZDMxZTgxMTFmODgwMjYyYTU4NTNlN2I5OTBkNGMyNzFjM2EifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L124-L124",
+          "version": "repo-lines-v1:sha256:ff1872721f0f35e190e04c84820112cd4c8c27827cdd2f31182aa526e11906d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmYxODcyNzIxZjBmMzVlMTkwZTA0Yzg0ODIwMTEyY2Q0YzhjMjc4MjdjZGQyZjMxMTgyYWE1MjZlMTE5MDZkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmYxODcyNzIxZjBmMzVlMTkwZTA0Yzg0ODIwMTEyY2Q0YzhjMjc4MjdjZGQyZjMxMTgyYWE1MjZlMTE5MDZkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2IzZWM2OTI0YjRjNDI5YzgwZTI5YTM5NjY0YzI5NzRkMWY3YjY2Zjc1MTNlZDliZjc5ZmY2OWIzZDFkNDgxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODI0ODhkMjU0NDI2NDMzMzU1OThhMWY0MWYwMWNhYjM3ZDc3NmUzNWZiMTRhMWJhNDk2NWJjYWYxMmQyNWQzYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_77799c79a8b149beb6fd956abffef1f1",
+      "statement": "The optional `OPENWIKI_LANGSMITH_ENDPOINT` repository variable selects a non-US LangSmith region (unset means US) and is exported as `LANGSMITH_ENDPOINT` only when non-empty, because the LangSmith SDK treats an empty `LANGSMITH_ENDPOINT` as the API URL.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L70-L75",
+          "version": "repo-lines-v1:sha256:0befca639552aebc724f61b39496495defe21b4893c23b5504bd89d3907d6faf:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTc4NGJmODM3ODNhMTcxNDEyYmI3NTI2NjliZGUyODQyZTgzODgxODljZWY5MjExZDdiMjlhZmY3MGE3MmIxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzAwZThkMzVhMDVhNjJmODkzNjY3NzljNGQzZjQ1Yzg4YmZjN2JlZTdjMmE3M2Y5YjIzOGU3ZjM1YmM5NDExMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjZiZTg2MjAyODA2YWI3ZWYxNzhiNDg2ZGRkMDFiMDJkZGE2MzVkMDQ4ZmY5MTMxNTJmZTMwNTA4MTY4MGQyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWUyZTY4ZGU0YzcxYzY0NjgwNTJmMjY5NTU2YWY1N2JlYjI3ZmI2MTE1MDI1NDcyYTQ3NzJjOTYzMDQzNWZjMSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L87-L87",
+          "version": "repo-lines-v1:sha256:495bd2477df3267438e67b27a2390d6b763699f413acf7ce4ab001ceab7a7ca6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk1YmQyNDc3ZGYzMjY3NDM4ZTY3YjI3YTIzOTBkNmI3NjM2OTlmNDEzYWNmN2NlNGFiMDAxY2VhYjdhN2NhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk1YmQyNDc3ZGYzMjY3NDM4ZTY3YjI3YTIzOTBkNmI3NjM2OTlmNDEzYWNmN2NlNGFiMDAxY2VhYjdhN2NhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWY5OTc3MjllYjdiMzVjN2YxYmEyMDU3ZTRiMmIwNWRiMDQwMzY1NzIzM2U3ZGY2OGViMDUyOWYxMDM0Yjk0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODYyMWM3OTY3OWMwNTM2MjFjYmE3ZDYyNGRmYWVkMzFlODExMWY4ODAyNjJhNTg1M2U3Yjk5MGQ0YzI3MWMzYSJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md#L124-L124",
+          "version": "repo-lines-v1:sha256:ff1872721f0f35e190e04c84820112cd4c8c27827cdd2f31182aa526e11906d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmYxODcyNzIxZjBmMzVlMTkwZTA0Yzg0ODIwMTEyY2Q0YzhjMjc4MjdjZGQyZjMxMTgyYWE1MjZlMTE5MDZkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmYxODcyNzIxZjBmMzVlMTkwZTA0Yzg0ODIwMTEyY2Q0YzhjMjc4MjdjZGQyZjMxMTgyYWE1MjZlMTE5MDZkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2IzZWM2OTI0YjRjNDI5YzgwZTI5YTM5NjY0YzI5NzRkMWY3YjY2Zjc1MTNlZDliZjc5ZmY2OWIzZDFkNDgxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODI0ODhkMjU0NDI2NDMzMzU1OThhMWY0MWYwMWNhYjM3ZDc3NmUzNWZiMTRhMWJhNDk2NWJjYWYxMmQyNWQzYyJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.10.0",
-    "at": "2026-12-17T09:50:55.933Z"
+    "at": "2026-12-21T00:55:57.583Z"
   }
 }

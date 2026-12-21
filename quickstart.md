@@ -5,7 +5,7 @@ description: Entry point to the Ledgerly wiki — what the app is, the precedenc
 tags: [quickstart, navigation, overview, ledgerly]
 verified:
   - by: openwiki/0.10.0
-    at: 2026-12-17T09:50:55.933Z
+    at: 2026-12-21T00:55:57.583Z
 sources:
   - id: openwiki-source-3bbb0b89eb0466d15a8b3559
     resource: repo://.github/scripts/openwiki_to_github_wiki.mjs
@@ -13,6 +13,8 @@ sources:
     resource: repo://.github/workflows/check.yml
   - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
     resource: repo://.github/workflows/openwiki-update.yml
+  - id: openwiki-source-ea70eb6c045047448e446296
+    resource: repo://.gitignore
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
   - id: openwiki-source-0cc19bf766d62a5f4abafed4
@@ -33,7 +35,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-9150fa3c15b54477075cd9bc
     resource: repo://test/unit/architecture/layer_boundaries_test.dart
-generated: { by: "openwiki/0.10.0", at: "2026-12-17T09:50:55.933Z" }
+generated: { by: "openwiki/0.10.0", at: "2026-12-21T00:55:57.583Z" }
 ---
 
 # Ledgerly wiki quickstart
@@ -49,7 +51,19 @@ This wiki is a reading guide, not the spec. The repository wins, in this order:
 1. [`PRD.md`](../PRD.md) — authoritative for architecture, schema, routing, layout, bootstrap order and dependencies.
 2. [`docs/architecture/`](../docs/architecture/README.md) — agent-facing summaries of the PRD by topic; when they conflict, `PRD.md` wins.
 3. [`AGENTS.md`](../AGENTS.md) — quick reference (`CLAUDE.md` only imports it). It ends with a managed `<!-- OPENWIKI:START -->` … `<!-- OPENWIKI:END -->` block that the OpenWiki Update workflow rewrites on every run and proposes as a pull request: that block is the only thing in this repository the wiki pipeline touches. The wiki pages themselves are generated on the wiki repository's `openwiki-source` and `master` branches, not in `openwiki/`, which is a gitignored clone; see [Wiki publishing](operations/wiki-publishing.md).
-4. [`README.md`](../README.md) and the PRD's *Project Status* block can lag the tree. **Trust the checked-in code when they differ.**
+4. [`README.md`](../README.md) and the PRD's *Project Status* block can lag the tree. **Trust the checked-in code when they differ.** Where the README does carry contributor commands — the `Code wiki` section — they are the canonical ones, but the branch and the pipeline behind them are documented in [Wiki publishing](operations/wiki-publishing.md), not here.
+
+### Reading the generated wiki locally
+
+The wiki source is not checked in; it lives on the wiki repository's `openwiki-source` branch, which `.github/workflows/openwiki-update.yml` refreshes every Sunday at 22:00 UTC. If you want that source on your machine — to grep it, or to read it in the graph viewer — replicate the `Code wiki` section of [`README.md`](../README.md):
+
+```bash
+git clone -b openwiki-source https://github.com/BigtoC/ledgerly.wiki.git openwiki  # once
+git -C openwiki pull                                # fetch the latest CI update
+openwiki visualize                                  # graph + reader on 127.0.0.1:4321
+```
+
+`openwiki/` is gitignored, so this clone never enters a commit; `git -C openwiki pull` brings in the latest CI update, and `openwiki visualize` serves the page graph and a reader on `127.0.0.1:4321`. The static export form, what the weekly run does, and how the branches are published are all in [Wiki publishing](operations/wiki-publishing.md).
 
 ## Start here
 

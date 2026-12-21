@@ -5,7 +5,7 @@ description: The GitHub Actions gates that guard Ledgerly — check.yml's Analys
 tags: [ci, github-actions, release, android, ios, astro, github-pages, codegen, riverpod-lint, versioning, openwiki]
 verified:
   - by: openwiki/0.10.0
-    at: 2026-12-17T09:50:55.933Z
+    at: 2026-12-21T00:55:57.583Z
 sources:
   - id: openwiki-source-7e2feff63ac717cadd6c55fa
     resource: repo://.github/workflows/android-release.yml
@@ -21,6 +21,8 @@ sources:
     resource: repo://.github/workflows/site-check.yml
   - id: openwiki-source-ea70eb6c045047448e446296
     resource: repo://.gitignore
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
   - id: openwiki-source-3a940e90373c9f4e2049d57d
     resource: repo://analysis_options.yaml
   - id: openwiki-source-f32d56ace0f5adda51479f0f
@@ -41,7 +43,7 @@ sources:
     resource: repo://test/unit/app/android_release_signing_test.dart
   - id: openwiki-source-1a9a1809f26ae68476cad454
     resource: repo://tool/check_riverpod_lint.sh
-generated: { by: "openwiki/0.10.0", at: "2026-12-17T09:50:55.933Z" }
+generated: { by: "openwiki/0.10.0", at: "2026-12-21T00:55:57.583Z" }
 ---
 
 # CI, release and documentation site
@@ -366,10 +368,29 @@ It treats the GitHub wiki as a publishing target, not the repository:
   a PR on branch `openwiki/update` from
   `peter-evans/create-pull-request`. Page edits are already published by then.
 
+### Optional LangSmith tracing
+
+The `openwiki code --update` run can be traced with LangSmith. Tracing is off unless
+a repository configures it:
+
+- **Tracing is gated on the secret existing.** `LANGSMITH_TRACING` is set from the
+  expression `secrets.OPENWIKI_LANGSMITH_API_KEY != ''`, so a repository with no
+  `OPENWIKI_LANGSMITH_API_KEY` never turns tracing on. The gate is what keeps a
+  missing key from filling the log with upload errors, because tracing without a
+  key fails every upload with a 401.
+- **The trace target is fixed.** When the key is present it is passed as
+  `LANGSMITH_API_KEY` and the run is traced to the project `ledgerly-openwiki`, a
+  literal in the workflow's `env:` block rather than a configurable setting.
+- **A non-US region is opt-in.** The optional `OPENWIKI_LANGSMITH_ENDPOINT`
+  repository variable selects a non-US LangSmith region; unset means US. It is
+  exported as `LANGSMITH_ENDPOINT` only when non-empty, because the LangSmith SDK
+  takes an empty `LANGSMITH_ENDPOINT` as the API URL.
+
 See [Wiki publishing](wiki-publishing.md) for the pipeline's internals: the
 `.github/scripts/openwiki_to_github_wiki.mjs` flattening and link-rewriting rules,
-the skip check against `.last-update.json`, and the model and endpoint settings the
-`openwiki code --update` run needs.
+the skip check against `.last-update.json`, and the full settings table for the
+`openwiki code --update` run — its model, endpoint and tracing variables and
+secrets.
 
 ## Reproducing CI locally
 

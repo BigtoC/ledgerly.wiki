@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7f456d7fd21f6fc430532e9f9a3c60f7068517aea3862a9a5a97834fe255dcb3",
+  "pageVersion": "sha256:e4e9f21895d2e993ff6ebece03b88dd6d81da8e70853eaedab20804d5652a40f",
   "claims": [
     {
       "id": "claim_522661a9651f49988c0c3a830e67cba4",
@@ -141,7 +141,7 @@
       "statement": "AGENTS.md ends with a managed `<!-- OPENWIKI:START -->` … `<!-- OPENWIKI:END -->` block that the OpenWiki Update workflow rewrites on each run and proposes via a pull request on branch `openwiki/update`; that block is the only part of this repository the wiki pipeline writes to, because the generated pages live on the wiki repository's `openwiki-source` and `master` branches rather than in the gitignored openwiki/ clone.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L114-L143",
+          "resource": "repo://.github/workflows/openwiki-update.yml#L123-L152",
           "version": "repo-lines-v1:sha256:b5a815e6bbc459d6b53291748492444f45f5022ac0b69185eea815f46eadd712:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4Mjc0MjY4ZmU3OTk4Y2NjMWUzYzUxN2RkNWVlYjUwMjRkMTVhZWY1MmQ3Nzg3M2QxNjM1YzQyZTU2YzM0NTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3MmQwMTE2OGE0NzZmN2EwZjk5YmJjNGUyZDA1YzYxMjkzMGEwZGRkY2NkMzRhNjc4ZDk2Y2NhYWQ0ZGE2NDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYTgyZjc4MGNmMGEzNGNjNTllN2QyM2FiMjhkZTRlMzIwNjdjMjQ1OTFjMmQwMmMyOGQ5ZmM1ZTFlNmQ5NjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMifQ"
         },
         {
@@ -163,10 +163,42 @@
           "version": "repo-lines-v1:sha256:5f018b96662fe1e9c8321eb26593a6205aa30645d276401607f11bff8d57318b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmNzgyNzZlYTY3ZmUyYzY3M2Y5NGZiYjQ4NmI4OTczZmQzMTFjNDEyMjhhMTRmNGFlNWUyNTBiNzk5MTA3ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1ODBjODRhZTZkN2FhOWZmZjdmM2JmYTJiNTFjZGU5OTI5N2MwYzMyYTBlMTVmZmYyZjZhZDE1NDlmOTNkMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4YzFjYjM5NzY2YWQwNGU2MDhjZTYxZmQ2OGU5ZDQ0OTJmMGYzOWVhNTY4NmM0YWI3YjhjMTYzYmQ4MTI1N2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzZmQwODRiYmJjMDFhMTc2YjRlNzdmMGJkZDhhMmVlNzZiMzgwNzMyNWY3NTUwZTU4Y2QyMTczNDkzMWY5MTAifQ"
         }
       ]
+    },
+    {
+      "id": "claim_47c92abc39d04ef4b72d6fa39030d3b8",
+      "statement": "The generated wiki source is not in this repository: it lives on the wiki repository's `openwiki-source` branch, so a contributor who wants it locally clones it into the gitignored `openwiki/` directory (`git clone -b openwiki-source https://github.com/BigtoC/ledgerly.wiki.git openwiki`), refreshes it with `git -C openwiki pull` to see the latest CI update, and inspects the page graph and reader with `openwiki visualize` on 127.0.0.1:4321, as the `Code wiki` section of README.md documents.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore#L153-L154",
+          "version": "repo-lines-v1:sha256:685669cdb6b884632bad90c62ec544d6ff77e01ee8c612ced0b961cd4af726fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUzNTIwY2EzOWZiYzExZDJlODdjYjFjZGM3YjVjNjZjMDRjZTY1YjQzNDU4NmMyZDJjN2QyMDE2ODM0OTQwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJhNmFjNzFmOTQxNTNkMGFjMDY3ODZmYzg1MDg1NjY5NmZlNjAxZDA2N2E2OWIxNjk1NDI2OTBlMTcwOWQ3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2Q4YjNkNTM1NmMzMTk4MTMxYmQ5Y2I2ZjQ1Yjg2Mjk1ZTVlNmFhZjE4OTc0N2U2NWMyZTQ3NDRkZTcwMjA0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md#L122-L122",
+          "version": "repo-lines-v1:sha256:381773ad84df6c8c2f1127bf6612318867828e5e552ae4885fe49d30e57e2f96:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzgxNzczYWQ4NGRmNmM4YzJmMTEyN2JmNjYxMjMxODg2NzgyOGU1ZTU1MmFlNDg4NWZlNDlkMzBlNTdlMmY5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzgxNzczYWQ4NGRmNmM4YzJmMTEyN2JmNjYxMjMxODg2NzgyOGU1ZTU1MmFlNDg4NWZlNDlkMzBlNTdlMmY5NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTA3ZTdiMTQ4NjBmNTViMmRiMmQ5NGViNjcwYTllOGNjODE2M2MzMjE4NTRjOTk3ODFkOTQ4ZmEyZGZlMDA2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzg0NmExZjU0YmI5NTVhY2I2MjQ3NzY5ZWM1ZWQyMDZhMWU0ODYzYWY1NTE0MzhkYzZjMTg0ZmNhODUwNjY3MCJ9"
+        },
+        {
+          "resource": "repo://README.md#L318-L331",
+          "version": "repo-lines-v1:sha256:3597b29b10a43d92f0668da21a647b397395f4663156104a75a06a9294b8648d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1MGExODFjMGJlN2Y5ZTc5ZjUxOWYzMDE3NjJjOWJiMmFmZDBlMDkzMzZjMzEzZjAyNmFhYzE0MWM4MmE2NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzYThlMzc3Y2EwYTBhMDczMjE1NjQ0ZjY2ODNiODYyM2JkOGZkZGYzMDkxZmRlMGZiYWY2ZjIzODlhY2RkZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxMjRmMzNmNTYyNTdkOGZhYmQ2Y2FjNjdhNmU1ZGYyMDA1OTBiYzU5MjMxYTE0ODk3YjhkOTFlNjhiZTIwYWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_20706fd7e2004ec797c5b0a1023e0f74",
+      "statement": "The openwiki-source branch is refreshed by the scheduled `openwiki-update.yml` workflow, which runs weekly on Sundays at 22:00 UTC (and on `workflow_dispatch`).",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L11-L11",
+          "version": "repo-lines-v1:sha256:97f1f4735ab5839a79cf22e63ac6615358d818088cf61742645a58c91c94ac17:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTdmMWY0NzM1YWI1ODM5YTc5Y2YyMmU2M2FjNjYxNTM1OGQ4MTgwODhjZjYxNzQyNjQ1YTU4YzkxYzk0YWMxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTdmMWY0NzM1YWI1ODM5YTc5Y2YyMmU2M2FjNjYxNTM1OGQ4MTgwODhjZjYxNzQyNjQ1YTU4YzkxYzk0YWMxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmEwZmEzMTgyNjM0NDA4MmViNjkxYjRjMjQ5MjdlZjU1ZmI1NmUxNTk5MDkzZTYzMTUzN2ZkN2ZjYzc0YzhjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzk0NjJkNWYyYzIwN2U2YjRmODI4NDNkOTE1NGZmMGJiYWQwMzQzOTI0YjJjM2M0YmFiZDk5Yjg3Y2NkNGI4MiJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md#L122-L122",
+          "version": "repo-lines-v1:sha256:381773ad84df6c8c2f1127bf6612318867828e5e552ae4885fe49d30e57e2f96:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzgxNzczYWQ4NGRmNmM4YzJmMTEyN2JmNjYxMjMxODg2NzgyOGU1ZTU1MmFlNDg4NWZlNDlkMzBlNTdlMmY5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzgxNzczYWQ4NGRmNmM4YzJmMTEyN2JmNjYxMjMxODg2NzgyOGU1ZTU1MmFlNDg4NWZlNDlkMzBlNTdlMmY5NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTA3ZTdiMTQ4NjBmNTViMmRiMmQ5NGViNjcwYTllOGNjODE2M2MzMjE4NTRjOTk3ODFkOTQ4ZmEyZGZlMDA2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzg0NmExZjU0YmI5NTVhY2I2MjQ3NzY5ZWM1ZWQyMDZhMWU0ODYzYWY1NTE0MzhkYzZjMTg0ZmNhODUwNjY3MCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.10.0",
-    "at": "2026-12-17T09:50:55.933Z"
+    "at": "2026-12-21T00:55:57.583Z"
   }
 }
